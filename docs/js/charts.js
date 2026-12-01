@@ -182,3 +182,23 @@ export function categoryChart(Plot, data, {width}) {
     ariaLabel: "Bar chart comparing price changes for insurance and the 11 CPI groups"
   });
 }
+
+// Quarterly results from APRA ($ million), one series at a time. Losses shown in a contrasting colour.
+export function resultsChart(Plot, data, {width}) {
+  const narrow = width < 600;
+  return Plot.plot({
+    width,
+    height: narrow ? 260 : 320,
+    marginLeft: 56,
+    marginBottom: 40,
+    style: {fontFamily: "Inter, system-ui, sans-serif", fontSize: narrow ? "11px" : "12.5px", color: colours.text},
+    x: {label: null, type: "band", tickSize: 0, tickFormat: p => p.endsWith("Q4") ? periodName(p).replace(" qtr", "") : ""},
+    y: {label: "$ million", grid: true, tickFormat: d => d.toLocaleString("en-AU")},
+    marks: [
+      Plot.barY(data, {x: "period", y: "value", fill: d => d.value < 0 ? "#b45309" : colours.Insurance, insetLeft: 3, insetRight: 3,
+        title: d => `${periodName(d.period)}: $${d.value.toLocaleString("en-AU")} million`}),
+      Plot.ruleY([0], {stroke: colours.rule})
+    ],
+    ariaLabel: "Bar chart of quarterly results in millions of dollars"
+  });
+}
