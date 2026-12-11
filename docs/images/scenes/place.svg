@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" aria-hidden="true"><rect width="240" height="150" fill="#e6f3f1"/>
+<path d="M0 104 Q50 64 110 92 T240 88 V150 H0Z" fill="#cfe6e1"/>
+<path d="M120 124 q15 -8 30 0 t30 0 t30 0 t30 0 V150 H120Z" fill="#8fd9cd"/><path d="M110 136 q15 -8 30 0 t30 0 t30 0 t30 0 t30 0 V150 H110Z" fill="#5fb7a9"/>
+<rect x="150" y="88" width="34" height="26" fill="#ffffff"/><path d="M145 90 L167 72 L189 90Z" fill="#12233f"/><rect x="162" y="100" width="9" height="14" fill="#0f766e"/>
+<g fill="#12233f"><rect x="28" y="80" width="4" height="22"/><rect x="58" y="74" width="4" height="22"/><rect x="88" y="80" width="4" height="20"/></g>
+<g fill="#0f766e"><circle cx="30" cy="74" r="10"/><circle cx="60" cy="68" r="11"/><circle cx="90" cy="74" r="10"/></g>
+<path d="M22 70 q4 -14 10 -20 q-1 10 6 14 q2 -8 6 -10 q-1 12 -6 18 q-8 6 -16 -2z" fill="#e07b39"/><path d="M52 64 q4 -16 11 -22 q-1 11 6 15 q2 -9 6 -11 q-1 13 -6 19 q-9 7 -17 -1z" fill="#e07b39"/>
+<path d="M27 70 q3 -7 6 -9 q0 6 4 8 q-4 5 -10 1z" fill="#e0a526"/><path d="M57 63 q3 -8 7 -10 q0 7 4 9 q-5 6 -11 1z" fill="#e0a526"/>
+<g fill="#9aa5b4"><circle cx="70" cy="30" r="8"/><circle cx="82" cy="24" r="10"/><circle cx="94" cy="28" r="7"/></g></svg>
