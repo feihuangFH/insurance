@@ -24,41 +24,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -79,7 +44,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6cb6d232335bad39f1ef1d9f043cb204.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-73a31c1fc8c9d35524a3b7887ae29c81.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -116,8 +81,6 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </script>
-<script type="module" src="site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
-<link href="site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
@@ -433,172 +396,26 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <p><span class="meta">Premium above four weeks of gross household income. <a href="https://www.actuaries.asn.au/research-analysis/thought-leadership/home-insurance-affordability-and-home-loans-at-risk">Actuaries Institute</a>.</span></p>
 </div>
 </div>
-</div>
-</div>
-<!-- Featured chart -------------------------------------------------------->
-<div class="band">
-<div class="wrap">
-<div class="section-head">
-<p><span class="eyebrow">Insurance trends</span></p>
-<section id="insurance-prices-and-overall-consumer-prices" class="level2">
-<h2 data-anchor-id="insurance-prices-and-overall-consumer-prices">Insurance prices and overall consumer prices</h2>
-<p>Price change for comparable insurance policies, set against the all-groups Consumer Price Index.</p>
+<div class="cards three mt">
+<div class="card-q">
+<p><span class="kicker">Data</span></p>
+<section id="insurance-trends" class="level3">
+<h3 data-anchor-id="insurance-trends"><a href="./trends.html">Insurance trends</a></h3>
+<p>How insurance prices have changed against overall consumer prices, with interactive charts.</p>
 </section>
 </div>
-<div class="chart-panel">
-<div class="chart-summary">
-<p>Over the five years to the September quarter 2026, insurance prices rose 47.0%. Overall consumer prices rose 24.6%.</p>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="249" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 248;"><span id="cb1-249"><a href="#cb1-249" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {prepare<span class="op">,</span> trendChart} <span class="im">from</span> <span class="st">"./js/charts.js"</span></span>
-<span id="cb1-250"><a href="#cb1-250" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-251"><a href="#cb1-251" aria-hidden="true" tabindex="-1"></a>raw <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/abs_cpi.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span> <span class="kw">true</span>})</span>
-<span id="cb1-252"><a href="#cb1-252" aria-hidden="true" tabindex="-1"></a>homeSeries <span class="op">=</span> [<span class="st">"Insurance"</span><span class="op">,</span> <span class="st">"All groups CPI"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display">
-<div>
-<div id="ojs-cell-1-1" data-nodetype="declaration">
-
-</div>
-</div>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<div id="ojs-cell-1-2" data-nodetype="declaration">
-
-</div>
-</div>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<div id="ojs-cell-1-3" data-nodetype="declaration">
-
-</div>
-</div>
-</div>
-</div>
-<div class="chart-controls">
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="257" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 256;"><span id="cb2-257"><a href="#cb2-257" aria-hidden="true" tabindex="-1"></a>viewof measure <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(<span class="kw">new</span> <span class="bu">Map</span>([[<span class="st">"Annual change"</span><span class="op">,</span> <span class="st">"annual"</span>]<span class="op">,</span> [<span class="st">"Cumulative change"</span><span class="op">,</span> <span class="st">"cumulative"</span>]])<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="st">"annual"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display">
-<div id="ojs-cell-2" data-nodetype="declaration">
-
-</div>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="262" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 261;"><span id="cb3-262"><a href="#cb3-262" aria-hidden="true" tabindex="-1"></a>viewof years <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(<span class="kw">new</span> <span class="bu">Map</span>([[<span class="st">"5 years"</span><span class="op">,</span> <span class="dv">5</span>]<span class="op">,</span> [<span class="st">"10 years"</span><span class="op">,</span> <span class="dv">10</span>]<span class="op">,</span> [<span class="st">"20 years"</span><span class="op">,</span> <span class="dv">20</span>]<span class="op">,</span> [<span class="st">"Since 1989"</span><span class="op">,</span> <span class="dv">99</span>]])<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="dv">10</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display">
-<div id="ojs-cell-3" data-nodetype="declaration">
-
-</div>
-</div>
-</div>
-</div>
-<div class="legend">
-<p><span><span class="sw sw-ins"></span>Insurance</span> <span><span class="sw sw-cpi"></span>All-groups CPI</span></p>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="273" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 272;"><span id="cb4-273"><a href="#cb4-273" aria-hidden="true" tabindex="-1"></a>homeData <span class="op">=</span> {</span>
-<span id="cb4-274"><a href="#cb4-274" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> latest <span class="op">=</span> d3<span class="op">.</span><span class="fu">max</span>(raw<span class="op">,</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">date</span>)<span class="op">;</span></span>
-<span id="cb4-275"><a href="#cb4-275" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> start <span class="op">=</span> <span class="kw">new</span> <span class="bu">Date</span>(latest)<span class="op">;</span></span>
-<span id="cb4-276"><a href="#cb4-276" aria-hidden="true" tabindex="-1"></a>  start<span class="op">.</span><span class="fu">setUTCFullYear</span>(start<span class="op">.</span><span class="fu">getUTCFullYear</span>() <span class="op">-</span> years)<span class="op">;</span></span>
-<span id="cb4-277"><a href="#cb4-277" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">prepare</span>(raw<span class="op">,</span> {measure<span class="op">,</span> start<span class="op">,</span> <span class="dt">series</span><span class="op">:</span> homeSeries})<span class="op">;</span></span>
-<span id="cb4-278"><a href="#cb4-278" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb4-279"><a href="#cb4-279" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-280"><a href="#cb4-280" aria-hidden="true" tabindex="-1"></a><span class="fu">trendChart</span>(Plot<span class="op">,</span> d3<span class="op">,</span> homeData<span class="op">,</span> {measure<span class="op">,</span> <span class="dt">freq</span><span class="op">:</span> <span class="st">"quarterly"</span><span class="op">,</span> width<span class="op">,</span> <span class="dt">series</span><span class="op">:</span> homeSeries})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display">
-<div>
-<div id="ojs-cell-4-1" data-nodetype="declaration">
-
-</div>
-</div>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<div id="ojs-cell-4-2" data-nodetype="expression">
-
-</div>
-</div>
-</div>
-</div>
-<div class="chart-notes">
-<section id="what-this-shows" class="level3">
-<h3 data-anchor-id="what-this-shows">What this shows</h3>
-<p>How prices for comparable insurance policies, such as home, contents, motor vehicle and compulsory third party insurance, have changed. The ABS prices the same kinds of policy over time, so the index shows how prices change.</p>
-</section>
-<section id="what-it-does-not-show" class="level3">
-<h3 data-anchor-id="what-it-does-not-show">What it does not show</h3>
-<p>What households pay in total, which also moves with sums insured, coverage choices and risk. Individual premiums can change by more or less than the index. It also does not show why prices changed. <a href="./why-premiums-change.html">Why premiums change</a> sets out the drivers and the evidence reported by regulators and industry bodies.</p>
+<div class="card-q">
+<p><span class="kicker">Pricing</span></p>
+<section id="why-premiums-change" class="level3">
+<h3 data-anchor-id="why-premiums-change"><a href="./why-premiums-change.html">Why premiums change</a></h3>
+<p>How actuaries price insurance, from the technical premium to the price the customer pays, and what pushes premiums up.</p>
 </section>
 </div>
-<div class="chart-source">
-<p>Source: ABS, Consumer Price Index, Australia (Data API, dataflow CPI). Quarterly, original series, Australia. Annual and cumulative changes calculated from index numbers. Retrieved 1 December 2026. <a href="data/abs_cpi.csv">Download data (CSV)</a></p>
-</div>
-</div>
-</div>
-</div>
-<!-- Why premiums change --------------------------------------------------->
-<div class="band band-wash">
-<div class="wrap">
-<div class="section-head">
-<p><span class="eyebrow">Why premiums change</span></p>
-<section id="why-are-insurance-premiums-increasing" class="level2">
-<h2 data-anchor-id="why-are-insurance-premiums-increasing">Why are insurance premiums increasing?</h2>
-<p>Actuaries start from the expected cost of claims and add the costs of reinsurance, running the business and holding capital. This gives the technical premium. Insurers then adjust it and add taxes to set the price the customer pays.</p>
-</section>
-</div>
-<p><span class="formula-label">Step 1. The technical premium</span></p>
-<div class="formula">
-<p><span class="term"><strong>Expected claims</strong> How often claims occur and what they cost</span> <span class="op">+</span> <span class="term"><strong>Reinsurance</strong> The cost of insurance bought by the insurer</span> <span class="op">+</span> <span class="term"><strong>Expenses</strong> Operating costs and commissions</span> <span class="op">+</span> <span class="term"><strong>Margin</strong> For profit or return on capital</span> <span class="op">=</span> <span class="term result"><strong>Technical premium</strong> The actuarially calculated price</span></p>
-</div>
-<p><span class="formula-label">Step 2. The market premium</span></p>
-<div class="formula">
-<p><span class="term start"><strong>Technical premium</strong> From step 1</span> <span class="op">±</span> <span class="term"><strong>Market adjustments</strong> Competitive positioning, price optimisation and managing exposure</span> <span class="op">−</span> <span class="term"><strong>Discounts</strong> Such as for loyalty, online purchase or no-claims</span> <span class="op">+</span> <span class="term"><strong>Surcharges</strong> Such as for paying monthly</span> <span class="op">+</span> <span class="term"><strong>Taxes and levies</strong> Including GST, stamp duty and levies</span> <span class="op">=</span> <span class="term result"><strong>Retail premium</strong> The price the customer pays</span></p>
-</div>
-<div class="formula-note">
-<p><a href="./why-premiums-change.html">Why premiums change</a> explains each step, and <a href="./explainers/insurance-taxes.html">How much do taxes add?</a> works through an example.</p>
-</div>
-<div class="drivers">
-<div class="driver">
-<p><span class="num">01</span></p>
-<section id="claims-cost-inflation" class="level3">
-<h3 data-anchor-id="claims-cost-inflation">Claims cost inflation</h3>
-<p>Repair and rebuilding costs, labour, materials, vehicle parts and replacement values.</p>
-</section>
-</div>
-<div class="driver">
-<p><span class="num">02</span></p>
-<section id="natural-disasters-and-climate-risk" class="level3">
-<h3 data-anchor-id="natural-disasters-and-climate-risk">Natural disasters and climate risk</h3>
-<p>Floods, bushfires, cyclones and storms, and how insurers assess hazard, exposure and vulnerability at each location.</p>
-</section>
-</div>
-<div class="driver">
-<p><span class="num">03</span></p>
-<section id="reinsurance" class="level3">
-<h3 data-anchor-id="reinsurance">Reinsurance</h3>
-<p>Insurers pass part of their catastrophe risk to reinsurers. The cost of reinsurance is part of the premium.</p>
-</section>
-</div>
-<div class="driver">
-<p><span class="num">04</span></p>
-<section id="operating-and-capital-costs" class="level3">
-<h3 data-anchor-id="operating-and-capital-costs">Operating and capital costs</h3>
-<p>Administration, marketing, claims handling, commissions and the return required on the capital insurers must hold.</p>
-</section>
-</div>
-<div class="driver">
-<p><span class="num">05</span></p>
-<section id="competition-and-pricing-strategy" class="level3">
-<h3 data-anchor-id="competition-and-pricing-strategy">Competition and pricing strategy</h3>
-<p>Market conditions, customer behaviour and pricing practices such as price optimisation.</p>
-</section>
-</div>
-<div class="driver">
-<p><span class="num">06</span></p>
-<section id="data-and-risk-modelling" class="level3">
-<h3 data-anchor-id="data-and-risk-modelling">Data and risk modelling</h3>
-<p>AI and more detailed data allow more individualised pricing, which can raise premiums for properties with higher risk levels.</p>
+<div class="card-q">
+<p><span class="kicker">Pricing</span></p>
+<section id="how-profitable-are-home-and-car-insurers" class="level3">
+<h3 data-anchor-id="how-profitable-are-home-and-car-insurers"><a href="./explainers/insurer-profits.html">How profitable are home and car insurers?</a></h3>
+<p>What the ACCC, APRA and the Reserve Bank report about recent profits.</p>
 </section>
 </div>
 </div>
@@ -611,7 +428,7 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <p><span class="eyebrow">Explainers</span></p>
 <section id="common-questions" class="level2">
 <h2 data-anchor-id="common-questions">Common questions</h2>
-<p>Short, sourced answers to common questions about insurance prices.</p>
+<p>Short, sourced answers to common questions about insurance. <a href="./explainers.html">See all explainers</a>.</p>
 </section>
 </div>
 <div class="cards">
@@ -697,17 +514,6 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 
 
 
-<script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7cHJlcGFyZSwgdHJlbmRDaGFydH0gZnJvbSBcIi4vanMvY2hhcnRzLmpzXCJcblxucmF3ID0gRmlsZUF0dGFjaG1lbnQoXCJkYXRhL2Fic19jcGkuY3N2XCIpLmNzdih7dHlwZWQ6IHRydWV9KVxuaG9tZVNlcmllcyA9IFtcIkluc3VyYW5jZVwiLCBcIkFsbCBncm91cHMgQ1BJXCJdXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2YgbWVhc3VyZSA9IElucHV0cy5yYWRpbyhuZXcgTWFwKFtbXCJBbm51YWwgY2hhbmdlXCIsIFwiYW5udWFsXCJdLCBbXCJDdW11bGF0aXZlIGNoYW5nZVwiLCBcImN1bXVsYXRpdmVcIl1dKSwge3ZhbHVlOiBcImFubnVhbFwifSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiB5ZWFycyA9IElucHV0cy5yYWRpbyhuZXcgTWFwKFtbXCI1IHllYXJzXCIsIDVdLCBbXCIxMCB5ZWFyc1wiLCAxMF0sIFtcIjIwIHllYXJzXCIsIDIwXSwgW1wiU2luY2UgMTk4OVwiLCA5OV1dKSwge3ZhbHVlOiAxMH0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTQiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJob21lRGF0YSA9IHtcbiAgY29uc3QgbGF0ZXN0ID0gZDMubWF4KHJhdywgZCA9PiBkLmRhdGUpO1xuICBjb25zdCBzdGFydCA9IG5ldyBEYXRlKGxhdGVzdCk7XG4gIHN0YXJ0LnNldFVUQ0Z1bGxZZWFyKHN0YXJ0LmdldFVUQ0Z1bGxZZWFyKCkgLSB5ZWFycyk7XG4gIHJldHVybiBwcmVwYXJlKHJhdywge21lYXN1cmUsIHN0YXJ0LCBzZXJpZXM6IGhvbWVTZXJpZXN9KTtcbn1cblxudHJlbmRDaGFydChQbG90LCBkMywgaG9tZURhdGEsIHttZWFzdXJlLCBmcmVxOiBcInF1YXJ0ZXJseVwiLCB3aWR0aCwgc2VyaWVzOiBob21lU2VyaWVzfSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnbWVhc3VyZScpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCd5ZWFycycpIn1dfQ==
-</script>
-<script type="module">
-if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
-window._ojs.paths.runtimeToDoc = "../..";
-window._ojs.paths.runtimeToRoot = "../..";
-window._ojs.paths.docToRoot = "";
-window._ojs.selfContained = false;
-window._ojs.runtime.interpretFromScriptTags();
-</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
