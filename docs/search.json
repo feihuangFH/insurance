@@ -560,6 +560,13 @@
     "text": "Accidental damage\nDamage caused by an accident, such as staining a couch or breaking a vase. Most contents policies do not cover it unless it is added as an optional extra1.\nLearn more"
   },
   {
+    "objectID": "glossary.html#actual-cash-value",
+    "href": "glossary.html#actual-cash-value",
+    "title": "Glossary",
+    "section": "Actual cash value",
+    "text": "Actual cash value\nThe cost of an item when new, minus depreciation for its age and wear. The term is used in the United States and Canada2; 3. Compare replacement cost.\nLearn more"
+  },
+  {
     "objectID": "glossary.html#agreed-value",
     "href": "glossary.html#agreed-value",
     "title": "Glossary",
@@ -644,6 +651,13 @@
     "text": "Contents insurance\nInsurance for household items and personal belongings9.\nLearn more"
   },
   {
+    "objectID": "glossary.html#deductible",
+    "href": "glossary.html#deductible",
+    "title": "Glossary",
+    "section": "Deductible",
+    "text": "Deductible\nThe name used in the United States and Canada for the excess. It is the amount of a claim you pay before the insurer pays the rest14.\nLearn more"
+  },
+  {
     "objectID": "glossary.html#excess",
     "href": "glossary.html#excess",
     "title": "Glossary",
@@ -707,6 +721,13 @@
     "text": "Lenders mortgage insurance (LMI)\nAustralia Insurance that protects the lender if a borrower cannot repay a home loan. The borrower usually pays for it19.\nLearn more"
   },
   {
+    "objectID": "glossary.html#liability-insurance",
+    "href": "glossary.html#liability-insurance",
+    "title": "Glossary",
+    "section": "Liability insurance",
+    "text": "Liability insurance\nInsurance that covers losses you cause to other people. For example, car liability insurance covers injury or death your car causes to others20. Most US states require drivers to carry a minimum amount of liability cover21.\nLearn more"
+  },
+  {
     "objectID": "glossary.html#life-cover",
     "href": "glossary.html#life-cover",
     "title": "Glossary",
@@ -756,6 +777,13 @@
     "text": "No claim bonus\nA car insurance discount that usually grows each year without a claim. It is generally lost or reduced after an at-fault claim26.\nLearn more"
   },
   {
+    "objectID": "glossary.html#ombudsman",
+    "href": "glossary.html#ombudsman",
+    "title": "Glossary",
+    "section": "Ombudsman",
+    "text": "Ombudsman\nAn independent body that settles disputes between consumers and financial firms, such as insurers27. In Australia, this is AFCA for most insurance6.\nLearn more"
+  },
+  {
     "objectID": "glossary.html#oshc",
     "href": "glossary.html#oshc",
     "title": "Glossary",
@@ -770,11 +798,32 @@
     "text": "Overseas Visitors Health Cover (OVHC)\nAustralia Health cover for visitors who cannot use Medicare. Some visas require it29.\nLearn more"
   },
   {
+    "objectID": "glossary.html#peril",
+    "href": "glossary.html#peril",
+    "title": "Glossary",
+    "section": "Peril",
+    "text": "Peril\nAn event a policy covers, such as fire or storm23. See listed events.\nLearn more"
+  },
+  {
     "objectID": "glossary.html#policy",
     "href": "glossary.html#policy",
     "title": "Glossary",
     "section": "Policy",
     "text": "Policy\nThe insurance contract, setting out what is covered and what is not11.\nLearn more"
+  },
+  {
+    "objectID": "glossary.html#policy-limit",
+    "href": "glossary.html#policy-limit",
+    "title": "Glossary",
+    "section": "Policy limit",
+    "text": "Policy limit\nThe most a policy will pay, as set out in the policy23. See sum insured.\nLearn more"
+  },
+  {
+    "objectID": "glossary.html#pps",
+    "href": "glossary.html#pps",
+    "title": "Glossary",
+    "section": "Policyholder protection scheme",
+    "text": "Policyholder protection scheme\nA scheme that can help policyholders if an insurer fails. Each country decides whether to have one30, p. 17. For example, the UK scheme pays 90% or 100% of valid claims against a failed insurer31. In Australia, the Financial Claims Scheme can pay valid claims if a general insurer fails32.\nLearn more"
   },
   {
     "objectID": "glossary.html#pre-existing-condition",
@@ -805,6 +854,20 @@
     "text": "Reinsurance\nInsurance for insurers. Insurers buy it to protect themselves against large losses36, p. 11; 37.\nLearn more"
   },
   {
+    "objectID": "glossary.html#replacement-cost",
+    "href": "glossary.html#replacement-cost",
+    "title": "Glossary",
+    "section": "Replacement cost",
+    "text": "Replacement cost\nThe cost to replace an item or rebuild a home, without taking off depreciation2; 3. Compare actual cash value.\nLearn more"
+  },
+  {
+    "objectID": "glossary.html#risk-rating",
+    "href": "glossary.html#risk-rating",
+    "title": "Glossary",
+    "section": "Risk rating",
+    "text": "Risk rating\nA way of pricing where each person pays a premium that reflects their own risk12. Compare community rating.\nLearn more"
+  },
+  {
     "objectID": "glossary.html#sum-insured",
     "href": "glossary.html#sum-insured",
     "title": "Glossary",
@@ -831,6 +894,13 @@
     "title": "Glossary",
     "section": "Underinsurance",
     "text": "Underinsurance\nWhen insurance will not cover the full cost to rebuild, repair or replace what was lost38.\nLearn more"
+  },
+  {
+    "objectID": "glossary.html#underwriting",
+    "href": "glossary.html#underwriting",
+    "title": "Glossary",
+    "section": "Underwriting",
+    "text": "Underwriting\nHow an insurer assesses how likely a loss is and how much it could cost, and sets the premium to match41.\nLearn more"
   },
   {
     "objectID": "glossary.html#waiting-period",
@@ -1320,14 +1390,14 @@
     "href": "about.html#why-this-site-exists",
     "title": "Insurance Explained",
     "section": "Why this site exists",
-    "text": "Why this site exists\nInsurance costs have become a major part of the cost-of-living debate in Australia. Useful information is published by the Australian Bureau of Statistics, APRA, ASIC, the ACCC, the Reserve Bank, the Actuaries Institute and others. Each serves a different purpose, and their measures are easy to misread when combined.\nThe site covers the risks people face in everyday life and the main types of insurance. These include home and contents, car, private health, life, travel and insurance through super. Guides are organised around situations such as renting, owning a home, supporting a family, preparing for retirement and moving to Australia. Insurance basics explains how insurance works in short lessons.\nThe price data and pricing explainers focus on home building, home contents and motor vehicle insurance, including compulsory third party (CTP) insurance. A separate explainer covers annuities and lifetime pensions, which pay income in retirement.\nInsurance Explained brings these sources into one place and explains what each one measures. It helps answer four questions:\n\nWhat is happening? How insurance prices, claims, risks and affordability are changing.\nWhy is it happening? Which explanations are supported by evidence, and how strongly.\nWhy does it matter? The consequences for households, insurers, policymakers and society.\nWhat can be done? Practical steps for consumers, and options for insurers, regulators and governments."
+    "text": "Why this site exists\nThe site has two layers. Insurance basics, the glossary and the interactive models explain how insurance works in general, with examples from several countries. The guides to situations, types of insurance, using insurance, and prices and the system cover Australia. How to use this site explains the layout.\nAustralia is the first country covered in detail. Other countries may be added later, with collaborators who can keep them accurate. Insurance costs have become a major part of the cost-of-living debate in Australia. Useful information is published by the Australian Bureau of Statistics, APRA, ASIC, the ACCC, the Reserve Bank, the Actuaries Institute and others. Each serves a different purpose, and their measures are easy to misread when combined.\nThe Australian guides cover the risks people face in everyday life and the main types of insurance. These include home and contents, car, private health, life, travel and insurance through super. Guides are organised around situations such as renting, owning a home, supporting a family, preparing for retirement and moving to Australia.\nThe price data and pricing explainers focus on home building, home contents and motor vehicle insurance, including compulsory third party (CTP) insurance. A separate explainer covers annuities and lifetime pensions, which pay income in retirement.\nInsurance Explained brings these sources into one place and explains what each one measures. It helps answer four questions:\n\nWhat is happening? How insurance prices, claims, risks and affordability are changing.\nWhy is it happening? Which explanations are supported by evidence, and how strongly.\nWhy does it matter? The consequences for households, insurers, policymakers and society.\nWhat can be done? Practical steps for consumers, and options for insurers, regulators and governments."
   },
   {
     "objectID": "about.html#how-this-site-relates-to-moneysmart",
     "href": "about.html#how-this-site-relates-to-moneysmart",
     "title": "Insurance Explained",
     "section": "How this site relates to Moneysmart",
-    "text": "How this site relates to Moneysmart\nMoneysmart, run by ASIC, gives practical guidance and tools to help people make money decisions, including about insurance. Insurance Explained focuses on understanding. It explains how insurance works, why prices change and differ, and what protections policyholders have, with data and published evidence. It links to Moneysmart and other official sources for practical steps."
+    "text": "How this site relates to Moneysmart\nMoneysmart, run by ASIC, gives practical guidance and tools to help people make money decisions, including about insurance. Insurance Explained focuses on understanding. It explains how insurance works, why prices change and differ, and what protections policyholders have, with data and published evidence. It links to Moneysmart and other official sources for practical steps. In other countries, government services such as the Financial Consumer Agency of Canada play a similar role to Moneysmart. The lessons cite them for general points."
   },
   {
     "objectID": "about.html#who-runs-this-site",
@@ -2329,75 +2399,5 @@
     "title": "Reading a policy",
     "section": "Keep learning",
     "text": "Keep learning\n\nWhat does a policy cover and exclude?, an Insurance basics lesson\nHome and contents insurance\nMaking a claim\nWhat can consumers do about rising premiums?\n\n\nLast reviewed 11 December 2026."
-  },
-  {
-    "objectID": "glossary.html#actual-cash-value",
-    "href": "glossary.html#actual-cash-value",
-    "title": "Glossary",
-    "section": "Actual cash value",
-    "text": "Actual cash value\nThe cost of an item when new, minus depreciation for its age and wear. The term is used in the United States and Canada2; 3. Compare replacement cost.\nLearn more"
-  },
-  {
-    "objectID": "glossary.html#deductible",
-    "href": "glossary.html#deductible",
-    "title": "Glossary",
-    "section": "Deductible",
-    "text": "Deductible\nThe name used in the United States and Canada for the excess. It is the amount of a claim you pay before the insurer pays the rest14.\nLearn more"
-  },
-  {
-    "objectID": "glossary.html#liability-insurance",
-    "href": "glossary.html#liability-insurance",
-    "title": "Glossary",
-    "section": "Liability insurance",
-    "text": "Liability insurance\nInsurance that covers losses you cause to other people. For example, car liability insurance covers injury or death your car causes to others20. Most US states require drivers to carry a minimum amount of liability cover21.\nLearn more"
-  },
-  {
-    "objectID": "glossary.html#ombudsman",
-    "href": "glossary.html#ombudsman",
-    "title": "Glossary",
-    "section": "Ombudsman",
-    "text": "Ombudsman\nAn independent body that settles disputes between consumers and financial firms, such as insurers27. In Australia, this is AFCA for most insurance6.\nLearn more"
-  },
-  {
-    "objectID": "glossary.html#peril",
-    "href": "glossary.html#peril",
-    "title": "Glossary",
-    "section": "Peril",
-    "text": "Peril\nAn event a policy covers, such as fire or storm23. See listed events.\nLearn more"
-  },
-  {
-    "objectID": "glossary.html#policy-limit",
-    "href": "glossary.html#policy-limit",
-    "title": "Glossary",
-    "section": "Policy limit",
-    "text": "Policy limit\nThe most a policy will pay, as set out in the policy23. See sum insured.\nLearn more"
-  },
-  {
-    "objectID": "glossary.html#pps",
-    "href": "glossary.html#pps",
-    "title": "Glossary",
-    "section": "Policyholder protection scheme",
-    "text": "Policyholder protection scheme\nA scheme that can help policyholders if an insurer fails. Each country decides whether to have one30, p. 17. For example, the UK scheme pays 90% or 100% of valid claims against a failed insurer31. In Australia, the Financial Claims Scheme can pay valid claims if a general insurer fails32.\nLearn more"
-  },
-  {
-    "objectID": "glossary.html#replacement-cost",
-    "href": "glossary.html#replacement-cost",
-    "title": "Glossary",
-    "section": "Replacement cost",
-    "text": "Replacement cost\nThe cost to replace an item or rebuild a home, without taking off depreciation2; 3. Compare actual cash value.\nLearn more"
-  },
-  {
-    "objectID": "glossary.html#risk-rating",
-    "href": "glossary.html#risk-rating",
-    "title": "Glossary",
-    "section": "Risk rating",
-    "text": "Risk rating\nA way of pricing where each person pays a premium that reflects their own risk12. Compare community rating.\nLearn more"
-  },
-  {
-    "objectID": "glossary.html#underwriting",
-    "href": "glossary.html#underwriting",
-    "title": "Glossary",
-    "section": "Underwriting",
-    "text": "Underwriting\nHow an insurer assesses how likely a loss is and how much it could cost, and sets the premium to match41.\nLearn more"
   }
 ]
