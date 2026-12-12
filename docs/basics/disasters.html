@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-AU" xml:lang="en-AU"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Why shared losses from storms, floods and cyclones are harder to pool, how reinsurance helps, and an interactive model of disaster years.">
+
+<title>What happens when disaster strikes many people at once? – Insurance Explained</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../images/mark.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-17cc67b0583eccdf7bd2a23567986824.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-F11HECZVN7"></script>
+
+<script type="text/javascript">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+
+
+</head>
+
+<body class="nav-fixed explainer quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-xl " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../images/mark.svg" alt="Insurance Explained" class="navbar-logo light-content">
+    <img src="../images/mark.svg" alt="Insurance Explained" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Insurance Explained</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../basics.html"> 
+<span class="menu-text">Basics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../situations.html"> 
+<span class="menu-text">Your situation</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../types-of-insurance.html"> 
+<span class="menu-text">Types of insurance</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../using-insurance.html"> 
+<span class="menu-text">Using insurance</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-prices-and-trends" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Prices and trends</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-prices-and-trends">    
+        <li>
+    <a class="dropdown-item" href="../trends.html">
+ <span class="dropdown-text">Insurance trends</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../why-premiums-change.html">
+ <span class="dropdown-text">Why premiums change</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../key-figures.html">
+ <span class="dropdown-text">Key figures</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-more" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">More</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-more">    
+        <li>
+    <a class="dropdown-item" href="../explainers.html">
+ <span class="dropdown-text">Explainers</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../glossary.html">
+ <span class="dropdown-text">Glossary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../commentary.html">
+ <span class="dropdown-text">Commentary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../about.html">
+ <span class="dropdown-text">About</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#losses-that-happen-together" id="toc-losses-that-happen-together" class="nav-link active" data-scroll-target="#losses-that-happen-together">Losses that happen together</a></li>
+  <li><a href="#try-it-add-disaster-years" id="toc-try-it-add-disaster-years" class="nav-link" data-scroll-target="#try-it-add-disaster-years">Try it: add disaster years</a></li>
+  <li><a href="#what-the-model-shows" id="toc-what-the-model-shows" class="nav-link" data-scroll-target="#what-the-model-shows">What the model shows</a></li>
+  <li><a href="#how-insurers-and-governments-respond" id="toc-how-insurers-and-governments-respond" class="nav-link" data-scroll-target="#how-insurers-and-governments-respond">How insurers and governments respond</a></li>
+  <li><a href="#in-australia" id="toc-in-australia" class="nav-link" data-scroll-target="#in-australia">In Australia</a></li>
+  <li><a href="#bibliography" id="toc-bibliography" class="nav-link" data-scroll-target="#bibliography">Sources</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">What happens when disaster strikes many people at once?</h1>
+</div>
+
+<div>
+  <div class="description">
+    Why shared losses from storms, floods and cyclones are harder to pool, how reinsurance helps, and an interactive model of disaster years.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><span class="kicker-line">Insurance basics · Lesson 8 of 9</span></p>
+<div class="advice-note">
+<p>This lesson gives general information. It is not financial product advice. The model uses made-up numbers.</p>
+</div>
+<div class="short-answer">
+<p><span class="label">Short answer</span></p>
+<p>Pooling works best when losses happen independently. A major storm, flood or cyclone can cause losses for many policyholders at once. Insurers buy reinsurance to help pay claims when losses are higher than expected<span class="citation" data-cites="icafact"><sup><a href="#ref-icafact" role="doc-biblioref">1</a></sup></span>. For some risks, governments have set up their own reinsurance pools<span class="citation" data-cites="arpc accc2020"><sup><a href="#ref-arpc" role="doc-biblioref">2</a>; <a href="#ref-accc2020" role="doc-biblioref">3, p. 538</a></sup></span>.</p>
+</div>
+<section id="losses-that-happen-together" class="level2">
+<h2 class="anchored" data-anchor-id="losses-that-happen-together">Losses that happen together</h2>
+<p>In <a href="../learn/risk-pooling.html">lesson 2</a>, each household’s loss was independent. A bigger pool made the cost per household steadier. Natural disasters break that pattern, because one event can damage many homes in the same area.</p>
+<div class="example">
+<p><span class="label">From the Insurance Council</span></p>
+<p>The 2022 floods caused $7.17 billion in insured losses from more than 300,000 claims<span class="citation" data-cites="ica2023"><sup><a href="#ref-ica2023" role="doc-biblioref">4</a></sup></span>. In 2025, extreme weather caused $4.8 billion in insured losses, up from $585 million in 2024<span class="citation" data-cites="ica2026"><sup><a href="#ref-ica2026" role="doc-biblioref">5</a></sup></span>.</p>
+</div>
+</section>
+<section id="try-it-add-disaster-years" class="level2">
+<h2 class="anchored" data-anchor-id="try-it-add-disaster-years">Try it: add disaster years</h2>
+<p>The model uses the same 1,000 households and $100,000 loss as lesson 2. In a normal year, each household has a 1% chance of a loss. In a disaster year, many more households have a loss at once. Move the sliders to change how often disaster years happen and how bad they are.</p>
+<div class="pool" id="dz">
+  <div class="pool-controls">
+    <label class="pool-slider">
+      <span class="pool-slider-label">Chance of a disaster year <strong id="dz-q-out">5%</strong></span>
+      <input type="range" id="dz-q" min="0" max="20" step="1" value="5">
+    </label>
+    <label class="pool-slider">
+      <span class="pool-slider-label">Chance of a loss in a disaster year <strong id="dz-pd-out">20%</strong></span>
+      <input type="range" id="dz-pd" min="5" max="50" step="5" value="20">
+    </label>
+  </div>
+  <div class="pool-tiles" aria-live="polite">
+    <div class="pool-tile"><span class="pool-tile-label">Cost per household, normal year</span><span class="pool-tile-value" id="dz-normal">$1,000</span></div>
+    <div class="pool-tile"><span class="pool-tile-label">Cost per household, disaster year</span><span class="pool-tile-value" id="dz-dis">$20,000</span></div>
+    <div class="pool-tile pool-tile-accent"><span class="pool-tile-label">Expected cost per household, averaged over all years</span><span class="pool-tile-value" id="dz-avg">$1,950</span></div>
+    <div class="pool-tile"><span class="pool-tile-label">Disaster years in 30 years, on average</span><span class="pool-tile-value" id="dz-n">1.5</span></div>
+  </div>
+  <div class="pool-buttons" style="margin-top:16px">
+    <button type="button" class="btn btn-primary btn-sm" id="dz-run">Simulate 30 years</button>
+  </div>
+  <div class="pool-history">
+    <p class="pool-history-title">Cost per household in each simulated year</p>
+    <svg id="dz-hist" viewbox="0 0 360 150" role="img" aria-label="Bar chart of the cost per household in 30 simulated years. Disaster years are highlighted."></svg>
+    <p class="pool-legend"><span class="pool-key pool-key-bar"></span> Normal year <span class="pool-key pool-key-loss"></span> Disaster year <span class="pool-key pool-key-line"></span> Expected cost</p>
+  </div>
+  <p class="pool-result" id="dz-result" aria-live="polite">Press <strong>Simulate 30 years</strong> to see a run of years.</p>
+  <p class="pool-method">How the model works. Each year is a disaster year with the chance set above. Households have a loss independently within each year, with a 1% chance in a normal year. Tile figures are expected values, so a simulated year can differ. A bigger pool makes normal years steadier, but a disaster year costs about the same per household whatever the pool's size, because the disaster affects the whole pool. All figures are made up for illustration.</p>
+</div>
+</section>
+<section id="what-the-model-shows" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-model-shows">What the model shows</h2>
+<ul>
+<li><strong>Most years look calm.</strong> The cost per household stays near $1,000.</li>
+<li><strong>Then a disaster year arrives.</strong> The cost per household jumps many times higher, because many households have a loss at once.</li>
+<li><strong>A bigger pool does not fix this.</strong> Adding more households from the same area smooths normal years. It does not spread a disaster year, because the disaster hits much of the pool together.</li>
+<li><strong>The average rises.</strong> Even rare disaster years push up the expected cost per household, and so the premium.</li>
+</ul>
+</section>
+<section id="how-insurers-and-governments-respond" class="level2">
+<h2 class="anchored" data-anchor-id="how-insurers-and-governments-respond">How insurers and governments respond</h2>
+<p><strong>Reinsurance.</strong> Insurers buy reinsurance on a global market. It helps them pay claims when losses are higher than expected, such as after a major storm or flood<span class="citation" data-cites="icafact"><sup><a href="#ref-icafact" role="doc-biblioref">1</a></sup></span>. Insurers generally buy it for their whole portfolio, typically to protect against large natural peril events<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">3, p. 100</a></sup></span>.</p>
+<p><strong>Capital.</strong> APRA requires insurers to hold capital to protect against large losses, or several smaller catastrophe losses in one year. Buying reinsurance generally reduces the capital an insurer needs to hold<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">3, p. 100</a></sup></span>.</p>
+<p><strong>Costs flow to premiums.</strong> Insurers build the expected cost of natural hazard claims into each property’s premium<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">3, pp. 60, 62</a></sup></span>. Higher disaster losses also raise reinsurance costs, which insurers pass on through higher premiums<span class="citation" data-cites="rbafsr2023"><sup><a href="#ref-rbafsr2023" role="doc-biblioref">6</a></sup></span>. The Actuaries Institute found that home premium increases in the year to March 2024 were mainly a result of higher reinsurance costs during 2023<span class="citation" data-cites="actuaries2024"><sup><a href="#ref-actuaries2024" role="doc-biblioref">7</a></sup></span>.</p>
+<p><strong>Government pools.</strong> A 2018 Treasury review found that, without the government’s terrorism reinsurance pool, there would likely be a market failure in terrorism insurance<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">3, p. 538</a></sup></span>. The Australian Government set up a cyclone reinsurance pool from 1 July 2022, backed by a $10 billion government guarantee<span class="citation" data-cites="arpc"><sup><a href="#ref-arpc" role="doc-biblioref">2</a></sup></span>.</p>
+</section>
+<section id="in-australia" class="level2">
+<h2 class="anchored" data-anchor-id="in-australia">In Australia</h2>
+<ul>
+<li><strong>The cyclone reinsurance pool</strong> covers cyclone and related flood risk for home, contents, strata and small business policies<span class="citation" data-cites="arpc"><sup><a href="#ref-arpc" role="doc-biblioref">2</a></sup></span>. The ACCC found that after insurers joined, average home premiums per $100,000 sum insured in higher cyclone risk areas fell 11% in the first year<span class="citation" data-cites="accc2026"><sup><a href="#ref-accc2026" role="doc-biblioref">8</a></sup></span>.</li>
+<li><strong>Looking ahead.</strong> APRA’s 2026 climate stress test found that, under a scenario with higher physical risks, expected annual losses from weather-related events could rise from less than $7 billion a year in 2024 to more than $16 billion by 2050, in 2024 dollars. APRA states that this is a stress scenario, not a forecast<span class="citation" data-cites="apra2026"><sup><a href="#ref-apra2026" role="doc-biblioref">9</a></sup></span>.</li>
+<li><strong>If an insurer fails.</strong> The Financial Claims Scheme can pay valid claims if a general insurer fails<span class="citation" data-cites="aprafcs"><sup><a href="#ref-aprafcs" role="doc-biblioref">10</a></sup></span>. <a href="../basics/protections.html">Lesson 9</a> explains more.</li>
+</ul>
+<p><a href="../explainers/natural-disasters.html">How do natural disasters affect insurance premiums?</a> explains disaster pricing in more depth.</p>
+<div class="self-check">
+<p><span class="sc-title">Check your understanding</span></p>
+<div class="q" data-answer="2">
+<p>1. Why are natural disasters harder to pool than house fires?</p>
+<ol type="1">
+<li>Disasters are always smaller.</li>
+<li>One disaster can cause losses for many policyholders at once.</li>
+<li>Disasters are never covered by insurance.</li>
+</ol>
+<div class="why">
+<p>Pooling works best when losses are independent. A storm, flood or cyclone can damage many homes in the same area at the same time.</p>
+</div>
+</div>
+<div class="q" data-answer="1">
+<p>2. What is one way insurers protect themselves against a very large disaster year?</p>
+<ol type="1">
+<li>They buy reinsurance.</li>
+<li>They stop paying claims.</li>
+<li>They refund premiums.</li>
+</ol>
+<div class="why">
+<p>Reinsurance helps insurers pay claims when losses are higher than expected, such as after a major storm or flood.</p>
+</div>
+</div>
+<div class="q" data-answer="2">
+<p>3. In the model, what happens to the cost per household in a disaster year if the pool gets bigger?</p>
+<ol type="1">
+<li>It falls close to the normal-year cost.</li>
+<li>It stays about the same.</li>
+<li>It rises without limit.</li>
+</ol>
+<div class="why">
+<p>The disaster affects the whole pool, so adding more households from the same area does not spread it. A bigger pool only makes normal years steadier.</p>
+</div>
+</div>
+</div>
+<div class="lesson-nav">
+<p><a href="../basics/premiums-differ.html">← Lesson 7: Why do people pay different premiums?</a> <a href="../basics/protections.html">Next: Who protects policyholders? →</a></p>
+</div>
+<div class="review-line">
+<p>Last reviewed 12 December 2026.</p>
+</div>
+<script>
+(function () {
+  var N = 1000, LOSS = 100000, P = 0.01, YEARS = 30;
+  var qEl = document.getElementById('dz-q'), pdEl = document.getElementById('dz-pd');
+  var hist = document.getElementById('dz-hist');
+  var years = [];
+  function money(x) { return '$' + Math.round(x).toLocaleString('en-AU'); }
+  function q() { return parseFloat(qEl.value) / 100; }
+  function pd() { return parseFloat(pdEl.value) / 100; }
+  function expected() { return ((1 - q()) * P + q() * pd()) * LOSS; }
+  function update() {
+    document.getElementById('dz-q-out').textContent = Math.round(q() * 100) + '%';
+    document.getElementById('dz-pd-out').textContent = Math.round(pd() * 100) + '%';
+    document.getElementById('dz-normal').textContent = money(P * LOSS);
+    document.getElementById('dz-dis').textContent = money(pd() * LOSS);
+    document.getElementById('dz-avg').textContent = money(expected());
+    document.getElementById('dz-n').textContent = (q() * YEARS).toLocaleString('en-AU', { maximumFractionDigits: 1 });
+  }
+  function draw() {
+    var W = 360, H = 150, top = 8, bottom = 20;
+    var exp = expected();
+    var max = Math.max(exp * 2, Math.max.apply(null, years.map(function (y) { return y.cost; }).concat([pd() * LOSS * 1.1])));
+    var y = function (v) { return H - bottom - (v / max) * (H - top - bottom); };
+    var bw = W / YEARS;
+    var html = '<line x1="0" x2="' + W + '" y1="' + (H - bottom) + '" y2="' + (H - bottom) + '" class="pool-axis"/>';
+    years.forEach(function (v, i) {
+      html += '<rect x="' + (i * bw + 1) + '" y="' + y(v.cost) + '" width="' + (bw - 2) + '" height="' + Math.max((H - bottom) - y(v.cost), 0.5) + '" class="' + (v.disaster ? 'dz-bar-dis' : 'pool-bar') + '"/>';
+    });
+    html += '<line x1="0" x2="' + W + '" y1="' + y(exp) + '" y2="' + y(exp) + '" class="pool-exp-line"/>';
+    html += '<text x="' + W + '" y="' + (y(exp) - 4) + '" text-anchor="end" class="pool-hist-label">' + money(exp) + '</text>';
+    if (years.length) {
+      html += '<text x="2" y="' + (H - 5) + '" class="pool-hist-label">Year 1</text>';
+      html += '<text x="' + W + '" y="' + (H - 5) + '" text-anchor="end" class="pool-hist-label">Year ' + YEARS + '</text>';
+    }
+    hist.innerHTML = html;
+  }
+  function run() {
+    years = [];
+    for (var t = 0; t < YEARS; t++) {
+      var dis = Math.random() < q(), p = dis ? pd() : P, count = 0;
+      for (var i = 0; i < N; i++) if (Math.random() < p) count++;
+      years.push({ cost: count * LOSS / N, disaster: dis });
+    }
+    draw();
+    var nd = years.filter(function (y) { return y.disaster; }).length;
+    var worst = Math.max.apply(null, years.map(function (y) { return y.cost; }));
+    var avg = years.reduce(function (a, y) { return a + y.cost; }, 0) / YEARS;
+    document.getElementById('dz-result').innerHTML = 'This run had <strong>' + nd + (nd === 1 ? ' disaster year' : ' disaster years') +
+      '</strong>. The costliest year cost <strong>' + money(worst) + ' per household</strong>. The average over 30 years was ' + money(avg) + ' per household.';
+  }
+  function reset() {
+    update();
+    years = [];
+    draw();
+    document.getElementById('dz-result').innerHTML = 'Press <strong>Simulate 30 years</strong> to see a run of years.';
+  }
+  qEl.addEventListener('input', reset);
+  pdEl.addEventListener('input', reset);
+  document.getElementById('dz-run').addEventListener('click', run);
+  reset();
+})();
+</script>
+
+
+</section>
+<section id="bibliography" class="level1 unnumbered">
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">Sources</h2><div id="refs" class="references csl-bib-body" role="list">
+<div id="ref-icafact" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">Insurance Council of Australia. <span class="nocase">Australia’s insurance industry snapshot 2025</span>. Published online 2025. <a href="https://insurancecouncil.com.au/wp-content/uploads/2025/06/INCA015-Fact-Pack-2025_v3.6.pdf">https://insurancecouncil.com.au/wp-content/uploads/2025/06/INCA015-Fact-Pack-2025_v3.6.pdf</a></div>
+</div>
+<div id="ref-arpc" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">ARPC. <span>The Cyclone Pool</span>. Published online 2026. <a href="https://arpc.gov.au/reinsurance-pools/cyclone">https://arpc.gov.au/reinsurance-pools/cyclone</a></div>
+</div>
+<div id="ref-accc2020" class="csl-entry" role="listitem">
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">ACCC. <em><span class="nocase">Northern Australia Insurance Inquiry: Final report</span></em>. <span>Australian Competition and Consumer Commission</span>; 2020. <a href="https://www.accc.gov.au/about-us/publications/northern-australia-insurance-inquiry-final-report">https://www.accc.gov.au/about-us/publications/northern-australia-insurance-inquiry-final-report</a></div>
+</div>
+<div id="ref-ica2023" class="csl-entry" role="listitem">
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Insurance Council of Australia. <span class="nocase">Inquiry on insurers’ 2022 flood response welcomed</span>. Published online July 2023. <a href="https://insurancecouncil.com.au/?p=4590">https://insurancecouncil.com.au/?p=4590</a></div>
+</div>
+<div id="ref-ica2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">Insurance Council of Australia. <span class="nocase">Hail events push extreme weather costs to $4.8 billion in 2025</span>. Published online April 2026. <a href="https://insurancecouncil.com.au/resource/hail-events-push-extreme-weather-costs-to-4-8-billion-in-2025/">https://insurancecouncil.com.au/resource/hail-events-push-extreme-weather-costs-to-4-8-billion-in-2025/</a></div>
+</div>
+<div id="ref-rbafsr2023" class="csl-entry" role="listitem">
+<div class="csl-left-margin">6. </div><div class="csl-right-inline">Reserve Bank of Australia. <span class="nocase">Financial Stability Review, October 2023: Resilience of the Australian financial system</span>. Published online 2023. <a href="https://www.rba.gov.au/publications/fsr/2023/oct/australian-financial-system.html">https://www.rba.gov.au/publications/fsr/2023/oct/australian-financial-system.html</a></div>
+</div>
+<div id="ref-actuaries2024" class="csl-entry" role="listitem">
+<div class="csl-left-margin">7. </div><div class="csl-right-inline">Actuaries Institute. <em><span class="nocase">Home Insurance Affordability and Home Loans at Risk</span></em>. Actuaries Institute; 2024. <a href="https://www.actuaries.asn.au/research-analysis/thought-leadership/home-insurance-affordability-and-home-loans-at-risk">https://www.actuaries.asn.au/research-analysis/thought-leadership/home-insurance-affordability-and-home-loans-at-risk</a></div>
+</div>
+<div id="ref-accc2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">8. </div><div class="csl-right-inline">ACCC. <span class="nocase">Cyclone reinsurance pool reduces premiums in high-risk areas but affordability pressures persist</span>. Published online June 2026. <a href="https://www.accc.gov.au/media-release/cyclone-reinsurance-pool-reduces-premiums-in-high-risk-areas-but-affordability-pressures-persist">https://www.accc.gov.au/media-release/cyclone-reinsurance-pool-reduces-premiums-in-high-risk-areas-but-affordability-pressures-persist</a></div>
+</div>
+<div id="ref-apra2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">9. </div><div class="csl-right-inline">APRA. <em><span class="nocase">Mind the Gap: An Insurance Climate Vulnerability Assessment</span></em>. Australian Prudential Regulation Authority; 2026. <a href="https://www.apra.gov.au/mind-gap-an-insurance-climate-vulnerability-assessment">https://www.apra.gov.au/mind-gap-an-insurance-climate-vulnerability-assessment</a></div>
+</div>
+<div id="ref-aprafcs" class="csl-entry" role="listitem">
+<div class="csl-left-margin">10. </div><div class="csl-right-inline">APRA. <span class="nocase">Financial Claims Scheme: General insurers</span>. Published online 2026. <a href="https://www.apra.gov.au/financial-claims-scheme-general-insurers">https://www.apra.gov.au/financial-claims-scheme-general-insurers</a></div>
+</div>
+</div></section></div></main> <!-- /main -->
+<script>
+// Self-check questions: turns each .self-check .q list into answer buttons.
+// Nothing is stored or sent. Without JavaScript, the questions and explanations show as plain text.
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.self-check .q').forEach(function (q) {
+    var ans = parseInt(q.getAttribute('data-answer'), 10);
+    var ol = q.querySelector('ol');
+    var why = q.querySelector('.why');
+    if (!ol || !why || !ans) return;
+    why.hidden = true;
+    var wrap = document.createElement('div');
+    wrap.className = 'sc-options';
+    wrap.setAttribute('role', 'group');
+    var fb = document.createElement('p');
+    fb.className = 'sc-feedback';
+    fb.setAttribute('aria-live', 'polite');
+    var again = document.createElement('button');
+    again.type = 'button';
+    again.className = 'sc-again';
+    again.textContent = 'Try again';
+    again.hidden = true;
+    Array.prototype.forEach.call(ol.children, function (li, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sc-option';
+      b.innerHTML = li.innerHTML;
+      b.addEventListener('click', function () {
+        wrap.querySelectorAll('button').forEach(function (x, j) {
+          x.disabled = true;
+          if (j === ans - 1) x.classList.add('sc-correct');
+        });
+        if (i !== ans - 1) b.classList.add('sc-wrong');
+        fb.textContent = i === ans - 1 ? 'Correct.' : 'Not quite. The correct answer is marked.';
+        why.hidden = false;
+        again.hidden = false;
+      });
+      wrap.appendChild(b);
+    });
+    again.addEventListener('click', function () {
+      wrap.querySelectorAll('button').forEach(function (x) {
+        x.disabled = false;
+        x.classList.remove('sc-correct', 'sc-wrong');
+      });
+      fb.textContent = '';
+      why.hidden = true;
+      again.hidden = true;
+    });
+    ol.replaceWith(wrap);
+    why.before(fb);
+    why.after(again);
+  });
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/insurance\.feihuang\.org");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Insurance Explained · A public information project by <a href="https://www.feihuang.org">Fei Huang</a>, UNSW Sydney.<br> General information only. Not financial product advice. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p><a href="https://www.ai4insurance.org">AI4Insurance Lab</a> · <a href="../about.html#data">Data sources</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
