@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-Hans" xml:lang="zh-Hans"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="按风险定价、统一定价和居住地点的影响，以及一个互动模型：如果保险池对每个人收取相同的价格，会发生什么。">
+
+<title>为什么不同的人支付不同的保险费？ – Insurance Explained</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../images/mark.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-e0579db97cfac608a80f58db4268b6aa.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "没有结果",
+    "search-matching-documents-text": "匹配的文档",
+    "search-copy-link-title": "复制搜索链接",
+    "search-hide-matches-text": "隐藏其它匹配结果",
+    "search-more-match-text": "更多匹配结果",
+    "search-more-matches-text": "更多匹配结果",
+    "search-clear-button-title": "清除",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "提交",
+    "search-label": "搜索"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-F11HECZVN7"></script>
+
+<script type="text/javascript">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+
+
+</head>
+
+<body class="nav-fixed explainer quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-xl " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../images/mark.svg" alt="Insurance Explained" class="navbar-logo light-content">
+    <img src="../../images/mark.svg" alt="Insurance Explained" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Insurance Explained</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="搜索"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="展开或折叠导航栏" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-start-here" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Start here</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-start-here">    
+        <li class="dropdown-header">How insurance works, wherever you live</li>
+        <li>
+    <a class="dropdown-item" href="../../basics.html">
+ <span class="dropdown-text">Insurance basics</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../how-to-use.html">
+ <span class="dropdown-text">How to use this site</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../glossary.html">
+ <span class="dropdown-text">Glossary</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../situations.html"> 
+<span class="menu-text">Your situation <abbr class="nav-au" title="Australia">AU</abbr></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../types-of-insurance.html"> 
+<span class="menu-text">Types of insurance <abbr class="nav-au" title="Australia">AU</abbr></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../using-insurance.html"> 
+<span class="menu-text">Using insurance <abbr class="nav-au" title="Australia">AU</abbr></span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-prices-and-the-system-abbr-classnav-au-titleaustraliaauabbr" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Prices and the system <abbr class="nav-au" title="Australia">AU</abbr></span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-prices-and-the-system-abbr-classnav-au-titleaustraliaauabbr">    
+        <li class="dropdown-header">Data and analysis on insurance in Australia</li>
+        <li>
+    <a class="dropdown-item" href="../../trends.html">
+ <span class="dropdown-text">Insurance trends</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../why-premiums-change.html">
+ <span class="dropdown-text">Why premiums change</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../key-figures.html">
+ <span class="dropdown-text">Key figures</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../../explainers.html">
+ <span class="dropdown-text">Explainers</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../commentary.html">
+ <span class="dropdown-text">Commentary</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-about" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">About</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-about">    
+        <li>
+    <a class="dropdown-item" href="../../about.html">
+ <span class="dropdown-text">About this site</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../about.html#data">
+ <span class="dropdown-text">Data and methods</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../about.html#how-to-cite">
+ <span class="dropdown-text">How to cite</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../about.html#contact">
+ <span class="dropdown-text">Contact</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">本页内容</h2>
+   
+  <ul>
+  <li><a href="#哪些因素影响你的保险费" id="toc-哪些因素影响你的保险费" class="nav-link active" data-scroll-target="#哪些因素影响你的保险费">哪些因素影响你的保险费</a></li>
+  <li><a href="#按风险定价和统一定价" id="toc-按风险定价和统一定价" class="nav-link" data-scroll-target="#按风险定价和统一定价">按风险定价和统一定价</a></li>
+  <li><a href="#试一试同一个保险池两种定价方式" id="toc-试一试同一个保险池两种定价方式" class="nav-link" data-scroll-target="#试一试同一个保险池两种定价方式">试一试：同一个保险池，两种定价方式</a></li>
+  <li><a href="#模型说明了什么" id="toc-模型说明了什么" class="nav-link" data-scroll-target="#模型说明了什么">模型说明了什么</a></li>
+  <li><a href="#法律的限制" id="toc-法律的限制" class="nav-link" data-scroll-target="#法律的限制">法律的限制</a></li>
+  <li><a href="#在澳大利亚" id="toc-在澳大利亚" class="nav-link" data-scroll-target="#在澳大利亚">在澳大利亚</a></li>
+  <li><a href="#本课用词" id="toc-本课用词" class="nav-link" data-scroll-target="#本课用词">本课用词</a></li>
+  <li><a href="#bibliography" id="toc-bibliography" class="nav-link" data-scroll-target="#bibliography">资料来源</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">为什么不同的人支付不同的保险费？</h1>
+</div>
+
+<div>
+  <div class="description">
+    按风险定价、统一定价和居住地点的影响，以及一个互动模型：如果保险池对每个人收取相同的价格，会发生什么。
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="lang-switch">
+<p>其他语言：<a href="../../basics/premiums-differ.html"><span lang="en">English</span></a></p>
+</div>
+<p><span class="kicker-line">保险基础 · 第7课（共9课）</span></p>
+<div class="advice-note">
+<p>本课提供一般性信息，不构成金融产品建议。模型中的数字是虚构的。</p>
+</div>
+<div class="short-answer">
+<p><span class="label">简要回答</span></p>
+<p>保险公司会评估损失发生的可能性和可能的金额，并据此确定保险费。这叫做核保（underwriting）<span class="citation" data-cites="icafact"><sup><a href="#ref-icafact" role="doc-biblioref">1</a></sup></span>。如果保险公司认为你更有可能提出索赔，就可能收取更高的保险费<span class="citation" data-cites="fcachow"><sup><a href="#ref-fcachow" role="doc-biblioref">2</a></sup></span>。房屋保险和汽车保险通常按风险定价，所以不同的人保险费不同。有些保险则采用统一定价。在澳大利亚，私人健康保险就是这样，同一份保单，每个人支付的价格相同<span class="citation" data-cites="healthphi"><sup><a href="#ref-healthphi" role="doc-biblioref">3</a></sup></span>。</p>
+</div>
+<section id="哪些因素影响你的保险费" class="level2">
+<h2 class="anchored" data-anchor-id="哪些因素影响你的保险费">哪些因素影响你的保险费</h2>
+<p>在给你保险之前，保险公司会评估你的风险。如果它认为你更有可能提出索赔，就可能收取更高的保险费<span class="citation" data-cites="fcachow"><sup><a href="#ref-fcachow" role="doc-biblioref">2</a></sup></span>。澳大利亚的 Moneysmart 举了一些风险较高的例子：位于洪水区的房屋、去犯罪率高的国家旅行，以及高风险的工作<span class="citation" data-cites="msinsurance"><sup><a href="#ref-msinsurance" role="doc-biblioref">4</a></sup></span>。</p>
+<p><strong>汽车保险。</strong>保险费取决于汽车的类型和价值、谁开车、开车的频率和里程、你住在哪里、汽车停放在哪里，以及你选择的保障类型和免赔额<span class="citation" data-cites="mscar"><sup><a href="#ref-mscar" role="doc-biblioref">5</a></sup></span>。加拿大和美国的政府指南列出了类似的因素，包括你的驾驶记录、居住地点、汽车本身和用车多少<span class="citation" data-cites="fcaccar naicauto"><sup><a href="#ref-fcaccar" role="doc-biblioref">6</a>; <a href="#ref-naicauto" role="doc-biblioref">7</a></sup></span>。</p>
+<p><strong>房屋保险。</strong>ACCC 对澳大利亚北部保险市场的调查发现，保险公司对洪水、气旋和山火等每一种自然灾害分别建模<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">8</a>, p.&nbsp;62</sup></span>。数据越详细，保险公司就越能按每一个地址定价，而不只是按邮政编码或地区定价<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">8</a>, p.&nbsp;ix</sup></span>。保险公司把自然灾害索赔的预期费用计入每处房产的保险费<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">8</a>, pp.&nbsp;60, 62</sup></span>。</p>
+<div class="example">
+<p><span class="label">来自 ACCC</span></p>
+<p>2024–25年度，西澳大利亚州北部的房屋和家庭财产保险平均保费接近每年5,000澳元。在澳大利亚北部以外的地区，平均保费为2,310澳元<span class="citation" data-cites="accc2026"><sup><a href="#ref-accc2026" role="doc-biblioref">9</a></sup></span>。</p>
+</div>
+</section>
+<section id="按风险定价和统一定价" class="level2">
+<h2 class="anchored" data-anchor-id="按风险定价和统一定价">按风险定价和统一定价</h2>
+<p>在保险池中分担费用，大致有两种方式。</p>
+<ul>
+<li><strong>按风险定价（risk rating）。</strong>每个人支付的价格反映自己的风险。房屋保险和汽车保险通常采用这种方式<span class="citation" data-cites="healthphi fcachow"><sup><a href="#ref-fcachow" role="doc-biblioref">2</a>; <a href="#ref-healthphi" role="doc-biblioref">3</a></sup></span>。</li>
+<li><strong>统一定价（community rating）。</strong>无论风险高低，同一份保单每个人支付相同的价格。在澳大利亚，私人健康保险采用这种方式，保险公司不能拒绝为你投保<span class="citation" data-cites="healthphi phiabout"><sup><a href="#ref-healthphi" role="doc-biblioref">3</a>; <a href="#ref-phiabout" role="doc-biblioref">10</a></sup></span>。</li>
+</ul>
+<p>两种方式各有利弊。下面的模型说明了这一点。</p>
+</section>
+<section id="试一试同一个保险池两种定价方式" class="level2">
+<h2 class="anchored" data-anchor-id="试一试同一个保险池两种定价方式">试一试：同一个保险池，两种定价方式</h2>
+<p>假设一个保险池里有1,000户家庭，就像<a href="../../zh/learn/risk-pooling.html">第2课</a>中那样。有些家庭遭受100,000元损失的可能性更高，比如因为住在容易发生洪水的地方。拖动滑块，可以改变各组的情况。</p>
+<div class="pool" id="rd">
+  <div class="pool-controls">
+    <label class="pool-slider">
+      <span class="pool-slider-label">高风险家庭所占比例 <strong id="rd-h-out">20%</strong></span>
+      <input type="range" id="rd-h" min="5" max="50" step="5" value="20">
+    </label>
+    <label class="pool-slider">
+      <span class="pool-slider-label">高风险家庭遭受损失的可能性 <strong id="rd-ph-out">5%</strong></span>
+      <input type="range" id="rd-ph" min="2" max="20" step="1" value="5">
+    </label>
+    <label class="pool-slider">
+      <span class="pool-slider-label">低风险家庭遭受损失的可能性 <strong id="rd-pl-out">1%</strong></span>
+      <input type="range" id="rd-pl" min="0.5" max="2" step="0.5" value="1">
+    </label>
+    <label class="pool-slider">
+      <span class="pool-slider-label">离开保险池的低风险家庭比例 <strong id="rd-x-out">0%</strong></span>
+      <input type="range" id="rd-x" min="0" max="80" step="10" value="0">
+    </label>
+  </div>
+  <div class="rd-grid" aria-live="polite">
+    <div class="rd-col">
+      <p class="rd-head">按风险定价</p>
+      <div class="rd-row"><span class="rd-label">低风险家庭</span><span class="rd-bar"><span class="rd-fill rd-low" id="rd-rr-l-bar"></span></span><span class="rd-val" id="rd-rr-l">1,000元</span></div>
+      <div class="rd-row"><span class="rd-label">高风险家庭</span><span class="rd-bar"><span class="rd-fill rd-high" id="rd-rr-h-bar"></span></span><span class="rd-val" id="rd-rr-h">5,000元</span></div>
+    </div>
+    <div class="rd-col">
+      <p class="rd-head">统一定价</p>
+      <div class="rd-row"><span class="rd-label">低风险家庭</span><span class="rd-bar"><span class="rd-fill rd-same" id="rd-cr-l-bar"></span></span><span class="rd-val" id="rd-cr-l">1,800元</span></div>
+      <div class="rd-row"><span class="rd-label">高风险家庭</span><span class="rd-bar"><span class="rd-fill rd-same" id="rd-cr-h-bar"></span></span><span class="rd-val" id="rd-cr-h">1,800元</span></div>
+    </div>
+  </div>
+  <p class="rd-summary" id="rd-summary" aria-live="polite"></p>
+  <p class="pool-method">模型怎样计算：和第2课一样，每份保险费只包括预期索赔费用。真实的保险费还包括再保险、运营费用、佣金、利润和税费。在统一定价下，留在保险池中的每户家庭都支付保险池的平均预期费用。所有数字都是为了说明而虚构的。</p>
+</div>
+</section>
+<section id="模型说明了什么" class="level2">
+<h2 class="anchored" data-anchor-id="模型说明了什么">模型说明了什么</h2>
+<ul>
+<li><strong>在按风险定价下，</strong>每户家庭为自己的预期损失付费。高风险家庭可能面临高得多的价格。在澳大利亚，APRA 估计，住独立式住宅的家庭中，大约每7户就有1户可能因为保险费负担不起而没有保险<span class="citation" data-cites="apra2026"><sup><a href="#ref-apra2026" role="doc-biblioref">11</a></sup></span>。</li>
+<li><strong>在统一定价下，</strong>低风险家庭支付的比自己的预期费用多，高风险家庭支付的少。这个差额是从一组家庭转移到另一组家庭的。</li>
+<li><strong>如果低风险家庭离开，</strong>保险池中高风险家庭的比例就会上升，统一价格也会上涨。拖动最后一个滑块可以看到这一点。</li>
+</ul>
+<p><a href="../../explainers/data-and-fairness.html">保险公司怎样使用数据，什么时候会不公平？</a>（英文）更深入地讨论公平问题。</p>
+</section>
+<section id="法律的限制" class="level2">
+<h2 class="anchored" data-anchor-id="法律的限制">法律的限制</h2>
+<p>保险公司并不总是可以随意使用任何信息。规则因国家而异。在澳大利亚，根据联邦法律，在某些情况下允许因年龄、残疾或性别而区别对待。大体上，这种区别对待必须基于可以合理依赖的精算或统计数据，并且考虑到这些数据是合理的<span class="citation" data-cites="adact ddact sdact"><sup><a href="#ref-adact" role="doc-biblioref">12</a>–<a href="#ref-sdact" role="doc-biblioref">14</a></sup></span>。《种族歧视法》没有这样的豁免<span class="citation" data-cites="ahrc2022"><sup><a href="#ref-ahrc2022" role="doc-biblioref">15</a></sup></span>。</p>
+</section>
+<section id="在澳大利亚" class="level2">
+<h2 class="anchored" data-anchor-id="在澳大利亚">在澳大利亚</h2>
+<ul>
+<li><strong>私人健康保险</strong>采用统一定价。保险公司不能拒绝为你投保<span class="citation" data-cites="mshealth phiabout"><sup><a href="#ref-phiabout" role="doc-biblioref">10</a>; <a href="#ref-mshealth" role="doc-biblioref">16</a></sup></span>。</li>
+<li><strong>强制第三者保险</strong>因州而异。在澳大利亚首都领地（ACT），这项计划采用统一定价，同一车辆类别的驾车人支付相同的保险费<span class="citation" data-cites="actpremiums"><sup><a href="#ref-actpremiums" role="doc-biblioref">17</a></sup></span>。在昆士兰州，保险费不取决于驾驶人的年龄或驾驶记录，也不取决于车龄或车辆所在地<span class="citation" data-cites="maicpricing"><sup><a href="#ref-maicpricing" role="doc-biblioref">18</a></sup></span>。</li>
+<li><strong>气旋再保险池</strong>于2022年7月1日启动，由政府提供100亿澳元的担保<span class="citation" data-cites="arpc"><sup><a href="#ref-arpc" role="doc-biblioref">19</a></sup></span>。ACCC 发现，保险公司加入再保险池后的第一年，气旋风险较高地区每100,000澳元保险金额的平均房屋保费下降了11%。在没有气旋风险的地区，平均保费上涨了6%<span class="citation" data-cites="accc2026"><sup><a href="#ref-accc2026" role="doc-biblioref">9</a></sup></span>。</li>
+<li><strong>解释保险费。</strong>ASIC 发现，在其审查的汽车保险中，没有一家保险公司在报价和续保文件中解释决定保险费的主要因素<span class="citation" data-cites="asic2026"><sup><a href="#ref-asic2026" role="doc-biblioref">20</a></sup></span>。</li>
+</ul>
+</section>
+<section id="本课用词" class="level2">
+<h2 class="anchored" data-anchor-id="本课用词">本课用词</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>中文</th>
+<th>英文</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>核保</td>
+<td>underwriting</td>
+<td>评估损失发生的可能性和金额，并据此确定保险费<span class="citation" data-cites="icafact"><sup><a href="#ref-icafact" role="doc-biblioref">1</a></sup></span></td>
+</tr>
+<tr class="even">
+<td>按风险定价</td>
+<td>risk rating</td>
+<td>每个人支付的价格反映自己的风险<span class="citation" data-cites="healthphi"><sup><a href="#ref-healthphi" role="doc-biblioref">3</a></sup></span></td>
+</tr>
+<tr class="odd">
+<td>统一定价</td>
+<td>community rating</td>
+<td>无论风险高低，同一份保单每个人支付相同的价格<span class="citation" data-cites="healthphi"><sup><a href="#ref-healthphi" role="doc-biblioref">3</a></sup></span></td>
+</tr>
+</tbody>
+</table>
+<div class="self-check">
+<p><span class="sc-title">检查你的理解</span></p>
+<div class="q" data-answer="2">
+<p>1. 房屋保险按风险定价。这是什么意思？</p>
+<ol type="1">
+<li>同一份保单，每个人支付相同的价格。</li>
+<li>保险费反映每处房产自己的风险，所以不同的人保险费不同。</li>
+<li>每份保险费都由政府确定。</li>
+</ol>
+<div class="why">
+<p>在按风险定价下，保险公司评估每处房产或每个人遭受损失的可能性和金额，并据此确定保险费。</p>
+</div>
+</div>
+<div class="q" data-answer="1">
+<p>2. 在统一定价下，和自己的预期费用相比，低风险家庭的保险费会怎样？</p>
+<ol type="1">
+<li>比自己的预期费用多。</li>
+<li>比自己的预期费用少。</li>
+<li>正好等于自己的预期费用。</li>
+</ol>
+<div class="why">
+<p>每个人都支付保险池的平均费用。低风险家庭支付的比自己的预期费用多，高风险家庭支付的少。</p>
+</div>
+</div>
+<div class="q" data-answer="2">
+<p>3. 在一个统一定价的保险池中，一些低风险家庭离开了。在模型中，统一价格会怎样？</p>
+<ol type="1">
+<li>下降。</li>
+<li>上涨。</li>
+<li>不变。</li>
+</ol>
+<div class="why">
+<p>留在保险池中的家庭平均风险更高。所以平均预期费用和统一价格都会上涨。</p>
+</div>
+</div>
+</div>
+<div class="lesson-nav">
+<p><a href="../../zh/basics/cover-and-exclusions.html">← 第6课：保险单承保什么、不承保什么？</a> <a href="../../zh/basics/disasters.html">下一课：当灾害同时影响很多人时，会发生什么？→</a></p>
+</div>
+<div class="review-line">
+<p>最后审阅：2026年12月12日。</p>
+</div>
+<script>
+(function () {
+  var LOSS = 100000, N = 1000;
+  var els = { h: 'rd-h', ph: 'rd-ph', pl: 'rd-pl', x: 'rd-x' };
+  Object.keys(els).forEach(function (k) { els[k] = document.getElementById(els[k]); });
+  function money(x) { return Math.round(x).toLocaleString('zh-CN') + '元'; }
+  function pct(x) { return x.toLocaleString('zh-CN', { maximumFractionDigits: 1 }) + '%'; }
+  function set(id, v) { document.getElementById(id).textContent = v; }
+  function bar(id, v, max) { document.getElementById(id).style.width = Math.max(1, 100 * v / max) + '%'; }
+  function update() {
+    var h = parseFloat(els.h.value) / 100, ph = parseFloat(els.ph.value) / 100;
+    var pl = parseFloat(els.pl.value) / 100, x = parseFloat(els.x.value) / 100;
+    set('rd-h-out', pct(h * 100)); set('rd-ph-out', pct(ph * 100));
+    set('rd-pl-out', pct(pl * 100)); set('rd-x-out', pct(x * 100));
+    var low = pl * LOSS, high = ph * LOSS;
+    var nHigh = N * h, nLow = N * (1 - h) * (1 - x);
+    var shared = (nLow * low + nHigh * high) / (nLow + nHigh);
+    var max = Math.max(high, shared);
+    set('rd-rr-l', money(low)); set('rd-rr-h', money(high));
+    set('rd-cr-l', money(shared)); set('rd-cr-h', money(shared));
+    bar('rd-rr-l-bar', low, max); bar('rd-rr-h-bar', high, max);
+    bar('rd-cr-l-bar', shared, max); bar('rd-cr-h-bar', shared, max);
+    var txt = '在统一定价下，每户家庭支付<strong>' + money(shared) + '</strong>。' +
+      '低风险家庭比自己的预期费用<strong>多付' + money(shared - low) + '</strong>。' +
+      '高风险家庭<strong>少付' + money(high - shared) + '</strong>。';
+    if (x > 0) {
+      var before = (N * (1 - h) * low + nHigh * high) / (N * (1 - h) + nHigh);
+      txt += '有' + pct(x * 100) + '的低风险家庭离开后，保险池剩下' + Math.round(nLow + nHigh).toLocaleString('zh-CN') +
+        '户家庭，统一价格比所有家庭都留下时高' + money(shared - before) + '。';
+    }
+    document.getElementById('rd-summary').innerHTML = txt;
+  }
+  Object.keys(els).forEach(function (k) { els[k].addEventListener('input', update); });
+  update();
+})();
+</script>
+
+
+</section>
+<section id="bibliography" class="level1 unnumbered">
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">资料来源</h2><div id="refs" class="references csl-bib-body" role="list">
+<div id="ref-icafact" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">Insurance Council of Australia. <span>Australia’s insurance industry snapshot 2025</span>. 网络首发 2025年. <a href="https://insurancecouncil.com.au/wp-content/uploads/2025/06/INCA015-Fact-Pack-2025_v3.6.pdf">https://insurancecouncil.com.au/wp-content/uploads/2025/06/INCA015-Fact-Pack-2025_v3.6.pdf</a></div>
+</div>
+<div id="ref-fcachow" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">Financial Consumer Agency of Canada. How insurance works. 网络首发 2025年. <a href="https://www.canada.ca/en/financial-consumer-agency/services/insurance/determining-insurance-needs.html">https://www.canada.ca/en/financial-consumer-agency/services/insurance/determining-insurance-needs.html</a></div>
+</div>
+<div id="ref-healthphi" class="csl-entry" role="listitem">
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">Department of Health, Disability and Ageing. <span>About private health insurance</span>. 网络首发 2026年. <a href="https://www.health.gov.au/topics/private-health-insurance/about-private-health-insurance">https://www.health.gov.au/topics/private-health-insurance/about-private-health-insurance</a></div>
+</div>
+<div id="ref-msinsurance" class="csl-entry" role="listitem">
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Moneysmart. <span>Insurance</span>. 网络首发 2026年. <a href="https://moneysmart.gov.au/insurance">https://moneysmart.gov.au/insurance</a></div>
+</div>
+<div id="ref-mscar" class="csl-entry" role="listitem">
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">Moneysmart. <span>Choosing car insurance</span>. 网络首发 2026年. <a href="https://moneysmart.gov.au/car-insurance/choosing-car-insurance">https://moneysmart.gov.au/car-insurance/choosing-car-insurance</a></div>
+</div>
+<div id="ref-fcaccar" class="csl-entry" role="listitem">
+<div class="csl-left-margin">6. </div><div class="csl-right-inline">Financial Consumer Agency of Canada. Car insurance. 网络首发 2025年. <a href="https://www.canada.ca/en/financial-consumer-agency/services/insurance/car.html">https://www.canada.ca/en/financial-consumer-agency/services/insurance/car.html</a></div>
+</div>
+<div id="ref-naicauto" class="csl-entry" role="listitem">
+<div class="csl-left-margin">7. </div><div class="csl-right-inline">National Association of Insurance Commissioners. Auto insurance. <a href="https://content.naic.org/consumer/auto-insurance.htm">https://content.naic.org/consumer/auto-insurance.htm</a></div>
+</div>
+<div id="ref-accc2020" class="csl-entry" role="listitem">
+<div class="csl-left-margin">8. </div><div class="csl-right-inline">ACCC. <em><span>Northern Australia Insurance Inquiry: Final report</span></em>. <span>Australian Competition and Consumer Commission</span>; 2020年. <a href="https://www.accc.gov.au/about-us/publications/northern-australia-insurance-inquiry-final-report">https://www.accc.gov.au/about-us/publications/northern-australia-insurance-inquiry-final-report</a></div>
+</div>
+<div id="ref-accc2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">9. </div><div class="csl-right-inline">ACCC. <span>Cyclone reinsurance pool reduces premiums in high-risk areas but affordability pressures persist</span>. 网络首发 2026年6月. <a href="https://www.accc.gov.au/media-release/cyclone-reinsurance-pool-reduces-premiums-in-high-risk-areas-but-affordability-pressures-persist">https://www.accc.gov.au/media-release/cyclone-reinsurance-pool-reduces-premiums-in-high-risk-areas-but-affordability-pressures-persist</a></div>
+</div>
+<div id="ref-phiabout" class="csl-entry" role="listitem">
+<div class="csl-left-margin">10. </div><div class="csl-right-inline"><span class="nocase">privatehealth.gov.au</span>. <span>Private health insurance</span>. 网络首发 2026年. <a href="https://www.privatehealth.gov.au/health_insurance/index.htm">https://www.privatehealth.gov.au/health_insurance/index.htm</a></div>
+</div>
+<div id="ref-apra2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">11. </div><div class="csl-right-inline">APRA. <em><span>Mind the Gap: An Insurance Climate Vulnerability Assessment</span></em>. Australian Prudential Regulation Authority; 2026年. <a href="https://www.apra.gov.au/mind-gap-an-insurance-climate-vulnerability-assessment">https://www.apra.gov.au/mind-gap-an-insurance-climate-vulnerability-assessment</a></div>
+</div>
+<div id="ref-adact" class="csl-entry" role="listitem">
+<div class="csl-left-margin">12. </div><div class="csl-right-inline">Commonwealth of Australia. <span>Age Discrimination Act 2004</span>. 网络首发 2004年. <a href="https://www.legislation.gov.au/C2004A01302/latest/text">https://www.legislation.gov.au/C2004A01302/latest/text</a></div>
+</div>
+<div id="ref-ddact" class="csl-entry" role="listitem">
+<div class="csl-left-margin">13. </div><div class="csl-right-inline">Commonwealth of Australia. <span>Disability Discrimination Act 1992</span>. 网络首发 1992年. <a href="https://www.legislation.gov.au/C2004A04426/latest/text">https://www.legislation.gov.au/C2004A04426/latest/text</a></div>
+</div>
+<div id="ref-sdact" class="csl-entry" role="listitem">
+<div class="csl-left-margin">14. </div><div class="csl-right-inline">Commonwealth of Australia. <span>Sex Discrimination Act 1984</span>. 网络首发 1984年. <a href="https://www.legislation.gov.au/C2004A02868/latest/text">https://www.legislation.gov.au/C2004A02868/latest/text</a></div>
+</div>
+<div id="ref-ahrc2022" class="csl-entry" role="listitem">
+<div class="csl-left-margin">15. </div><div class="csl-right-inline">Australian Human Rights Commission, Actuaries Institute. <em><span>Guidance resource: Artificial intelligence and discrimination in insurance pricing and underwriting</span></em>. Australian Human Rights Commission; 2022年. <a href="https://humanrights.gov.au/resource-hub/human-rights/guidance-resource-ai-and-discrimination-insurance">https://humanrights.gov.au/resource-hub/human-rights/guidance-resource-ai-and-discrimination-insurance</a></div>
+</div>
+<div id="ref-mshealth" class="csl-entry" role="listitem">
+<div class="csl-left-margin">16. </div><div class="csl-right-inline">Moneysmart. <span>Health insurance</span>. 网络首发 2026年. <a href="https://moneysmart.gov.au/other-types-of-insurance/health-insurance">https://moneysmart.gov.au/other-types-of-insurance/health-insurance</a></div>
+</div>
+<div id="ref-actpremiums" class="csl-entry" role="listitem">
+<div class="csl-left-margin">17. </div><div class="csl-right-inline">ACT Treasury. <span>How MAI insurance premiums are set</span>. 网络首发 2026年. <a href="https://www.treasury.act.gov.au/maic/your-mai-insurance/how-mai-insurance-premiums-are-set">https://www.treasury.act.gov.au/maic/your-mai-insurance/how-mai-insurance-premiums-are-set</a></div>
+</div>
+<div id="ref-maicpricing" class="csl-entry" role="listitem">
+<div class="csl-left-margin">18. </div><div class="csl-right-inline">MAIC. <span>Pricing</span>. 网络首发 2026年. <a href="https://maic.qld.gov.au/for-drivers/ctp-insurance-premiums/">https://maic.qld.gov.au/for-drivers/ctp-insurance-premiums/</a></div>
+</div>
+<div id="ref-arpc" class="csl-entry" role="listitem">
+<div class="csl-left-margin">19. </div><div class="csl-right-inline">ARPC. <span>The Cyclone Pool</span>. 网络首发 2026年. <a href="https://arpc.gov.au/reinsurance-pools/cyclone">https://arpc.gov.au/reinsurance-pools/cyclone</a></div>
+</div>
+<div id="ref-asic2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">20. </div><div class="csl-right-inline">ASIC. <em><span>Road testing transparency in car insurance premiums</span></em>. <span>Australian Securities and Investments Commission</span>; 2026年. <a href="https://asic.gov.au/regulatory-resources/find-a-document/reports/rep-838-road-testing-transparency-in-car-insurance-premiums/">https://asic.gov.au/regulatory-resources/find-a-document/reports/rep-838-road-testing-transparency-in-car-insurance-premiums/</a></div>
+</div>
+</div></section></div></main> <!-- /main -->
+<script>
+// Self-check questions: turns each .self-check .q list into answer buttons.
+// Nothing is stored or sent. Without JavaScript, the questions and explanations show as plain text.
+document.addEventListener('DOMContentLoaded', function () {
+  var zh = (document.documentElement.lang || '').indexOf('zh') === 0;
+  var T = zh ? { again: '再试一次', right: '正确。', wrong: '不太对。正确答案已标出。' }
+             : { again: 'Try again', right: 'Correct.', wrong: 'Not quite. The correct answer is marked.' };
+  document.querySelectorAll('.self-check .q').forEach(function (q) {
+    var ans = parseInt(q.getAttribute('data-answer'), 10);
+    var ol = q.querySelector('ol');
+    var why = q.querySelector('.why');
+    if (!ol || !why || !ans) return;
+    why.hidden = true;
+    var wrap = document.createElement('div');
+    wrap.className = 'sc-options';
+    wrap.setAttribute('role', 'group');
+    var fb = document.createElement('p');
+    fb.className = 'sc-feedback';
+    fb.setAttribute('aria-live', 'polite');
+    var again = document.createElement('button');
+    again.type = 'button';
+    again.className = 'sc-again';
+    again.textContent = T.again;
+    again.hidden = true;
+    Array.prototype.forEach.call(ol.children, function (li, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sc-option';
+      b.innerHTML = li.innerHTML;
+      b.addEventListener('click', function () {
+        wrap.querySelectorAll('button').forEach(function (x, j) {
+          x.disabled = true;
+          if (j === ans - 1) x.classList.add('sc-correct');
+        });
+        if (i !== ans - 1) b.classList.add('sc-wrong');
+        fb.textContent = i === ans - 1 ? T.right : T.wrong;
+        why.hidden = false;
+        again.hidden = false;
+      });
+      wrap.appendChild(b);
+    });
+    again.addEventListener('click', function () {
+      wrap.querySelectorAll('button').forEach(function (x) {
+        x.disabled = false;
+        x.classList.remove('sc-correct', 'sc-wrong');
+      });
+      fb.textContent = '';
+      why.hidden = true;
+      again.hidden = true;
+    });
+    ol.replaceWith(wrap);
+    why.before(fb);
+    why.after(again);
+  });
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "已复制");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "已复制");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/insurance\.feihuang\.org");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Insurance Explained · A public information project by <a href="https://www.feihuang.org">Fei Huang</a>, UNSW Sydney.<br> General information only. Not financial product advice. Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p><a href="https://www.ai4insurance.org">AI4Insurance Lab</a> · <a href="../../about.html#data">Data sources</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
