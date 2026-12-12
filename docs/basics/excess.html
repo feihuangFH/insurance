@@ -63,7 +63,7 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-58ba073eccc20bbf0173fabb1d6a7fca.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-e0579db97cfac608a80f58db4268b6aa.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -476,6 +476,9 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 // Self-check questions: turns each .self-check .q list into answer buttons.
 // Nothing is stored or sent. Without JavaScript, the questions and explanations show as plain text.
 document.addEventListener('DOMContentLoaded', function () {
+  var zh = (document.documentElement.lang || '').indexOf('zh') === 0;
+  var T = zh ? { again: '再试一次', right: '正确。', wrong: '不太对。正确答案已标出。' }
+             : { again: 'Try again', right: 'Correct.', wrong: 'Not quite. The correct answer is marked.' };
   document.querySelectorAll('.self-check .q').forEach(function (q) {
     var ans = parseInt(q.getAttribute('data-answer'), 10);
     var ol = q.querySelector('ol');
@@ -491,7 +494,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var again = document.createElement('button');
     again.type = 'button';
     again.className = 'sc-again';
-    again.textContent = 'Try again';
+    again.textContent = T.again;
     again.hidden = true;
     Array.prototype.forEach.call(ol.children, function (li, i) {
       var b = document.createElement('button');
@@ -504,7 +507,7 @@ document.addEventListener('DOMContentLoaded', function () {
           if (j === ans - 1) x.classList.add('sc-correct');
         });
         if (i !== ans - 1) b.classList.add('sc-wrong');
-        fb.textContent = i === ans - 1 ? 'Correct.' : 'Not quite. The correct answer is marked.';
+        fb.textContent = i === ans - 1 ? T.right : T.wrong;
         why.hidden = false;
         again.hidden = false;
       });
