@@ -340,7 +340,7 @@
     "href": "learn/risk-pooling.html#what-the-model-leaves-out",
     "title": "How risk pooling works",
     "section": "What the model leaves out",
-    "text": "What the model leaves out\nCosts on top of claims. Premiums also cover reinsurance and running costs1. Australia’s competition regulator, the ACCC, lists the costs insurers consider when setting a home insurance premium. These are expected claims costs, reinsurance, operating costs, commissions and a margin for profit or return on capital2, p. 61. Taxes are added on top2, p. 54. What a premium pays for explains more.\nRisks that differ. In the model, every household has the same chance of a loss. Home and car insurance are risk rated, so premiums differ between policyholders1. Some insurance is community rated instead. In Australia, private health insurance works this way, so everyone pays the same price for a particular policy3. How do insurers use data, and when can it be unfair? explains more.\nLosses that happen together. In the model, losses are independent. A major storm or flood can cause losses for many policyholders at once. Insurers buy reinsurance, often called insurance for insurance companies, to help pay claims when losses are higher than expected1; 4. How do natural disasters affect insurance premiums? explains more.\n\nCheck your understanding\n\n1. Each of 1,000 households has a 1% chance of a $100,000 loss each year. What is the expected loss per household?\n\n$100\n$1,000\n$100,000\n\n\nThe pool expects 10 losses of $100,000, a total of $1,000,000. Shared across 1,000 households, that is $1,000 each.\n\n\n\n2. In the model, why does a bigger pool make the cost per household steadier?\n\nLosses stop happening in big pools.\nOver many households, the share of losses each year stays closer to the expected amount.\nEach loss gets smaller.\n\n\nThe chance and size of each loss stay the same. In a big pool, the number of losses each year stays closer to what is expected, so the cost per household varies less.\n\n\n\n3. Which of these does the model leave out?\n\nCosts on top of claims, such as reinsurance and running costs.\nHouseholds.\nLosses.\n\n\nThe model shares only the cost of losses. Real premiums also cover reinsurance, running costs, commissions and a margin for profit, with taxes on top. Lesson 3 explains these."
+    "text": "What the model leaves out\nCosts on top of claims. Premiums also cover reinsurance and running costs1. Australia’s competition regulator, the ACCC, lists the costs insurers consider when setting a home insurance premium. These are expected claims costs, reinsurance, operating costs, commissions and a margin for profit or return on capital4, p. 61. Taxes are added on top4, p. 54. What a premium pays for explains more.\nRisks that differ. In the model, every household has the same chance of a loss. Home and car insurance are risk rated, so premiums differ between policyholders1. Some insurance is community rated instead. In Australia, private health insurance works this way, so everyone pays the same price for a particular policy5. How do insurers use data, and when can it be unfair? explains more.\nLosses that happen together. In the model, losses are independent. Pooling works best when they are2, p. 9. A major storm or flood can cause losses for many policyholders at once. Insurers buy reinsurance, often called insurance for insurance companies, to help pay claims when losses are higher than expected1; 6. How do natural disasters affect insurance premiums? explains more.\n\nCheck your understanding\n\n1. Each of 1,000 households has a 1% chance of a $100,000 loss each year. What is the expected loss per household?\n\n$100\n$1,000\n$100,000\n\n\nThe pool expects 10 losses of $100,000, a total of $1,000,000. Shared across 1,000 households, that is $1,000 each.\n\n\n\n2. In the model, why does a bigger pool make the cost per household steadier?\n\nLosses stop happening in big pools.\nOver many households, the share of losses each year stays closer to the expected amount.\nEach loss gets smaller.\n\n\nThe chance and size of each loss stay the same. In a big pool, the number of losses each year stays closer to what is expected, so the cost per household varies less.\n\n\n\n3. Which of these does the model leave out?\n\nCosts on top of claims, such as reinsurance and running costs.\nHouseholds.\nLosses.\n\n\nThe model shares only the cost of losses. Real premiums also cover reinsurance, running costs, commissions and a margin for profit, with taxes on top. Lesson 3 explains these."
   },
   {
     "objectID": "learn/risk-pooling.html#keep-learning",
@@ -826,11 +826,18 @@
     "text": "Policyholder protection scheme\nA scheme that can help policyholders if an insurer fails. Each country decides whether to have one30, p. 17. For example, the UK scheme pays 90% or 100% of valid claims against a failed insurer31. In Australia, the Financial Claims Scheme can pay valid claims if a general insurer fails32.\nLearn more"
   },
   {
+    "objectID": "glossary.html#pooling",
+    "href": "glossary.html#pooling",
+    "title": "Glossary",
+    "section": "Pooling",
+    "text": "Pooling\nCombining the losses of many people or firms and sharing them among the group. Each member pays a smaller, more certain amount for protection against a larger, uncertain loss33, p. 6. As a pool grows, its actual losses tend to come closer to its expected losses33, p. 7.\nLearn more"
+  },
+  {
     "objectID": "glossary.html#pre-existing-condition",
     "href": "glossary.html#pre-existing-condition",
     "title": "Glossary",
     "section": "Pre-existing condition",
-    "text": "Pre-existing condition\nA health condition you had before taking out a policy. Travel and pet insurance often exclude pre-existing conditions33; 34. Australia For private health insurance in Australia, it is a condition you had signs or symptoms of in the six months before joining or upgrading35.\nLearn more"
+    "text": "Pre-existing condition\nA health condition you had before taking out a policy. Travel and pet insurance often exclude pre-existing conditions34; 35. Australia For private health insurance in Australia, it is a condition you had signs or symptoms of in the six months before joining or upgrading36.\nLearn more"
   },
   {
     "objectID": "glossary.html#premium",
@@ -851,7 +858,7 @@
     "href": "glossary.html#reinsurance",
     "title": "Glossary",
     "section": "Reinsurance",
-    "text": "Reinsurance\nInsurance for insurers. Insurers buy it to protect themselves against large losses36, p. 11; 37.\nLearn more"
+    "text": "Reinsurance\nInsurance for insurers. Insurers buy it to protect themselves against large losses37, p. 11; 38.\nLearn more"
   },
   {
     "objectID": "glossary.html#replacement-cost",
@@ -872,49 +879,49 @@
     "href": "glossary.html#sum-insured",
     "title": "Glossary",
     "section": "Sum insured",
-    "text": "Sum insured\nA set amount a policy covers. In the United States it is often called the policy limit23. Some home policies cover the total replacement cost instead38.\nLearn more"
+    "text": "Sum insured\nA set amount a policy covers. In the United States it is often called the policy limit23. Some home policies cover the total replacement cost instead39.\nLearn more"
   },
   {
     "objectID": "glossary.html#tpd",
     "href": "glossary.html#tpd",
     "title": "Glossary",
     "section": "Total and permanent disability (TPD) insurance",
-    "text": "Total and permanent disability (TPD) insurance\nInsurance that pays a lump sum if illness or injury means you can never work again39.\nLearn more"
+    "text": "Total and permanent disability (TPD) insurance\nInsurance that pays a lump sum if illness or injury means you can never work again40.\nLearn more"
   },
   {
     "objectID": "glossary.html#trauma",
     "href": "glossary.html#trauma",
     "title": "Glossary",
     "section": "Trauma insurance",
-    "text": "Trauma insurance\nInsurance that pays a lump sum on diagnosis of a serious illness or injury listed in the policy, such as cancer or a stroke40.\nLearn more"
+    "text": "Trauma insurance\nInsurance that pays a lump sum on diagnosis of a serious illness or injury listed in the policy, such as cancer or a stroke41.\nLearn more"
   },
   {
     "objectID": "glossary.html#underinsurance",
     "href": "glossary.html#underinsurance",
     "title": "Glossary",
     "section": "Underinsurance",
-    "text": "Underinsurance\nWhen insurance will not cover the full cost to rebuild, repair or replace what was lost38.\nLearn more"
+    "text": "Underinsurance\nWhen insurance will not cover the full cost to rebuild, repair or replace what was lost39.\nLearn more"
   },
   {
     "objectID": "glossary.html#underwriting",
     "href": "glossary.html#underwriting",
     "title": "Glossary",
     "section": "Underwriting",
-    "text": "Underwriting\nHow an insurer assesses how likely a loss is and how much it could cost, and sets the premium to match41.\nLearn more"
+    "text": "Underwriting\nHow an insurer assesses how likely a loss is and how much it could cost, and sets the premium to match42.\nLearn more"
   },
   {
     "objectID": "glossary.html#waiting-period",
     "href": "glossary.html#waiting-period",
     "title": "Glossary",
     "section": "Waiting period",
-    "text": "Waiting period\nThe time before you can claim. Common in private health and income protection insurance35.\nLearn more"
+    "text": "Waiting period\nThe time before you can claim. Common in private health and income protection insurance36.\nLearn more"
   },
   {
     "objectID": "glossary.html#workers-compensation",
     "href": "glossary.html#workers-compensation",
     "title": "Glossary",
     "section": "Workers compensation",
-    "text": "Workers compensation\nAustralia Insurance that employers in Australia must hold to cover workers who become sick or injured because of work42.\nLearn more\n\nLast reviewed 12 December 2026. Definitions are drawn from official sources in Australia, Canada and the United States, and from international bodies. They are general information only."
+    "text": "Workers compensation\nAustralia Insurance that employers in Australia must hold to cover workers who become sick or injured because of work43.\nLearn more\n\nLast reviewed 12 December 2026. Definitions are drawn from official sources in Australia, Canada and the United States, and from international bodies. They are general information only."
   },
   {
     "objectID": "explainers/what-is-insurance.html",
@@ -1222,21 +1229,21 @@
     "href": "basics/what-insurance-is-for.html#how-insurance-helps",
     "title": "What is insurance for?",
     "section": "How insurance helps",
-    "text": "How insurance helps\nMoneysmart, the Australian Government’s money guide, describes insurance as a safety net for when things go wrong4. Many people pay premiums. The premiums are pooled into a fund. The fund pays the claims of people who suffer a loss2.\n\nExample\nPhones, tablets and laptops can easily be lost, damaged or stolen. Insurance can help pay to repair or replace them5.\n\nLesson 2 shows with an interactive model why pooling makes costs easier to predict."
+    "text": "How insurance helps\nMoneysmart, the Australian Government’s money guide, describes insurance as a safety net for when things go wrong4. Many people pay premiums. The premiums are pooled into a fund. The fund pays the claims of people who suffer a loss2. In effect, each person pays a smaller, more certain amount for protection against a larger, uncertain loss5, p. 6.\n\nExample\nPhones, tablets and laptops can easily be lost, damaged or stolen. Insurance can help pay to repair or replace them6.\n\nLesson 2 shows with an interactive model why pooling makes costs easier to predict."
   },
   {
     "objectID": "basics/what-insurance-is-for.html#when-insurance-may-not-be-worth-it",
     "href": "basics/what-insurance-is-for.html#when-insurance-may-not-be-worth-it",
     "title": "What is insurance for?",
     "section": "When insurance may not be worth it",
-    "text": "When insurance may not be worth it\nMoneysmart says you may not need some kinds of insurance. It suggests checking whether you need it and can afford it4.\nFor phone, tablet and laptop insurance, Moneysmart says it may not be good value if5:\n\nthe device is old and worth little\nthe premium and excess together are close to the cost of a new one\nyou have enough savings to replace it yourself.\n\nIn these cases, Moneysmart says it may make more sense to self-insure. This means putting money aside in a savings account5."
+    "text": "When insurance may not be worth it\nMoneysmart says you may not need some kinds of insurance. It suggests checking whether you need it and can afford it4.\nFor phone, tablet and laptop insurance, Moneysmart says it may not be good value if6:\n\nthe device is old and worth little\nthe premium and excess together are close to the cost of a new one\nyou have enough savings to replace it yourself.\n\nIn these cases, Moneysmart says it may make more sense to self-insure. This means putting money aside in a savings account6."
   },
   {
     "objectID": "basics/what-insurance-is-for.html#some-insurance-is-required",
     "href": "basics/what-insurance-is-for.html#some-insurance-is-required",
     "title": "What is insurance for?",
     "section": "Some insurance is required",
-    "text": "Some insurance is required\nMany places require some kinds of insurance. In Canada, car owners must buy car insurance, which includes liability insurance for harm the car causes to other people6. Most US states require drivers to have some insurance to drive legally7. Most US mortgage lenders require home insurance for as long as the loan lasts8."
+    "text": "Some insurance is required\nMany places require some kinds of insurance. In Canada, car owners must buy car insurance, which includes liability insurance for harm the car causes to other people7. Most US states require drivers to have some insurance to drive legally8. Most US mortgage lenders require home insurance for as long as the loan lasts9."
   },
   {
     "objectID": "basics/what-insurance-is-for.html#your-risk-affects-your-price",
@@ -1250,7 +1257,7 @@
     "href": "basics/what-insurance-is-for.html#in-australia",
     "title": "What is insurance for?",
     "section": "In Australia",
-    "text": "In Australia\n\nRequired insurance. Every registered car must have compulsory third party (CTP) insurance9. Employers must have workers compensation insurance10. A lender may require home insurance as a condition of a home loan11.\nCover you may already have. Moneysmart suggests checking whether something is already covered by another policy before buying a separate one5. Cover you may already have lists places to check.\nCooling-off period. A new insurance policy can be cancelled in the contract’s cooling-off period, usually 14 days5.\n\n\nCheck your understanding\n\n1. What does insurance do?\n\nIt stops bad things from happening.\nIt pays for damage or loss that the policy covers, in return for premiums.\nIt pays for any loss, whatever the policy says.\n\n\nInsurance does not stop losses from happening. The insurer pays for damage or loss that the policy covers. Policies also have limits and exclusions.\n\n\n\n2. Moneysmart lists times when phone insurance may not be good value. Which is one of them?\n\nThe phone is new.\nYou have enough savings to replace it yourself.\nYou use the phone every day.\n\n\nMoneysmart says insurance may not be good value if you have enough savings to replace the device.\n\n\n\n3. Why might one person pay a higher premium than another?\n\nThe insurer assessed their risk as higher.\nThey bought the policy later in the year.\nPremiums are chosen at random.\n\n\nInsurers assess risk before giving cover. If things are more likely to go wrong, the premium can be higher.\n\n\n\n\n← Insurance basics Next: How does pooling work? →\n\n\nLast reviewed 12 December 2026."
+    "text": "In Australia\n\nRequired insurance. Every registered car must have compulsory third party (CTP) insurance10. Employers must have workers compensation insurance11. A lender may require home insurance as a condition of a home loan12.\nCover you may already have. Moneysmart suggests checking whether something is already covered by another policy before buying a separate one6. Cover you may already have lists places to check.\nCooling-off period. A new insurance policy can be cancelled in the contract’s cooling-off period, usually 14 days6.\n\n\nCheck your understanding\n\n1. What does insurance do?\n\nIt stops bad things from happening.\nIt pays for damage or loss that the policy covers, in return for premiums.\nIt pays for any loss, whatever the policy says.\n\n\nInsurance does not stop losses from happening. The insurer pays for damage or loss that the policy covers. Policies also have limits and exclusions.\n\n\n\n2. Moneysmart lists times when phone insurance may not be good value. Which is one of them?\n\nThe phone is new.\nYou have enough savings to replace it yourself.\nYou use the phone every day.\n\n\nMoneysmart says insurance may not be good value if you have enough savings to replace the device.\n\n\n\n3. Why might one person pay a higher premium than another?\n\nThe insurer assessed their risk as higher.\nThey bought the policy later in the year.\nPremiums are chosen at random.\n\n\nInsurers assess risk before giving cover. If things are more likely to go wrong, the premium can be higher.\n\n\n\n\n← Insurance basics Next: How does pooling work? →\n\n\nLast reviewed 12 December 2026."
   },
   {
     "objectID": "basics/premiums-differ.html",
@@ -1355,7 +1362,7 @@
     "href": "basics/disasters.html#losses-that-happen-together",
     "title": "What happens when disaster strikes many people at once?",
     "section": "Losses that happen together",
-    "text": "Losses that happen together\nIn lesson 2, each household’s loss was independent. A bigger pool made the cost per household steadier. Natural disasters break that pattern, because one event can damage many homes in the same area.\n\nFrom the Insurance Council of Australia\nThe 2022 floods caused $7.17 billion in insured losses from more than 300,000 claims5. In 2025, extreme weather caused $4.8 billion in insured losses, up from $585 million in 20246."
+    "text": "Losses that happen together\nIn lesson 2, each household’s loss was independent. A bigger pool made the cost per household steadier. Natural disasters break that pattern, because one event can damage many homes in the same area. A regulators’ guide published by the NAIC names hurricanes and epidemics as examples. It notes that reinsurance and catastrophe bonds help, but there are practical limits to how much of this risk they can spread1, p. 9.\n\nFrom the Insurance Council of Australia\nThe 2022 floods caused $7.17 billion in insured losses from more than 300,000 claims6. In 2025, extreme weather caused $4.8 billion in insured losses, up from $585 million in 20247."
   },
   {
     "objectID": "basics/disasters.html#try-it-add-disaster-years",
@@ -1376,14 +1383,14 @@
     "href": "basics/disasters.html#how-insurers-and-governments-respond",
     "title": "What happens when disaster strikes many people at once?",
     "section": "How insurers and governments respond",
-    "text": "How insurers and governments respond\nReinsurance. Insurers buy reinsurance on a global market. It helps them pay claims when losses are higher than expected, such as after a major storm or flood2. US insurance regulators list catastrophe protection and spreading risk among the common reasons for buying it1. Insurers generally buy it for their whole portfolio, typically to protect against large natural peril events4, p. 100.\nCapital. Supervisors set capital requirements so that insurers can absorb large unexpected losses7, p. 237. In Australia, APRA requires insurers to hold capital to protect against large losses, or several smaller catastrophe losses in one year. Buying reinsurance generally reduces the capital an insurer needs to hold4, p. 100.\nCosts flow to premiums. In Australia, insurers build the expected cost of natural hazard claims into each property’s premium4, pp. 60, 62. Higher disaster losses also raise reinsurance costs, which insurers pass on through higher premiums8. The Actuaries Institute found that home premium increases in the year to March 2024 were mainly a result of higher reinsurance costs during 20239.\nGovernment pools. In Australia, a 2018 Treasury review found that, without the government’s terrorism reinsurance pool, there would likely be a market failure in terrorism insurance4, p. 538. The Australian Government set up a cyclone reinsurance pool from 1 July 2022, backed by a $10 billion government guarantee3."
+    "text": "How insurers and governments respond\nReinsurance. Insurers buy reinsurance on a global market. It helps them pay claims when losses are higher than expected, such as after a major storm or flood3. US insurance regulators list catastrophe protection and spreading risk among the common reasons for buying it2. Insurers generally buy it for their whole portfolio, typically to protect against large natural peril events5, p. 100.\nCapital. Supervisors set capital requirements so that insurers can absorb large unexpected losses8, p. 237. In Australia, APRA requires insurers to hold capital to protect against large losses, or several smaller catastrophe losses in one year. Buying reinsurance generally reduces the capital an insurer needs to hold5, p. 100.\nCosts flow to premiums. In Australia, insurers build the expected cost of natural hazard claims into each property’s premium5, pp. 60, 62. Higher disaster losses also raise reinsurance costs, which insurers pass on through higher premiums9. The Actuaries Institute found that home premium increases in the year to March 2024 were mainly a result of higher reinsurance costs during 202310.\nGovernment pools. In Australia, a 2018 Treasury review found that, without the government’s terrorism reinsurance pool, there would likely be a market failure in terrorism insurance5, p. 538. The Australian Government set up a cyclone reinsurance pool from 1 July 2022, backed by a $10 billion government guarantee4."
   },
   {
     "objectID": "basics/disasters.html#in-australia",
     "href": "basics/disasters.html#in-australia",
     "title": "What happens when disaster strikes many people at once?",
     "section": "In Australia",
-    "text": "In Australia\n\nThe cyclone reinsurance pool covers cyclone and related flood risk for home, contents, strata and small business policies3. The ACCC found that after insurers joined, average home premiums per $100,000 sum insured in higher cyclone risk areas fell 11% in the first year10.\nLooking ahead. APRA’s 2026 climate stress test found that, under a scenario with higher physical risks, expected annual losses from weather-related events could rise from less than $7 billion a year in 2024 to more than $16 billion by 2050, in 2024 dollars. APRA states that this is a stress scenario, not a forecast11.\nIf an insurer fails. The Financial Claims Scheme can pay valid claims if a general insurer fails12. Lesson 9 explains more.\n\nHow do natural disasters affect insurance premiums? explains disaster pricing in more depth.\n\nCheck your understanding\n\n1. Why are natural disasters harder to pool than house fires?\n\nDisasters are always smaller.\nOne disaster can cause losses for many policyholders at once.\nDisasters are never covered by insurance.\n\n\nPooling works best when losses are independent. A storm, flood or cyclone can damage many homes in the same area at the same time.\n\n\n\n2. What is one way insurers protect themselves against a very large disaster year?\n\nThey buy reinsurance.\nThey stop paying claims.\nThey refund premiums.\n\n\nReinsurance helps insurers pay claims when losses are higher than expected, such as after a major storm or flood.\n\n\n\n3. In the model, what happens to the cost per household in a disaster year if the pool gets bigger?\n\nIt falls close to the normal-year cost.\nIt stays about the same.\nIt rises without limit.\n\n\nThe disaster affects the whole pool, so adding more households from the same area does not spread it. A bigger pool only makes normal years steadier.\n\n\n\n\n← Lesson 7: Why do people pay different premiums? Next: Who protects policyholders? →\n\n\nLast reviewed 12 December 2026."
+    "text": "In Australia\n\nThe cyclone reinsurance pool covers cyclone and related flood risk for home, contents, strata and small business policies4. The ACCC found that after insurers joined, average home premiums per $100,000 sum insured in higher cyclone risk areas fell 11% in the first year11.\nLooking ahead. APRA’s 2026 climate stress test found that, under a scenario with higher physical risks, expected annual losses from weather-related events could rise from less than $7 billion a year in 2024 to more than $16 billion by 2050, in 2024 dollars. APRA states that this is a stress scenario, not a forecast12.\nIf an insurer fails. The Financial Claims Scheme can pay valid claims if a general insurer fails13. Lesson 9 explains more.\n\nHow do natural disasters affect insurance premiums? explains disaster pricing in more depth.\n\nCheck your understanding\n\n1. Why are natural disasters harder to pool than house fires?\n\nDisasters are always smaller.\nOne disaster can cause losses for many policyholders at once.\nDisasters are never covered by insurance.\n\n\nPooling works best when losses are independent. A storm, flood or cyclone can damage many homes in the same area at the same time.\n\n\n\n2. What is one way insurers protect themselves against a very large disaster year?\n\nThey buy reinsurance.\nThey stop paying claims.\nThey refund premiums.\n\n\nReinsurance helps insurers pay claims when losses are higher than expected, such as after a major storm or flood.\n\n\n\n3. In the model, what happens to the cost per household in a disaster year if the pool gets bigger?\n\nIt falls close to the normal-year cost.\nIt stays about the same.\nIt rises without limit.\n\n\nThe disaster affects the whole pool, so adding more households from the same area does not spread it. A bigger pool only makes normal years steadier.\n\n\n\n\n← Lesson 7: Why do people pay different premiums? Next: Who protects policyholders? →\n\n\nLast reviewed 12 December 2026."
   },
   {
     "objectID": "about.html#why-this-site-exists",
