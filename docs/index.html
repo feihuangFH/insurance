@@ -44,7 +44,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-49a0dcd791d20e1c5244eea38eb9a918.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-a76fea93cce3449c3332b28dd31643a0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -253,8 +253,101 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <p><a href="./basics.html" class="btn-solid">Start the lessons</a> <a href="./australia.html" class="btn-ghost">Australian guides</a></p>
 </div>
 </section>
-<div class="path-card lesson-list">
-<p><span class="label">Nine lessons, about five minutes each</span></p>
+<div class="path-card mini-model">
+<p><span class="label">Try it: share the cost of a loss</span></p>
+<div class="mm" id="mm">
+  <p class="mm-intro">Each household has a 1 in 100 chance of a $100,000 loss each year. Drag the slider to change how many households share the cost.</p>
+  <label class="mm-slider">
+    <span class="mm-slider-label">Households sharing the cost <strong id="mm-n-out">10</strong></span>
+    <input type="range" id="mm-n" min="0" max="3" step="1" value="0" aria-describedby="mm-result">
+  </label>
+  <svg id="mm-chart" viewbox="0 0 360 130" role="img" aria-label="Bar chart of the cost per household in 30 simulated years, with a line at the expected cost of $1,000."></svg>
+  <p class="mm-result" id="mm-result" aria-live="polite"></p>
+  <div class="mm-actions">
+    <button type="button" class="mm-btn" id="mm-run">Run 30 new years</button>
+    <a href="./learn/risk-pooling.html" class="mm-link">Lesson 2: How risk pooling works →</a>
+  </div>
+  <p class="mm-note">Made-up numbers, shown in dollars. The logic is the same in any currency.</p>
+</div>
+<script>
+(function () {
+  var SIZES = [10, 100, 1000, 10000], P = 0.01, LOSS = 100000, YEARS = 30;
+  var slider = document.getElementById('mm-n'), chart = document.getElementById('mm-chart');
+  function num(v) { return Math.round(v).toLocaleString('en-US'); }
+  function money(v) { return '$' + num(v); }
+  var LG = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313,
+    -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+  function lgamma(z) {
+    if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - lgamma(1 - z);
+    z -= 1; var x = LG[0];
+    for (var i = 1; i < 9; i++) x += LG[i] / (z + i);
+    var t = z + 7.5;
+    return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
+  }
+  // 2.5th and 97.5th percentiles of the number of losses, exactly.
+  function range(n) {
+    var base = lgamma(n + 1), lq = Math.log(P), lr = Math.log(1 - P), cdf = 0, lo = null, hi = null;
+    for (var k = 0; k <= n && hi === null; k++) {
+      cdf += Math.exp(base - lgamma(k + 1) - lgamma(n - k + 1) + k * lq + (n - k) * lr);
+      if (lo === null && cdf >= 0.025) lo = k;
+      if (cdf >= 0.975) hi = k;
+    }
+    return [lo * LOSS / n, hi * LOSS / n];
+  }
+  function simulate(n) {
+    var out = [];
+    for (var y = 0; y < YEARS; y++) {
+      var c = 0;
+      for (var i = 0; i < n; i++) if (Math.random() < P) c++;
+      out.push(c * LOSS / n);
+    }
+    return out;
+  }
+  function draw(years) {
+    var W = 360, H = 130, top = 20, bottom = 6, exp = P * LOSS;
+    var max = Math.max(exp * 2.5, Math.max.apply(null, years));
+    var y = function (v) { return H - bottom - (v / max) * (H - top - bottom); };
+    var bw = W / YEARS, html = '';
+    html += '<line x1="0" x2="' + W + '" y1="' + (H - bottom) + '" y2="' + (H - bottom) + '" class="mm-axis"/>';
+    years.forEach(function (v, i) {
+      var h = (H - bottom) - y(v);
+      html += '<rect x="' + (i * bw + 1) + '" y="' + y(v) + '" width="' + (bw - 2) + '" height="' + Math.max(h, 0.6) + '" class="mm-bar"/>';
+    });
+    html += '<line x1="0" x2="' + W + '" y1="' + y(exp) + '" y2="' + y(exp) + '" class="mm-exp"/>';
+    html += '<line x1="' + (W - 118) + '" x2="' + (W - 102) + '" y1="6" y2="6" class="mm-exp"/>';
+    html += '<text x="' + W + '" y="10" text-anchor="end" class="mm-label">Expected cost ' + money(exp) + '</text>';
+    if (max > exp * 2.5) html += '<text x="2" y="10" class="mm-label">' + money(max) + '</text>';
+    chart.innerHTML = html;
+  }
+  function update() {
+    var n = SIZES[+slider.value];
+    document.getElementById('mm-n-out').textContent = num(n);
+    var years = simulate(n), r = range(n);
+    draw(years);
+    var maxY = Math.max.apply(null, years), minY = Math.min.apply(null, years);
+    document.getElementById('mm-result').innerHTML =
+      'In these 30 years, the cost per household ranged from <strong>' + money(minY) + '</strong> to <strong>' + money(maxY) + '</strong>. ' +
+      'In 19 years out of 20, it falls between ' + money(r[0]) + ' and ' + money(r[1]) + '.' +
+      (n < 10000 ? ' Drag the slider right to share the cost more widely.' : ' A large pool keeps each year close to the expected cost.');
+  }
+  slider.addEventListener('input', update);
+  document.getElementById('mm-run').addEventListener('click', update);
+  update();
+})();
+</script>
+</div>
+</div>
+</div>
+<!-- Lessons --------------------------------------------------------------->
+<div class="band band-wash">
+<div class="wrap">
+<div class="section-head">
+<p><span class="eyebrow">Start here</span></p>
+<section id="nine-lessons-about-five-minutes-each" class="level2">
+<h2 data-anchor-id="nine-lessons-about-five-minutes-each">Nine lessons, about five minutes each</h2>
+</section>
+</div>
+<div class="lesson-columns">
 <ol type="1">
 <li><a href="./basics/what-insurance-is-for.html">What is insurance for?</a></li>
 <li><a href="./learn/risk-pooling.html">How risk pooling works</a> <span class="tag-interactive">Interactive</span></li>
@@ -266,10 +359,8 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <li><a href="./basics/disasters.html">What happens when disaster strikes many people at once?</a> <span class="tag-interactive">Interactive</span></li>
 <li><a href="./basics/protections.html">Who protects policyholders?</a></li>
 </ol>
-<div class="src">
-<p><a href="./glossary.html">Words explained in the glossary</a></p>
 </div>
-</div>
+<p>Each lesson ends with three questions to check your understanding. <a href="./glossary.html">Words explained in the glossary</a></p>
 </div>
 </div>
 <!-- Country guides ---------------------------------------------------->
