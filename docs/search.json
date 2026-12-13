@@ -784,18 +784,18 @@
     "text": "Keep learning\n\nI’m supporting a family\nWhat types of insurance do households buy?\nMoneysmart: Health insurance\n\n\nLast reviewed 11 December 2026."
   },
   {
-    "objectID": "index.html#where-to-start",
-    "href": "index.html#where-to-start",
+    "objectID": "index.html#learn-how-insurance-works",
+    "href": "index.html#learn-how-insurance-works",
     "title": "Insurance Explained",
-    "section": "Where to start",
-    "text": "Where to start"
+    "section": "Learn how insurance works",
+    "text": "Learn how insurance works"
   },
   {
-    "objectID": "index.html#latest-from-insurance-explained",
-    "href": "index.html#latest-from-insurance-explained",
+    "objectID": "index.html#insurance-in-australia",
+    "href": "index.html#insurance-in-australia",
     "title": "Insurance Explained",
-    "section": "Latest from Insurance Explained",
-    "text": "Latest from Insurance Explained"
+    "section": "Insurance in Australia",
+    "text": "Insurance in Australia"
   },
   {
     "objectID": "glossary.html",
@@ -1610,6 +1610,20 @@
     "text": "In Australia\n\nKey facts sheets. Insurers must provide a key facts sheet for home building and contents policies. The government sets the information and layout, so policies can be compared like for like2; 3.\nStandard cover. The law sets a standard level of cover for some policies, including car, home building and home contents insurance. An insurer can offer less only if it clearly tells the customer in writing before the contract starts11; 12.\nStorm and flood. These are treated separately. Most policies cover storms, including cyclones, strong winds, rainwater and hail. A standard definition of flood applies to home and contents policies. Flood means water escaping from a river, creek, lake, reservoir, canal or dam8.\nFire. Fire cover generally requires a flame to cause the damage. Heat, smoke, ash and soot damage is not generally covered8.\nPrivate health insurance. Every policy for sale is summarised in a standard Private Health Information Statement13.\n\n\nCheck your understanding\n\n1. What is an exclusion?\n\nAn event that the policy lists and covers.\nThe amount you pay when you claim.\nSomething the policy does not cover.\n\n\nExclusions are things a policy does not cover. The amount you pay when you claim is the excess.\n\n\n\n2. A policy pays up to $1,000 for an electrical appliance. A $2,000 television is destroyed by fire. What happens?\n\nThe policy pays $2,000.\nThe policy pays up to $1,000, and the owner pays the rest.\nThe policy pays nothing.\n\n\nThe item limit caps the payment at $1,000. The owner pays the difference.\n\n\n\n3. Which document sets out what a policy covers and excludes?\n\nThe policy documents, called the product disclosure statement (PDS) in Australia.\nThe renewal notice only.\nThe insurer’s annual report.\n\n\nThe policy documents set out the cover and exclusions. In Australia, a key facts sheet also summarises home building and contents policies.\n\n\n\n\n← Lesson 5: How much cover is enough? Next: Why do people pay different premiums? →\n\n\nLast reviewed 12 December 2026."
   },
   {
+    "objectID": "australia.html#find-what-applies-to-you",
+    "href": "australia.html#find-what-applies-to-you",
+    "title": "Insurance Explained",
+    "section": "Find what applies to you",
+    "text": "Find what applies to you"
+  },
+  {
+    "objectID": "australia.html#data-and-analysis",
+    "href": "australia.html#data-and-analysis",
+    "title": "Insurance Explained",
+    "section": "Data and analysis",
+    "text": "Data and analysis"
+  },
+  {
     "objectID": "about.html#why-this-site-exists",
     "href": "about.html#why-this-site-exists",
     "title": "Insurance Explained",
@@ -2167,7 +2181,7 @@
     "href": "how-to-use.html#two-layers",
     "title": "How to use this site",
     "section": "Two layers",
-    "text": "Two layers\nThe site has two layers.\n\nGeneral. Insurance basics, the glossary and the interactive models explain how insurance works in most countries.\nAustralia. The situation guides, the guides to types of insurance, Using insurance and Prices and the system cover Australia. These pages carry an Australia label.\n\nInsurance words differ between countries. Where a lesson uses a word that differs, it gives the other names too. For example, the excess is called a deductible in the United States."
+    "text": "Two layers\nThe site has two layers.\n\nGeneral. Insurance basics, the glossary and the interactive models explain how insurance works in most countries.\nAustralia. The situation guides, the guides to types of insurance, Using insurance and Prices and the system cover Australia. They sit under the Australia menu and carry an Australia label. The Australia overview brings them together.\n\nInsurance words differ between countries. Where a lesson uses a word that differs, it gives the other names too. For example, the excess is called a deductible in the United States."
   },
   {
     "objectID": "how-to-use.html#what-the-site-does-not-do",
@@ -2188,7 +2202,7 @@
     "href": "how-to-use.html#prices-and-the-system",
     "title": "How to use this site",
     "section": "Prices and the system",
-    "text": "Prices and the system\nThe Prices and the system menu has data and analysis on insurance in Australia. It covers how prices are changing, why premiums change, key figures, explainers on wider issues and commentary."
+    "text": "Prices and the system\nThe Prices and the system part of the Australia menu has data and analysis on insurance in Australia. It covers how prices are changing, why premiums change, key figures and explainers on wider issues. Media and commentary is under About."
   },
   {
     "objectID": "insurance/car.html",
