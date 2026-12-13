@@ -63,7 +63,7 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-e0579db97cfac608a80f58db4268b6aa.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-b058ec4015eebd5bc7096540d0cc6370.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -623,6 +623,115 @@ document.addEventListener('DOMContentLoaded', function () {
     why.before(fb);
     why.after(again);
   });
+});
+</script>
+<script>
+// Shareable model settings. Each interactive model (div.pool with sliders or
+// dropdowns) gets a "Share these settings" button. The link stores the
+// settings in the URL, e.g. premiums-differ.html?rd-x=40#rd. Opening the link
+// restores them. Nothing is stored or sent anywhere else.
+window.addEventListener('load', function () {
+  var zh = (document.documentElement.lang || '').indexOf('zh') === 0;
+  var T = zh ? {
+    share: '分享这组设置',
+    copied: '链接已复制。打开链接的人会看到相同设置的模型。',
+    shared: '已打开分享的设置。',
+    manual: '复制这个链接：'
+  } : {
+    share: 'Share these settings',
+    copied: 'Link copied. Anyone who opens it sees the model with these settings.',
+    shared: 'Showing shared settings.',
+    manual: 'Copy this link:'
+  };
+  var params = new URLSearchParams(window.location.search);
+
+  function fire(el) {
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  function setValue(el, raw) {
+    if (el.tagName === 'SELECT') {
+      for (var i = 0; i < el.options.length; i++) {
+        if (el.options[i].value === raw) { el.value = raw; return true; }
+      }
+      return false;
+    }
+    var v = parseFloat(raw);
+    if (isNaN(v)) return false;
+    var min = parseFloat(el.min), max = parseFloat(el.max), step = parseFloat(el.step) || 1;
+    v = Math.min(max, Math.max(min, v));
+    v = min + Math.round((v - min) / step) * step;
+    el.value = String(+v.toFixed(6));
+    return true;
+  }
+
+  document.querySelectorAll('div.pool[id]').forEach(function (model) {
+    var controls = Array.prototype.filter.call(
+      model.querySelectorAll('input[type="range"][id], select[id]'),
+      function (el) { return el.closest('div.pool') === model; });
+    if (!controls.length) return;
+
+    // Restore shared settings.
+    var applied = [];
+    controls.forEach(function (el) {
+      if (params.has(el.id) && setValue(el, params.get(el.id))) applied.push(el);
+    });
+    applied.forEach(fire);
+
+    // Share button.
+    var bar = document.createElement('div');
+    bar.className = 'model-share';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-outline-secondary btn-sm';
+    btn.textContent = T.share;
+    var status = document.createElement('span');
+    status.className = 'model-share-status';
+    status.setAttribute('aria-live', 'polite');
+    if (applied.length) status.textContent = T.shared;
+    bar.appendChild(btn);
+    bar.appendChild(status);
+    var method = model.querySelector('.pool-method');
+    if (method && method.parentNode === model) model.insertBefore(bar, method);
+    else model.appendChild(bar);
+
+    btn.addEventListener('click', function () {
+      var q = new URLSearchParams();
+      controls.forEach(function (el) { q.set(el.id, el.value); });
+      var url = window.location.origin + window.location.pathname + '?' + q.toString() + '#' + model.id;
+      var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      if (touch && navigator.share) {
+        navigator.share({ title: document.title, url: url }).catch(function () {});
+        return;
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(url).then(function () {
+          status.textContent = T.copied;
+        }, function () { showManual(url); });
+      } else {
+        showManual(url);
+      }
+    });
+
+    function showManual(url) {
+      status.textContent = T.manual + ' ';
+      var box = document.createElement('input');
+      box.type = 'text';
+      box.readOnly = true;
+      box.value = url;
+      box.className = 'model-share-url';
+      box.setAttribute('aria-label', T.manual);
+      status.appendChild(box);
+      box.select();
+    }
+  });
+
+  // Scroll to a shared model once its settings are applied.
+  if (params.toString() && window.location.hash) {
+    var target = document.getElementById(window.location.hash.slice(1));
+    if (target) target.scrollIntoView();
+  }
 });
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
