@@ -1,52 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://insurance.feihuang.org/zh/learn/risk-pooling.html</loc>
-    <lastmod>2026-12-13T09:24:30.208Z</lastmod>
+    <loc>https://insurance.feihuang.org/zh/quiz.html</loc>
+    <lastmod>2026-12-14T01:15:06.963Z</lastmod>
   </url>
   <url>
-    <loc>https://insurance.feihuang.org/zh/basics/what-insurance-is-for.html</loc>
-    <lastmod>2026-12-13T11:30:54.166Z</lastmod>
+    <loc>https://insurance.feihuang.org/zh/index.html</loc>
+    <lastmod>2026-12-14T01:13:21.350Z</lastmod>
   </url>
   <url>
-    <loc>https://insurance.feihuang.org/zh/basics/premiums-differ.html</loc>
-    <lastmod>2026-12-13T09:38:51.290Z</lastmod>
+    <loc>https://insurance.feihuang.org/zh/basics/protections.html</loc>
+    <lastmod>2026-12-13T11:30:54.169Z</lastmod>
   </url>
   <url>
-    <loc>https://insurance.feihuang.org/zh/basics/how-much-cover.html</loc>
-    <lastmod>2026-12-13T11:32:26.347Z</lastmod>
+    <loc>https://insurance.feihuang.org/zh/basics/premium.html</loc>
+    <lastmod>2026-12-13T11:30:54.167Z</lastmod>
   </url>
   <url>
-    <loc>https://insurance.feihuang.org/zh/basics/disasters.html</loc>
-    <lastmod>2026-12-13T09:38:51.290Z</lastmod>
+    <loc>https://insurance.feihuang.org/zh/basics/excess.html</loc>
+    <lastmod>2026-12-13T09:24:30.213Z</lastmod>
   </url>
   <url>
-    <loc>https://insurance.feihuang.org/why-premiums-change.html</loc>
-    <lastmod>2026-11-26T00:31:53.672Z</lastmod>
+    <loc>https://insurance.feihuang.org/zh/basics/cover-and-exclusions.html</loc>
+    <lastmod>2026-12-13T11:30:54.168Z</lastmod>
   </url>
   <url>
-    <loc>https://insurance.feihuang.org/using/cover-you-may-have.html</loc>
+    <loc>https://insurance.feihuang.org/using/reading-a-policy.html</loc>
     <lastmod>2026-12-12T06:50:51.282Z</lastmod>
   </url>
   <url>
-    <loc>https://insurance.feihuang.org/using/claims.html</loc>
+    <loc>https://insurance.feihuang.org/using/complaints.html</loc>
     <lastmod>2026-12-12T06:50:51.281Z</lastmod>
   </url>
   <url>
-    <loc>https://insurance.feihuang.org/types-of-insurance.html</loc>
-    <lastmod>2026-12-12T06:50:51.286Z</lastmod>
+    <loc>https://insurance.feihuang.org/using-insurance.html</loc>
+    <lastmod>2026-12-12T06:50:51.285Z</lastmod>
   </url>
   <url>
-    <loc>https://insurance.feihuang.org/situations/retirement.html</loc>
-    <lastmod>2026-12-12T10:06:10.958Z</lastmod>
+    <loc>https://insurance.feihuang.org/trends.html</loc>
+    <lastmod>2026-11-06T22:51:54.760Z</lastmod>
   </url>
   <url>
-    <loc>https://insurance.feihuang.org/situations/new-arrival.html</loc>
-    <lastmod>2026-12-12T10:06:10.958Z</lastmod>
-  </url>
-  <url>
-    <loc>https://insurance.feihuang.org/situations/family.html</loc>
+    <loc>https://insurance.feihuang.org/situations/renting.html</loc>
     <lastmod>2026-12-12T10:06:10.957Z</lastmod>
+  </url>
+  <url>
+    <loc>https://insurance.feihuang.org/situations/home-owner.html</loc>
+    <lastmod>2026-12-12T10:06:10.957Z</lastmod>
+  </url>
+  <url>
+    <loc>https://insurance.feihuang.org/situations.html</loc>
+    <lastmod>2026-12-12T10:13:57.280Z</lastmod>
   </url>
   <url>
     <loc>https://insurance.feihuang.org/learn/risk-pooling.html</loc>
@@ -66,7 +70,7 @@
   </url>
   <url>
     <loc>https://insurance.feihuang.org/index.html</loc>
-    <lastmod>2026-12-13T11:35:14.289Z</lastmod>
+    <lastmod>2026-12-14T01:13:21.348Z</lastmod>
   </url>
   <url>
     <loc>https://insurance.feihuang.org/glossary.html</loc>
@@ -126,7 +130,7 @@
   </url>
   <url>
     <loc>https://insurance.feihuang.org/basics.html</loc>
-    <lastmod>2026-12-12T09:26:20.145Z</lastmod>
+    <lastmod>2026-12-14T01:13:21.349Z</lastmod>
   </url>
   <url>
     <loc>https://insurance.feihuang.org/basics/disasters.html</loc>
@@ -193,51 +197,55 @@
     <lastmod>2026-11-06T22:51:54.763Z</lastmod>
   </url>
   <url>
-    <loc>https://insurance.feihuang.org/situations.html</loc>
-    <lastmod>2026-12-12T10:13:57.280Z</lastmod>
+    <loc>https://insurance.feihuang.org/quiz.html</loc>
+    <lastmod>2026-12-14T01:15:06.961Z</lastmod>
   </url>
   <url>
-    <loc>https://insurance.feihuang.org/situations/home-owner.html</loc>
+    <loc>https://insurance.feihuang.org/situations/family.html</loc>
     <lastmod>2026-12-12T10:06:10.957Z</lastmod>
   </url>
   <url>
-    <loc>https://insurance.feihuang.org/situations/renting.html</loc>
-    <lastmod>2026-12-12T10:06:10.957Z</lastmod>
+    <loc>https://insurance.feihuang.org/situations/new-arrival.html</loc>
+    <lastmod>2026-12-12T10:06:10.958Z</lastmod>
   </url>
   <url>
-    <loc>https://insurance.feihuang.org/trends.html</loc>
-    <lastmod>2026-11-06T22:51:54.760Z</lastmod>
+    <loc>https://insurance.feihuang.org/situations/retirement.html</loc>
+    <lastmod>2026-12-12T10:06:10.958Z</lastmod>
   </url>
   <url>
-    <loc>https://insurance.feihuang.org/using-insurance.html</loc>
-    <lastmod>2026-12-12T06:50:51.285Z</lastmod>
+    <loc>https://insurance.feihuang.org/types-of-insurance.html</loc>
+    <lastmod>2026-12-12T06:50:51.286Z</lastmod>
   </url>
   <url>
-    <loc>https://insurance.feihuang.org/using/complaints.html</loc>
+    <loc>https://insurance.feihuang.org/using/claims.html</loc>
     <lastmod>2026-12-12T06:50:51.281Z</lastmod>
   </url>
   <url>
-    <loc>https://insurance.feihuang.org/using/reading-a-policy.html</loc>
+    <loc>https://insurance.feihuang.org/using/cover-you-may-have.html</loc>
     <lastmod>2026-12-12T06:50:51.282Z</lastmod>
   </url>
   <url>
-    <loc>https://insurance.feihuang.org/zh/basics/cover-and-exclusions.html</loc>
-    <lastmod>2026-12-13T11:30:54.168Z</lastmod>
+    <loc>https://insurance.feihuang.org/why-premiums-change.html</loc>
+    <lastmod>2026-11-26T00:31:53.672Z</lastmod>
   </url>
   <url>
-    <loc>https://insurance.feihuang.org/zh/basics/excess.html</loc>
-    <lastmod>2026-12-13T09:24:30.213Z</lastmod>
+    <loc>https://insurance.feihuang.org/zh/basics/disasters.html</loc>
+    <lastmod>2026-12-13T09:38:51.290Z</lastmod>
   </url>
   <url>
-    <loc>https://insurance.feihuang.org/zh/basics/premium.html</loc>
-    <lastmod>2026-12-13T11:30:54.167Z</lastmod>
+    <loc>https://insurance.feihuang.org/zh/basics/how-much-cover.html</loc>
+    <lastmod>2026-12-13T11:32:26.347Z</lastmod>
   </url>
   <url>
-    <loc>https://insurance.feihuang.org/zh/basics/protections.html</loc>
-    <lastmod>2026-12-13T11:30:54.169Z</lastmod>
+    <loc>https://insurance.feihuang.org/zh/basics/premiums-differ.html</loc>
+    <lastmod>2026-12-13T09:38:51.290Z</lastmod>
   </url>
   <url>
-    <loc>https://insurance.feihuang.org/zh/index.html</loc>
-    <lastmod>2026-12-13T09:24:36.828Z</lastmod>
+    <loc>https://insurance.feihuang.org/zh/basics/what-insurance-is-for.html</loc>
+    <lastmod>2026-12-13T11:30:54.166Z</lastmod>
+  </url>
+  <url>
+    <loc>https://insurance.feihuang.org/zh/learn/risk-pooling.html</loc>
+    <lastmod>2026-12-13T09:24:30.208Z</lastmod>
   </url>
 </urlset>
