@@ -63,7 +63,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c835d8f604ad67556846764a2a6717b0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6292cef56a3aba6a49bb5e209e88cf8d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -103,6 +103,30 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+<script>
+// Citation pop-ups: page pinpoints are hidden in the superscript (styles.scss) and
+// added under the matching source in the pop-up instead. Runs after Quarto sets up tippy.
+window.addEventListener('load', function () {
+  var zh = (document.documentElement.lang || '').indexOf('zh') === 0;
+  var label = zh ? '引用位置：' : 'Cited at ';
+  document.querySelectorAll('.citation[data-cites]').forEach(function (c) {
+    var locs = {};
+    c.querySelectorAll('a[role="doc-biblioref"]').forEach(function (a) {
+      var s = a.querySelector('.smallcaps');
+      if (s) locs[a.getAttribute('href').split('#ref-').pop()] = s.textContent.replace(/^,\s*/, '');
+    });
+    if (!Object.keys(locs).length) return;
+    var html = c.dataset.cites.split(' ').map(function (k) {
+      var b = document.getElementById('ref-' + k);
+      var loc = locs[k] ? '<div class="cite-loc">' + label + locs[k] + '</div>' : '';
+      return '<div class="hanging-indent csl-entry">' + (b ? b.innerHTML : '') + loc + '</div>';
+    }).join('');
+    c.querySelectorAll('sup, a[role="doc-biblioref"]').forEach(function (el) {
+      if (el._tippy) el._tippy.setContent(html);
+    });
+  });
+});
+</script>
 
 
 <meta property="og:title" content="Glossary – Insurance Explained">
@@ -155,6 +179,10 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
         <li>
     <a class="dropdown-item" href="./quiz.html">
  <span class="dropdown-text">Quiz</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./game/index.html">
+ <span class="dropdown-text">Game: Life Happens</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./glossary.html">
@@ -375,7 +403,7 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </section>
 <section id="beneficiary" class="level2">
 <h2 class="anchored" data-anchor-id="beneficiary">Beneficiary</h2>
-<p>The person nominated to receive a life insurance payout<span class="citation" data-cites="mslifecover"><sup><a href="#ref-mslifecover" role="doc-biblioref">7</a></sup></span>. In Australia, if none is nominated for cover in super, the fund trustee decides<span class="citation" data-cites="mslifecover"><sup><a href="#ref-mslifecover" role="doc-biblioref">7</a></sup></span>.</p>
+<p>The person nominated to receive a life insurance payout. In Australia, if none is nominated for cover in super, the fund trustee decides<span class="citation" data-cites="mslifecover"><sup><a href="#ref-mslifecover" role="doc-biblioref">7</a></sup></span>.</p>
 <p><a href="./insurance/super.html">Learn more</a></p>
 </section>
 <section id="benefit-period" class="level2">
@@ -550,12 +578,12 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </section>
 <section id="pps" class="level2">
 <h2 class="anchored" data-anchor-id="pps">Policyholder protection scheme</h2>
-<p>A scheme that can help policyholders if an insurer fails. Each country decides whether to have one<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">31, p. 17</a></sup></span>. For example, the UK scheme pays 90% or 100% of valid claims against a failed insurer<span class="citation" data-cites="fscs"><sup><a href="#ref-fscs" role="doc-biblioref">32</a></sup></span>. In Australia, the Financial Claims Scheme can pay valid claims if a general insurer fails<span class="citation" data-cites="aprafcs"><sup><a href="#ref-aprafcs" role="doc-biblioref">33</a></sup></span>.</p>
+<p>A scheme that can help policyholders if an insurer fails. Each country decides whether to have one<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">31<span class="smallcaps">, p. 17</span></a></sup></span>. For example, the UK scheme pays 90% or 100% of valid claims against a failed insurer<span class="citation" data-cites="fscs"><sup><a href="#ref-fscs" role="doc-biblioref">32</a></sup></span>. In Australia, the Financial Claims Scheme can pay valid claims if a general insurer fails<span class="citation" data-cites="aprafcs"><sup><a href="#ref-aprafcs" role="doc-biblioref">33</a></sup></span>.</p>
 <p><a href="./basics/protections.html">Learn more</a></p>
 </section>
 <section id="pooling" class="level2">
 <h2 class="anchored" data-anchor-id="pooling">Pooling</h2>
-<p>Combining the losses of many people or firms and sharing them among the group. Each member pays a smaller, more certain amount for protection against a larger, uncertain loss<span class="citation" data-cites="klein2005"><sup><a href="#ref-klein2005" role="doc-biblioref">34, p. 6</a></sup></span>. As a pool grows, its actual losses tend to come closer to its expected losses<span class="citation" data-cites="klein2005"><sup><a href="#ref-klein2005" role="doc-biblioref">34, p. 7</a></sup></span>.</p>
+<p>Combining the losses of many people or firms and sharing them among the group. Each member pays a smaller, more certain amount for protection against a larger, uncertain loss. As a pool grows, its actual losses tend to come closer to its expected losses<span class="citation" data-cites="klein2005"><sup><a href="#ref-klein2005" role="doc-biblioref">34<span class="smallcaps">, pp. 6, 7</span></a></sup></span>.</p>
 <p><a href="./learn/risk-pooling.html">Learn more</a></p>
 </section>
 <section id="pre-existing-condition" class="level2">
@@ -575,7 +603,7 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </section>
 <section id="reinsurance" class="level2">
 <h2 class="anchored" data-anchor-id="reinsurance">Reinsurance</h2>
-<p>Insurance for insurers. Insurers buy it to protect themselves against large losses<span class="citation" data-cites="acccimr2026 naicreins"><sup><a href="#ref-acccimr2026" role="doc-biblioref">38, p. 11</a>; <a href="#ref-naicreins" role="doc-biblioref">39</a></sup></span>.</p>
+<p>Insurance for insurers. Insurers buy it to protect themselves against large losses<span class="citation" data-cites="acccimr2026 naicreins"><sup><a href="#ref-acccimr2026" role="doc-biblioref">38<span class="smallcaps">, p. 11</span></a>; <a href="#ref-naicreins" role="doc-biblioref">39</a></sup></span>.</p>
 <p><a href="./why-premiums-change.html">Learn more</a></p>
 </section>
 <section id="replacement-cost" class="level2">

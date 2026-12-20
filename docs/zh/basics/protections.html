@@ -63,7 +63,7 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-c835d8f604ad67556846764a2a6717b0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-6292cef56a3aba6a49bb5e209e88cf8d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -103,6 +103,30 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+<script>
+// Citation pop-ups: page pinpoints are hidden in the superscript (styles.scss) and
+// added under the matching source in the pop-up instead. Runs after Quarto sets up tippy.
+window.addEventListener('load', function () {
+  var zh = (document.documentElement.lang || '').indexOf('zh') === 0;
+  var label = zh ? '引用位置：' : 'Cited at ';
+  document.querySelectorAll('.citation[data-cites]').forEach(function (c) {
+    var locs = {};
+    c.querySelectorAll('a[role="doc-biblioref"]').forEach(function (a) {
+      var s = a.querySelector('.smallcaps');
+      if (s) locs[a.getAttribute('href').split('#ref-').pop()] = s.textContent.replace(/^,\s*/, '');
+    });
+    if (!Object.keys(locs).length) return;
+    var html = c.dataset.cites.split(' ').map(function (k) {
+      var b = document.getElementById('ref-' + k);
+      var loc = locs[k] ? '<div class="cite-loc">' + label + locs[k] + '</div>' : '';
+      return '<div class="hanging-indent csl-entry">' + (b ? b.innerHTML : '') + loc + '</div>';
+    }).join('');
+    c.querySelectorAll('sup, a[role="doc-biblioref"]').forEach(function (el) {
+      if (el._tippy) el._tippy.setContent(html);
+    });
+  });
+});
+</script>
 
 
 <meta property="og:title" content="谁来保护投保人？ – Insurance Explained">
@@ -158,6 +182,10 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
         <li>
     <a class="dropdown-item" href="../../quiz.html">
  <span class="dropdown-text">Quiz</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../game/index.html">
+ <span class="dropdown-text">Game: Life Happens</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../../glossary.html">
@@ -312,11 +340,11 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </div>
 <div class="short-answer">
 <p><span class="label">简要回答</span></p>
-<p>世界各地的保险监管机构都致力于保护买保险的人<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1</a>, p.&nbsp;18</sup></span>。它们的共同规则说，保险公司应当持有足够的资金，用来支付意料之外的大额损失<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1</a>, p.&nbsp;237</sup></span>。保险公司还应当公平对待客户<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1</a>, p.&nbsp;310</sup></span>。很多国家设有可以解决投诉的申诉专员<span class="citation" data-cites="infonetwork"><sup><a href="#ref-infonetwork" role="doc-biblioref">2</a></sup></span>。每个国家的法律还应当为保险公司倒闭做好安排<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1</a>, p.&nbsp;133</sup></span>。</p>
+<p>世界各地的保险监管机构都致力于保护买保险的人。它们的共同规则说，保险公司应当持有足够的资金，用来支付意料之外的大额损失。保险公司还应当公平对待客户。很多国家设有可以解决投诉的申诉专员。每个国家的法律还应当为保险公司倒闭做好安排。</p>
 </div>
 <section id="投保人受到怎样的保护" class="level2">
 <h2 class="anchored" data-anchor-id="投保人受到怎样的保护">投保人受到怎样的保护</h2>
-<p>国际保险监督官协会（IAIS）汇集了来自200多个司法管辖区（比如国家和州）的监管机构<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1</a>, p.&nbsp;2</sup></span>。它制定了《保险核心原则》（Insurance Core Principles）。无论保险市场的发展程度如何，这些原则都适用于所有司法管辖区的监管<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1</a>, p.&nbsp;7</sup></span>。根据这些原则，监管至少应当保护投保人，还应当维护保险市场的公平、安全和稳定，并帮助维护金融体系的稳定<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1</a>, p.&nbsp;18</sup></span>。</p>
+<p>国际保险监督官协会（IAIS）汇集了来自200多个司法管辖区（比如国家和州）的监管机构<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1</a>, p.&nbsp;2</sup></span>。它制定了《保险核心原则》（Insurance Core Principles）。无论保险市场的发展程度如何，这些原则都适用于所有司法管辖区的监管。根据这些原则，监管至少应当保护投保人，还应当维护保险市场的公平、安全和稳定，并帮助维护金融体系的稳定<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1</a>, pp.&nbsp;7, 18</sup></span>。</p>
 <p>本课把这些保护分为四类。</p>
 <div class="viz">
 <p><span class="viz-title">四类保护</span></p>
@@ -343,11 +371,11 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </div>
 </div>
 <div class="viz-cap">
-<p>根据国际保险监督官协会（IAIS）的保险核心原则和 INFO Network<span class="citation" data-cites="iaisicp infonetwork"><sup><a href="#ref-iaisicp" role="doc-biblioref">1</a>, pp.&nbsp;17, 133, 237, 310; <a href="#ref-infonetwork" role="doc-biblioref">2</a></sup></span>。</p>
+<p>根据国际保险监督官协会（IAIS）的保险核心原则和 INFO Network。</p>
 </div>
 </div>
 <p><strong>1. 保险公司必须有能力支付索赔。</strong>监管机构规定资本要求，让保险公司持有足够的资金，用来应对大额的意外损失<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1</a>, p.&nbsp;237</sup></span>。<a href="../../zh/basics/disasters.html">第8课</a>说明了为什么大额损失很重要。</p>
-<p><strong>2. 客户必须得到公平对待。</strong>根据这些原则，保险公司必须公平对待客户。这从合同开始之前一直适用，直到合同中的每一项承诺都兑现为止<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1</a>, p.&nbsp;310</sup></span>。保险公司必须在合同订立前和合同期间，提供清楚、及时的信息<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1</a>, p.&nbsp;319</sup></span>。它们必须及时、公平、公开地处理索赔，还必须及时、公平地处理投诉<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1</a>, pp.&nbsp;326–327</sup></span>。</p>
+<p><strong>2. 客户必须得到公平对待。</strong>根据这些原则，保险公司必须公平对待客户。这从合同开始之前一直适用，直到合同中的每一项承诺都兑现为止。保险公司必须在合同订立前和合同期间，提供清楚、及时的信息。它们必须及时、公平、公开地处理索赔，还必须及时、公平地处理投诉<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1</a>, pp.&nbsp;310, 319, 326–327</sup></span>。</p>
 <p><strong>3. 投诉可以交给独立机构处理。</strong>如果和保险公司之间的问题无法直接解决，很多国家设有金融服务申诉专员（ombudsman）。申诉专员解决消费者与银行、保险公司或其他金融机构之间的纠纷，并且独立于这些机构<span class="citation" data-cites="infonetwork"><sup><a href="#ref-infonetwork" role="doc-biblioref">2</a></sup></span>。例如，英国的金融申诉专员服务（Financial Ombudsman Service）是免费的，由议会于2001年设立<span class="citation" data-cites="ukfos"><sup><a href="#ref-ukfos" role="doc-biblioref">3</a></sup></span>。</p>
 <p><strong>4. 保险公司倒闭时有应对方案。</strong>根据这些原则，每个国家的法律应当规定，保险公司无法继续经营时会怎样处理<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1</a>, p.&nbsp;133</sup></span>。每个国家自己决定提供多少保护。它可以规定支付索赔的先后顺序，或者设立投保人保障计划<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1</a>, p.&nbsp;17</sup></span>。例如，英国的计划对倒闭保险公司的有效索赔支付90%或100%<span class="citation" data-cites="fscs"><sup><a href="#ref-fscs" role="doc-biblioref">4</a></sup></span>。世界各地的保障计划在2013年成立了一个国际论坛<span class="citation" data-cites="ifigs"><sup><a href="#ref-ifigs" role="doc-biblioref">5</a></sup></span>。</p>
 <p>各国的名称和具体做法不同。下面几节说明每一项保护在澳大利亚是怎样运作的。</p>

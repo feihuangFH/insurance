@@ -63,7 +63,7 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-c835d8f604ad67556846764a2a6717b0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-6292cef56a3aba6a49bb5e209e88cf8d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -103,6 +103,30 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+<script>
+// Citation pop-ups: page pinpoints are hidden in the superscript (styles.scss) and
+// added under the matching source in the pop-up instead. Runs after Quarto sets up tippy.
+window.addEventListener('load', function () {
+  var zh = (document.documentElement.lang || '').indexOf('zh') === 0;
+  var label = zh ? '引用位置：' : 'Cited at ';
+  document.querySelectorAll('.citation[data-cites]').forEach(function (c) {
+    var locs = {};
+    c.querySelectorAll('a[role="doc-biblioref"]').forEach(function (a) {
+      var s = a.querySelector('.smallcaps');
+      if (s) locs[a.getAttribute('href').split('#ref-').pop()] = s.textContent.replace(/^,\s*/, '');
+    });
+    if (!Object.keys(locs).length) return;
+    var html = c.dataset.cites.split(' ').map(function (k) {
+      var b = document.getElementById('ref-' + k);
+      var loc = locs[k] ? '<div class="cite-loc">' + label + locs[k] + '</div>' : '';
+      return '<div class="hanging-indent csl-entry">' + (b ? b.innerHTML : '') + loc + '</div>';
+    }).join('');
+    c.querySelectorAll('sup, a[role="doc-biblioref"]').forEach(function (el) {
+      if (el._tippy) el._tippy.setContent(html);
+    });
+  });
+});
+</script>
 
 
 <meta property="og:title" content="保障买多少才够？ – Insurance Explained">
@@ -158,6 +182,10 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
         <li>
     <a class="dropdown-item" href="../../quiz.html">
  <span class="dropdown-text">Quiz</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../game/index.html">
+ <span class="dropdown-text">Game: Life Happens</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../../glossary.html">
@@ -308,16 +336,16 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </div>
 <div class="short-answer">
 <p><span class="label">简要回答</span></p>
-<p>很多房屋保险单按一个固定金额赔付，称为保险金额，在美国称为保险单限额（policy limit）。另一些保险单承保全部重建费用<span class="citation" data-cites="mshome msunder naichometopic"><sup><a href="#ref-mshome" role="doc-biblioref">1</a>–<a href="#ref-naichometopic" role="doc-biblioref">3</a></sup></span>。如果保障太低，不够支付重建或更换损失财产的全部费用，就是保额不足<span class="citation" data-cites="msunder"><sup><a href="#ref-msunder" role="doc-biblioref">2</a></sup></span>。</p>
+<p>很多房屋保险单按一个固定金额赔付，称为保险金额，在美国称为保险单限额（policy limit）。另一些保险单承保全部重建费用。如果保障太低，不够支付重建或更换损失财产的全部费用，就是保额不足。</p>
 </div>
 <section id="保险金额还是全额重建" class="level2">
 <h2 class="anchored" data-anchor-id="保险金额还是全额重建">保险金额还是全额重建</h2>
-<p>房屋保险单承保的，要么是一个<strong>保险金额</strong>（sum insured），要么是<strong>全额重建</strong>（total replacement）费用。保险金额是一个固定金额。在美国常称为保险单限额<span class="citation" data-cites="naichometopic"><sup><a href="#ref-naichometopic" role="doc-biblioref">3</a></sup></span>。有些按保险金额承保的保险单，会在这个金额之上提供额外保障。如果重建费用高于预期，这会有帮助<span class="citation" data-cites="mshome msunder"><sup><a href="#ref-mshome" role="doc-biblioref">1</a>; <a href="#ref-msunder" role="doc-biblioref">2</a></sup></span>。</p>
+<p>房屋保险单承保的，要么是一个<strong>保险金额</strong>（sum insured），要么是<strong>全额重建</strong>（total replacement）费用。保险金额是一个固定金额。在美国常称为保险单限额<span class="citation" data-cites="naichometopic"><sup><a href="#ref-naichometopic" role="doc-biblioref">1</a></sup></span>。有些按保险金额承保的保险单，会在这个金额之上提供额外保障。如果重建费用高于预期，这会有帮助<span class="citation" data-cites="mshome msunder"><sup><a href="#ref-mshome" role="doc-biblioref">2</a>; <a href="#ref-msunder" role="doc-biblioref">3</a></sup></span>。</p>
 <p>对于家庭财产，大多数保险单按购买新物品的价格赔付。另一些按物品的现值赔付，现值会随着物品变旧而下降<span class="citation" data-cites="mscontents"><sup><a href="#ref-mscontents" role="doc-biblioref">4</a></sup></span>。在北美，这两种方式分别称为重置价值（replacement value）和实际现金价值（actual cash value）。实际现金价值是物品的新价减去折旧<span class="citation" data-cites="fcachome naichome"><sup><a href="#ref-fcachome" role="doc-biblioref">5</a>; <a href="#ref-naichome" role="doc-biblioref">6</a></sup></span>。</p>
 </section>
 <section id="什么是保额不足" class="level2">
 <h2 class="anchored" data-anchor-id="什么是保额不足">什么是保额不足</h2>
-<p><strong>保额不足</strong>（underinsurance）是指保险不足以支付重建、修理或更换损失财产的全部费用<span class="citation" data-cites="msunder"><sup><a href="#ref-msunder" role="doc-biblioref">2</a></sup></span>。</p>
+<p><strong>保额不足</strong>（underinsurance）是指保险不足以支付重建、修理或更换损失财产的全部费用<span class="citation" data-cites="msunder"><sup><a href="#ref-msunder" role="doc-biblioref">3</a></sup></span>。</p>
 <div class="example">
 <p><span class="label">例子</span></p>
 <p>一栋房子重建需要500,000元。它的保险金额是350,000元。一场火灾把它烧毁了。保险单最多赔付350,000元，所以房主必须自己筹集其余的150,000元。</p>
@@ -332,22 +360,22 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <p>斜线部分是房主必须自己筹集的150,000元。数字来自上面的例子，是虚构的。</p>
 </div>
 </div>
-<p>保额不足也会影响较小的索赔。很多保险单有一项条款：如果保险金额低于真实价值的某个比例，每一次索赔都会按比例减少，不只是全损的时候。这个比例常常是80%至90%<span class="citation" data-cites="msunder"><sup><a href="#ref-msunder" role="doc-biblioref">2</a></sup></span>。美国的监管机构也说，房屋的保额至少应达到重置价值的80%，这一点很重要<span class="citation" data-cites="naichome"><sup><a href="#ref-naichome" role="doc-biblioref">6</a></sup></span>。</p>
+<p>保额不足也会影响较小的索赔。很多保险单有一项条款：如果保险金额低于真实价值的某个比例，每一次索赔都会按比例减少，不只是全损的时候。这个比例常常是80%至90%<span class="citation" data-cites="msunder"><sup><a href="#ref-msunder" role="doc-biblioref">3</a></sup></span>。美国的监管机构也说，房屋的保额至少应达到重置价值的80%，这一点很重要<span class="citation" data-cites="naichome"><sup><a href="#ref-naichome" role="doc-biblioref">6</a></sup></span>。</p>
 </section>
 <section id="重建费用不等于市场价值" class="level2">
 <h2 class="anchored" data-anchor-id="重建费用不等于市场价值">重建费用不等于市场价值</h2>
-<p>重建费用和房屋的市场价值不同。市场价值包括土地<span class="citation" data-cites="msunder"><sup><a href="#ref-msunder" role="doc-biblioref">2</a></sup></span>。加拿大和美国的政府指南也强调，要了解重建需要多少钱<span class="citation" data-cites="fcacdisaster naichometopic"><sup><a href="#ref-naichometopic" role="doc-biblioref">3</a>; <a href="#ref-fcacdisaster" role="doc-biblioref">7</a></sup></span>。重建还可能涉及房屋本身以外的费用<span class="citation" data-cites="msunder"><sup><a href="#ref-msunder" role="doc-biblioref">2</a></sup></span>：</p>
+<p>重建费用和房屋的市场价值不同。市场价值包括土地<span class="citation" data-cites="msunder"><sup><a href="#ref-msunder" role="doc-biblioref">3</a></sup></span>。加拿大和美国的政府指南也强调，要了解重建需要多少钱<span class="citation" data-cites="fcacdisaster naichometopic"><sup><a href="#ref-naichometopic" role="doc-biblioref">1</a>; <a href="#ref-fcacdisaster" role="doc-biblioref">7</a></sup></span>。重建还可能涉及房屋本身以外的费用<span class="citation" data-cites="msunder"><sup><a href="#ref-msunder" role="doc-biblioref">3</a></sup></span>：</p>
 <ul>
 <li>拆除和清理场地</li>
 <li>清除石棉等有害物质</li>
 <li>地方政府和建筑师的费用</li>
 <li>临时住所。</li>
 </ul>
-<p>临时住所的费用通常在维修费用之外另行支付。这项保障通常限于保险金额的一定比例或一定期限<span class="citation" data-cites="mshome"><sup><a href="#ref-mshome" role="doc-biblioref">1</a></sup></span>。</p>
+<p>临时住所的费用通常在维修费用之外另行支付。这项保障通常限于保险金额的一定比例或一定期限<span class="citation" data-cites="mshome"><sup><a href="#ref-mshome" role="doc-biblioref">2</a></sup></span>。</p>
 </section>
 <section id="为什么保障会跟不上" class="level2">
 <h2 class="anchored" data-anchor-id="为什么保障会跟不上">为什么保障会跟不上</h2>
-<p>澳大利亚的 Moneysmart 把建筑成本上涨和通货膨胀列为保额不足的常见原因。它建议每年检查一次保障<span class="citation" data-cites="msunder"><sup><a href="#ref-msunder" role="doc-biblioref">2</a></sup></span>。美国的监管机构也建议至少每年检查一次，并指出扩建和装修会增加房屋的价值<span class="citation" data-cites="naichome"><sup><a href="#ref-naichome" role="doc-biblioref">6</a></sup></span>。</p>
+<p>澳大利亚的 Moneysmart 把建筑成本上涨和通货膨胀列为保额不足的常见原因。它建议每年检查一次保障<span class="citation" data-cites="msunder"><sup><a href="#ref-msunder" role="doc-biblioref">3</a></sup></span>。美国的监管机构也建议至少每年检查一次，并指出扩建和装修会增加房屋的价值<span class="citation" data-cites="naichome"><sup><a href="#ref-naichome" role="doc-biblioref">6</a></sup></span>。</p>
 </section>
 <section id="在澳大利亚" class="level2">
 <h2 class="anchored" data-anchor-id="在澳大利亚">在澳大利亚</h2>
@@ -355,7 +383,7 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <li><strong>建筑成本。</strong>根据澳大利亚统计局（ABS）的数据，新建住房的价格（不含土地）在截至2026年9月季度的五年里上涨了41.3%<span class="citation" data-cites="abscsm2025"><sup><a href="#ref-abscsm2025" role="doc-biblioref">8</a></sup></span>。</li>
 <li><strong>减少保障。</strong>ACCC 报告说，听到有家庭和小企业为了应对高昂的保险费，正在减少保障<span class="citation" data-cites="accc2025"><sup><a href="#ref-accc2025" role="doc-biblioref">9</a></sup></span>。</li>
 <li><strong>计算器。</strong>澳大利亚保险委员会（Insurance Council of Australia）提供一个家庭财产计算器的链接。它还指出，很多保险公司在网站上提供计算器<span class="citation" data-cites="icacalc"><sup><a href="#ref-icacalc" role="doc-biblioref">10</a></sup></span>。</li>
-<li><strong>估算。</strong>Moneysmart 建议向建筑商、工料测量师或估价师询问当前的重建费用<span class="citation" data-cites="msunder"><sup><a href="#ref-msunder" role="doc-biblioref">2</a></sup></span>。</li>
+<li><strong>估算。</strong>Moneysmart 建议向建筑商、工料测量师或估价师询问当前的重建费用<span class="citation" data-cites="msunder"><sup><a href="#ref-msunder" role="doc-biblioref">3</a></sup></span>。</li>
 <li><strong>有多普遍。</strong>澳大利亚研究所（The Australia Institute）估计，2023年澳大利亚有533,229户家庭保额不足，约占每20户中的1户<span class="citation" data-cites="tai2025"><sup><a href="#ref-tai2025" role="doc-biblioref">11</a></sup></span>。</li>
 </ul>
 <p><a href="../../explainers/underinsurance.html">为什么有些家庭保额不足或没有保险？</a>（英文）更深入地分析了相关证据。</p>
@@ -384,7 +412,7 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <tr class="even">
 <td>保额不足</td>
 <td>underinsurance</td>
-<td>保险不足以支付重建、修理或更换的全部费用<span class="citation" data-cites="msunder"><sup><a href="#ref-msunder" role="doc-biblioref">2</a></sup></span></td>
+<td>保险不足以支付重建、修理或更换的全部费用<span class="citation" data-cites="msunder"><sup><a href="#ref-msunder" role="doc-biblioref">3</a></sup></span></td>
 </tr>
 <tr class="odd">
 <td>重置价值</td>
@@ -449,14 +477,14 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </section>
 
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">资料来源</h2><div id="refs" class="references csl-bib-body" role="list">
+<div id="ref-naichometopic" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">National Association of Insurance Commissioners. Homeowners insurance. 网络首发 2025年. <a href="https://content.naic.org/insurance-topics/homeowners-insurance">https://content.naic.org/insurance-topics/homeowners-insurance</a></div>
+</div>
 <div id="ref-mshome" class="csl-entry" role="listitem">
-<div class="csl-left-margin">1. </div><div class="csl-right-inline">Moneysmart. <span>Choosing home insurance</span>. 网络首发 2026年. <a href="https://moneysmart.gov.au/home-insurance/choosing-home-insurance">https://moneysmart.gov.au/home-insurance/choosing-home-insurance</a></div>
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">Moneysmart. <span>Choosing home insurance</span>. 网络首发 2026年. <a href="https://moneysmart.gov.au/home-insurance/choosing-home-insurance">https://moneysmart.gov.au/home-insurance/choosing-home-insurance</a></div>
 </div>
 <div id="ref-msunder" class="csl-entry" role="listitem">
-<div class="csl-left-margin">2. </div><div class="csl-right-inline">Moneysmart. <span>Home underinsurance</span>. 网络首发 2026年. <a href="https://moneysmart.gov.au/home-insurance/home-underinsurance">https://moneysmart.gov.au/home-insurance/home-underinsurance</a></div>
-</div>
-<div id="ref-naichometopic" class="csl-entry" role="listitem">
-<div class="csl-left-margin">3. </div><div class="csl-right-inline">National Association of Insurance Commissioners. Homeowners insurance. 网络首发 2025年. <a href="https://content.naic.org/insurance-topics/homeowners-insurance">https://content.naic.org/insurance-topics/homeowners-insurance</a></div>
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">Moneysmart. <span>Home underinsurance</span>. 网络首发 2026年. <a href="https://moneysmart.gov.au/home-insurance/home-underinsurance">https://moneysmart.gov.au/home-insurance/home-underinsurance</a></div>
 </div>
 <div id="ref-mscontents" class="csl-entry" role="listitem">
 <div class="csl-left-margin">4. </div><div class="csl-right-inline">Moneysmart. <span>Contents insurance</span>. 网络首发 2026年. <a href="https://moneysmart.gov.au/home-insurance/contents-insurance">https://moneysmart.gov.au/home-insurance/contents-insurance</a></div>

@@ -63,7 +63,7 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c835d8f604ad67556846764a2a6717b0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-6292cef56a3aba6a49bb5e209e88cf8d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -103,6 +103,30 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+<script>
+// Citation pop-ups: page pinpoints are hidden in the superscript (styles.scss) and
+// added under the matching source in the pop-up instead. Runs after Quarto sets up tippy.
+window.addEventListener('load', function () {
+  var zh = (document.documentElement.lang || '').indexOf('zh') === 0;
+  var label = zh ? '引用位置：' : 'Cited at ';
+  document.querySelectorAll('.citation[data-cites]').forEach(function (c) {
+    var locs = {};
+    c.querySelectorAll('a[role="doc-biblioref"]').forEach(function (a) {
+      var s = a.querySelector('.smallcaps');
+      if (s) locs[a.getAttribute('href').split('#ref-').pop()] = s.textContent.replace(/^,\s*/, '');
+    });
+    if (!Object.keys(locs).length) return;
+    var html = c.dataset.cites.split(' ').map(function (k) {
+      var b = document.getElementById('ref-' + k);
+      var loc = locs[k] ? '<div class="cite-loc">' + label + locs[k] + '</div>' : '';
+      return '<div class="hanging-indent csl-entry">' + (b ? b.innerHTML : '') + loc + '</div>';
+    }).join('');
+    c.querySelectorAll('sup, a[role="doc-biblioref"]').forEach(function (el) {
+      if (el._tippy) el._tippy.setContent(html);
+    });
+  });
+});
+</script>
 
 
 <meta property="og:title" content="Who protects policyholders? – Insurance Explained">
@@ -158,6 +182,10 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
         <li>
     <a class="dropdown-item" href="../quiz.html">
  <span class="dropdown-text">Quiz</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../game/index.html">
+ <span class="dropdown-text">Game: Life Happens</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../glossary.html">
@@ -311,11 +339,11 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </div>
 <div class="short-answer">
 <p><span class="label">Short answer</span></p>
-<p>Insurance supervisors around the world aim to protect people who buy insurance<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1, p. 18</a></sup></span>. Their shared rules say insurers should hold enough money to pay for large losses they did not expect<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1, p. 237</a></sup></span>. Insurers should also treat customers fairly<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1, p. 310</a></sup></span>. Many countries have an ombudsman who can settle complaints<span class="citation" data-cites="infonetwork"><sup><a href="#ref-infonetwork" role="doc-biblioref">2</a></sup></span>. Each country’s law should also plan for an insurer that fails<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1, p. 133</a></sup></span>.</p>
+<p>Insurance supervisors around the world aim to protect people who buy insurance. Their shared rules say insurers should hold enough money to pay for large losses they did not expect. Insurers should also treat customers fairly. Many countries have an ombudsman who can settle complaints. Each country’s law should also plan for an insurer that fails.</p>
 </div>
 <section id="how-policyholders-are-protected" class="level2">
 <h2 class="anchored" data-anchor-id="how-policyholders-are-protected">How policyholders are protected</h2>
-<p>The International Association of Insurance Supervisors (IAIS) brings together supervisors from more than 200 jurisdictions, such as countries and states<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1, p. 2</a></sup></span>. It sets the Insurance Core Principles. They apply to supervision in all jurisdictions, however developed their insurance markets are<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1, p. 7</a></sup></span>. Under these principles, supervision should at least protect policyholders. It should also keep the insurance market fair, safe and stable, and help keep the financial system stable<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1, p. 18</a></sup></span>.</p>
+<p>The International Association of Insurance Supervisors (IAIS) brings together supervisors from more than 200 jurisdictions, such as countries and states<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1<span class="smallcaps">, p. 2</span></a></sup></span>. It sets the Insurance Core Principles. They apply to supervision in all jurisdictions, however developed their insurance markets are<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1<span class="smallcaps">, p. 7</span></a></sup></span>. Under these principles, supervision should at least protect policyholders. It should also keep the insurance market fair, safe and stable, and help keep the financial system stable<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1<span class="smallcaps">, p. 18</span></a></sup></span>.</p>
 <p>This lesson groups the protections into four kinds.</p>
 <div class="viz">
 <p><span class="viz-title">Four kinds of protection</span></p>
@@ -342,13 +370,13 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </div>
 </div>
 <div class="viz-cap">
-<p>Based on the IAIS Insurance Core Principles and the INFO Network<span class="citation" data-cites="iaisicp infonetwork"><sup><a href="#ref-iaisicp" role="doc-biblioref">1, pp. 17, 133, 237, 310</a>; <a href="#ref-infonetwork" role="doc-biblioref">2</a></sup></span>.</p>
+<p>Based on the IAIS Insurance Core Principles and the INFO Network.</p>
 </div>
 </div>
-<p><strong>1. Insurers must be able to pay claims.</strong> Supervisors set capital requirements. These make insurers hold enough money to cover large, unexpected losses<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1, p. 237</a></sup></span>. <a href="../basics/disasters.html">Lesson 8</a> shows why large losses matter.</p>
-<p><strong>2. Customers must be treated fairly.</strong> Under the principles, insurers must treat customers fairly. This applies from before a contract starts until every promise in it has been kept<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1, p. 310</a></sup></span>. Insurers must give clear and timely information before and during the contract<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1, p. 319</a></sup></span>. They must handle claims in a timely, fair and open way. They must also handle complaints in a timely and fair way<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1, pp. 326-327</a></sup></span>.</p>
+<p><strong>1. Insurers must be able to pay claims.</strong> Supervisors set capital requirements. These make insurers hold enough money to cover large, unexpected losses<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1<span class="smallcaps">, p. 237</span></a></sup></span>. <a href="../basics/disasters.html">Lesson 8</a> shows why large losses matter.</p>
+<p><strong>2. Customers must be treated fairly.</strong> Under the principles, insurers must treat customers fairly. This applies from before a contract starts until every promise in it has been kept. Insurers must give clear and timely information before and during the contract<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1<span class="smallcaps">, pp. 310, 319</span></a></sup></span>. They must handle claims in a timely, fair and open way. They must also handle complaints in a timely and fair way<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1<span class="smallcaps">, pp. 326-327</span></a></sup></span>.</p>
 <p><strong>3. Complaints can go to an independent body.</strong> If a problem with an insurer cannot be fixed directly, many countries have a financial services ombudsman. An ombudsman settles disputes between consumers and banks, insurers or other financial firms. It is independent of the firms<span class="citation" data-cites="infonetwork"><sup><a href="#ref-infonetwork" role="doc-biblioref">2</a></sup></span>. For example, the UK’s Financial Ombudsman Service is free and was set up by Parliament in 2001<span class="citation" data-cites="ukfos"><sup><a href="#ref-ukfos" role="doc-biblioref">3</a></sup></span>.</p>
-<p><strong>4. There is a plan if an insurer fails.</strong> Under the principles, each country’s law should set out what happens when an insurer is no longer viable<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1, p. 133</a></sup></span>. Each country decides how much protection to give. It may set an order for paying claims, or run a policyholder protection scheme<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1, p. 17</a></sup></span>. For example, the UK scheme pays 90% or 100% of valid claims against a failed insurer<span class="citation" data-cites="fscs"><sup><a href="#ref-fscs" role="doc-biblioref">4</a></sup></span>. Guarantee schemes from around the world formed an international forum in 2013<span class="citation" data-cites="ifigs"><sup><a href="#ref-ifigs" role="doc-biblioref">5</a></sup></span>.</p>
+<p><strong>4. There is a plan if an insurer fails.</strong> Under the principles, each country’s law should set out what happens when an insurer is no longer viable<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1<span class="smallcaps">, p. 133</span></a></sup></span>. Each country decides how much protection to give. It may set an order for paying claims, or run a policyholder protection scheme<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1<span class="smallcaps">, p. 17</span></a></sup></span>. For example, the UK scheme pays 90% or 100% of valid claims against a failed insurer<span class="citation" data-cites="fscs"><sup><a href="#ref-fscs" role="doc-biblioref">4</a></sup></span>. Guarantee schemes from around the world formed an international forum in 2013<span class="citation" data-cites="ifigs"><sup><a href="#ref-ifigs" role="doc-biblioref">5</a></sup></span>.</p>
 <p>The names and details differ between countries. The sections below show how each protection works in Australia.</p>
 </section>
 <section id="in-australia" class="level2">

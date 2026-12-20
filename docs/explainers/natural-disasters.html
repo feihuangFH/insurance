@@ -63,7 +63,7 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c835d8f604ad67556846764a2a6717b0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-6292cef56a3aba6a49bb5e209e88cf8d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -103,6 +103,30 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+<script>
+// Citation pop-ups: page pinpoints are hidden in the superscript (styles.scss) and
+// added under the matching source in the pop-up instead. Runs after Quarto sets up tippy.
+window.addEventListener('load', function () {
+  var zh = (document.documentElement.lang || '').indexOf('zh') === 0;
+  var label = zh ? '引用位置：' : 'Cited at ';
+  document.querySelectorAll('.citation[data-cites]').forEach(function (c) {
+    var locs = {};
+    c.querySelectorAll('a[role="doc-biblioref"]').forEach(function (a) {
+      var s = a.querySelector('.smallcaps');
+      if (s) locs[a.getAttribute('href').split('#ref-').pop()] = s.textContent.replace(/^,\s*/, '');
+    });
+    if (!Object.keys(locs).length) return;
+    var html = c.dataset.cites.split(' ').map(function (k) {
+      var b = document.getElementById('ref-' + k);
+      var loc = locs[k] ? '<div class="cite-loc">' + label + locs[k] + '</div>' : '';
+      return '<div class="hanging-indent csl-entry">' + (b ? b.innerHTML : '') + loc + '</div>';
+    }).join('');
+    c.querySelectorAll('sup, a[role="doc-biblioref"]').forEach(function (el) {
+      if (el._tippy) el._tippy.setContent(html);
+    });
+  });
+});
+</script>
 
 
 <meta property="og:title" content="How do natural disasters affect insurance premiums? – Insurance Explained">
@@ -151,6 +175,10 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
         <li>
     <a class="dropdown-item" href="../quiz.html">
  <span class="dropdown-text">Quiz</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../game/index.html">
+ <span class="dropdown-text">Game: Life Happens</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../glossary.html">
@@ -330,14 +358,14 @@ Premium
 </ol>
 </div>
 </div>
-<p>Insurers split expected claims into working claims, such as theft, glass and water damage, and natural peril claims. They generally model each peril separately, estimating how often claims occur and how much each one costs. The models for natural perils are generally developed by industry specialists or reinsurers and supplemented with insurers’ own claims data<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">1, p. 62</a></sup></span>.</p>
+<p>Insurers split expected claims into working claims, such as theft, glass and water damage, and natural peril claims. They generally model each peril separately, estimating how often claims occur and how much each one costs. The models for natural perils are generally developed by industry specialists or reinsurers and supplemented with insurers’ own claims data<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">1<span class="smallcaps">, p. 62</span></a></sup></span>.</p>
 <section id="catastrophe-models" class="level3">
 <h3 class="anchored" data-anchor-id="catastrophe-models">Catastrophe models</h3>
 <p>The National Association of Insurance Commissioners, the body of US state insurance regulators, describes catastrophe models as having four modules<span class="citation" data-cites="naiccat"><sup><a href="#ref-naiccat" role="doc-biblioref">2</a></sup></span>:</p>
 <ul>
 <li><strong>Hazard.</strong> A large catalogue of simulated events, such as floods, bushfires, cyclones and storms, and how intense each would be at each location.</li>
 <li><strong>Exposure.</strong> The properties the insurer covers, where they are and what they are like, along with the policy terms.</li>
-<li><strong>Vulnerability.</strong> The damage an event would cause to each property, based on its characteristics and the intensity of the hazard there. This is the loss before any policy terms are applied, known as the ground-up loss<span class="citation" data-cites="naiccat cascat2019"><sup><a href="#ref-naiccat" role="doc-biblioref">2</a>; <a href="#ref-cascat2019" role="doc-biblioref">3</a></sup></span>. The ACCC found that at least two insurers had adjusted their flood models to better take account of building height, or number of storeys<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">1, p. 62</a></sup></span>.</li>
+<li><strong>Vulnerability.</strong> The damage an event would cause to each property, based on its characteristics and the intensity of the hazard there. This is the loss before any policy terms are applied, known as the ground-up loss<span class="citation" data-cites="naiccat cascat2019"><sup><a href="#ref-naiccat" role="doc-biblioref">2</a>; <a href="#ref-cascat2019" role="doc-biblioref">3</a></sup></span>. The ACCC found that at least two insurers had adjusted their flood models to better take account of building height, or number of storeys<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">1<span class="smallcaps">, p. 62</span></a></sup></span>.</li>
 <li><strong>Financial.</strong> The model turns the ground-up loss into the insurer’s loss by applying the policy terms, such as the excess, sum insured and limits, and then any reinsurance. It adds these losses up across all the simulated events to show how large the insurer’s losses could be in a year<span class="citation" data-cites="naiccat"><sup><a href="#ref-naiccat" role="doc-biblioref">2</a></sup></span>.</li>
 </ul>
 </section>
@@ -345,10 +373,10 @@ Premium
 <h3 class="anchored" data-anchor-id="from-estimated-losses-to-a-premium">From estimated losses to a premium</h3>
 <p>The model’s output is an estimate of the insurer’s losses. Turning it into a premium depends on the insurer’s own costs and decisions, which are separate from the risk characteristics of any one property.</p>
 <ul>
-<li><strong>Expected claims cost.</strong> Some insurers estimate the average annual loss for a peril across their portfolio and allocate it to policies by relative risk. Others build up the expected cost policy by policy<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">1, p. 62</a></sup></span>.</li>
-<li><strong>Reinsurance.</strong> Insurers generally buy reinsurance at a whole-of-portfolio level, typically to protect against large natural peril events<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">1, p. 100</a></sup></span>. Its cost is part of the premium<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">1, pp. 60-61</a></sup></span>.</li>
-<li><strong>Capital.</strong> APRA requires insurers to hold capital to protect against large losses, or several smaller catastrophe losses in one year. Buying reinsurance generally reduces the capital an insurer needs to hold<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">1, p. 100</a></sup></span>. Premiums include a margin for profit and return on capital. It can be set with reference to the prudential capital needed to support the policy, so it tends to be higher in dollar terms where expected peril costs are higher<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">1, p. 82</a></sup></span>.</li>
-<li><strong>Expenses and pricing decisions.</strong> Operating costs and commissions are added. Insurers then adjust for competitive or market positioning, and apply discounts, surcharges, taxes and levies to give the price the customer pays<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">1, pp. 60-61</a></sup></span>.</li>
+<li><strong>Expected claims cost.</strong> Some insurers estimate the average annual loss for a peril across their portfolio and allocate it to policies by relative risk. Others build up the expected cost policy by policy<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">1<span class="smallcaps">, p. 62</span></a></sup></span>.</li>
+<li><strong>Reinsurance.</strong> Insurers generally buy reinsurance at a whole-of-portfolio level, typically to protect against large natural peril events. Its cost is part of the premium<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">1<span class="smallcaps">, pp. 60-61, 100</span></a></sup></span>.</li>
+<li><strong>Capital.</strong> APRA requires insurers to hold capital to protect against large losses, or several smaller catastrophe losses in one year. Buying reinsurance generally reduces the capital an insurer needs to hold<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">1<span class="smallcaps">, p. 100</span></a></sup></span>. Premiums include a margin for profit and return on capital. It can be set with reference to the prudential capital needed to support the policy, so it tends to be higher in dollar terms where expected peril costs are higher<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">1<span class="smallcaps">, p. 82</span></a></sup></span>.</li>
+<li><strong>Expenses and pricing decisions.</strong> Operating costs and commissions are added. Insurers then adjust for competitive or market positioning, and apply discounts, surcharges, taxes and levies to give the price the customer pays<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">1<span class="smallcaps">, pp. 60-61</span></a></sup></span>.</li>
 </ul>
 </section>
 </section>
@@ -361,7 +389,7 @@ Premium
 <p>The Insurance Council of Australia reported $7.17 billion in insured losses from more than 300,000 claims across the 2022 flood events<span class="citation" data-cites="ica2023"><sup><a href="#ref-ica2023" role="doc-biblioref">5</a></sup></span>.</p>
 <p>In 2025, extreme weather generated $4.8 billion in insured losses from 294,000 claims, up from $585 million in 2024 and $2.35 billion in 2023. Losses vary widely from year to year<span class="citation" data-cites="ica2026"><sup><a href="#ref-ica2026" role="doc-biblioref">6</a></sup></span>.</p>
 <p>Over a longer period, the Insurance Council reported in August 2026 that, adjusted for inflation, insurers incurred an average of $3.9 billion a year in claims from extreme weather over the past seven years. Flood losses rose from an average of $129 million a year in the 2000s to around $2 billion a year since 2020<span class="citation" data-cites="icacatreport2026"><sup><a href="#ref-icacatreport2026" role="doc-biblioref">7</a></sup></span>. Part of the rise in flood losses reflects wider cover. Before 2008, little flood insurance was offered on the east coast, and major insurers added flood cover to standard home insurance in 2008–09. The Insurance Council notes that its records are more reliable from 2014 and that earlier figures are less certain<span class="citation" data-cites="icacat2026"><sup><a href="#ref-icacat2026" role="doc-biblioref">8</a></sup></span>.</p>
-<p>These losses feed into premiums in two ways. Insurers build the expected cost of natural hazard claims into each property’s premium<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">1, pp. 60, 62</a></sup></span>. Higher disaster losses also raise reinsurance costs, which insurers pass on to policyholders through higher premiums<span class="citation" data-cites="rbafsr2023"><sup><a href="#ref-rbafsr2023" role="doc-biblioref">9</a></sup></span>.</p>
+<p>These losses feed into premiums in two ways. Insurers build the expected cost of natural hazard claims into each property’s premium<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">1<span class="smallcaps">, pp. 60, 62</span></a></sup></span>. Higher disaster losses also raise reinsurance costs, which insurers pass on to policyholders through higher premiums<span class="citation" data-cites="rbafsr2023"><sup><a href="#ref-rbafsr2023" role="doc-biblioref">9</a></sup></span>.</p>
 </section>
 <section id="reinsurance-and-the-cyclone-pool" class="level2">
 <h2 class="anchored" data-anchor-id="reinsurance-and-the-cyclone-pool">Reinsurance and the cyclone pool</h2>

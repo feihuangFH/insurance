@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life Happens – Insurance Explained</title>
+<meta name="description" content="A five-minute game. Live ten years, choose what to insure, and see what happens when life happens.">
+<link rel="icon" href="../images/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #12233f; --ink-soft: #3d4a60; --muted: #5f6b7d; --line: #e2e6ec;
+  --paper: #ffffff; --wash: #f5f7f9; --accent: #0f766e; --accent-soft: #e6f3f1;
+  --accent-mid: #cfe6e1; --gold: #e0a526; --loss: #c2410c; --loss-soft: #fdeee6;
+  --radius: 16px; --shadow: 0 10px 30px rgba(18,35,63,.10), 0 2px 6px rgba(18,35,63,.06);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 17px; line-height: 1.55;
+  color: var(--ink-soft); background: var(--wash); -webkit-font-smoothing: antialiased; min-height: 100vh;
+}
+h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; color: var(--ink); font-weight: 600; line-height: 1.2; margin: 0 0 .5rem; }
+button { font: inherit; cursor: pointer; }
+a { color: var(--accent); }
+
+/* ---------- Top bar ---------- */
+.hud { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.hud-in { max-width: 600px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 12px; }
+.hud .home { display: flex; align-items: center; text-decoration: none; }
+.hud .home img { width: 26px; height: 26px; }
+.timeline { flex: 1; display: flex; gap: 4px; align-items: center; }
+.timeline i { flex: 1; height: 6px; border-radius: 3px; background: var(--line); transition: background .4s; }
+.timeline i.done { background: var(--accent); }
+.timeline i.now { background: var(--gold); }
+.age { font-size: .78rem; font-weight: 600; color: var(--muted); white-space: nowrap; letter-spacing: .02em; }
+.money { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; min-width: 88px; text-align: right; transition: color .3s; }
+.money.neg { color: var(--loss); }
+.money small { display: block; font-size: .65rem; font-weight: 600; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.covers { max-width: 600px; margin: 0 auto; padding: 0 16px 8px; display: flex; flex-wrap: wrap; gap: 6px; min-height: 0; }
+.chip { font-size: .72rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.chip.off { background: var(--wash); color: var(--muted); text-decoration: line-through; }
+
+/* ---------- Stage ---------- */
+main { max-width: 600px; margin: 0 auto; padding: 20px 16px 48px; }
+.card {
+  background: var(--paper); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
+  animation: dealIn .45s cubic-bezier(.2,.9,.3,1.2) both;
+}
+@keyframes dealIn { from { opacity: 0; transform: translateY(24px) rotate(-1.5deg) scale(.97); } to { opacity: 1; transform: none; } }
+.card.out { animation: dealOut .28s ease-in both; }
+@keyframes dealOut { to { opacity: 0; transform: translateX(-40px) rotate(-3deg); } }
+.art { display: block; width: 100%; height: 210px; }
+@media (max-width: 420px) { .art { height: 180px; } }
+.card-body { padding: 20px 22px 22px; }
+.kicker { font-size: .72rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.kicker.loss { color: var(--loss); }
+.card p { margin: 0 0 .8rem; }
+.lead { font-size: 1.05rem; color: var(--ink); }
+
+/* Options */
+.options { display: grid; gap: 10px; margin-top: 16px; }
+.opt {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left;
+  padding: 14px 16px; border: 2px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink);
+  transition: border-color .15s, transform .15s, background .15s;
+}
+.opt:hover, .opt:focus-visible { border-color: var(--accent); transform: translateY(-1px); outline: none; }
+.opt:active { transform: scale(.98); }
+.opt b { display: block; font-weight: 600; }
+.opt span { font-size: .85rem; color: var(--muted); }
+.opt .price { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); }
+.opt .price.free { color: var(--accent); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border-radius: 12px;
+  border: 0; background: var(--accent); color: #fff; font-weight: 600; transition: transform .15s, filter .15s;
+}
+.btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn.ghost { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+.btn.wide { width: 100%; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+
+/* Hint */
+details.hint { margin-top: 14px; border-radius: 10px; background: var(--wash); padding: 10px 14px; font-size: .9rem; }
+details.hint summary { cursor: pointer; font-weight: 600; color: var(--ink); list-style: none; }
+details.hint summary::-webkit-details-marker { display: none; }
+details.hint summary::before { content: "💡 "; }
+details.hint p { margin: .5rem 0 0; }
+.lesson-link { font-size: .85rem; font-weight: 600; text-decoration: none; }
+.lesson-link:hover { text-decoration: underline; }
+
+/* Intro */
+.intro h1 { font-size: 2.3rem; margin-bottom: .3rem; }
+.intro .tag { font-family: "Source Serif 4", Georgia, serif; font-size: 1.2rem; color: var(--accent); margin-bottom: 1rem; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0 4px; }
+.facts div { background: var(--wash); border-radius: 10px; padding: 10px; text-align: center; font-size: .8rem; }
+.facts b { display: block; font-size: 1.15rem; color: var(--ink); }
+.fine { font-size: .78rem; color: var(--muted); margin-top: 14px; }
+
+/* Life happens: tiles */
+.year-title { text-align: center; margin: 6px 0 16px; }
+.year-title .kicker { margin: 0; }
+.year-title h2 { font-size: 1.7rem; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; perspective: 800px; }
+.tile { position: relative; height: 112px; }
+.tile-in { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.3,1.4,.5,1); }
+.tile.flipped .tile-in { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px; text-align: center; font-size: .78rem; font-weight: 600; }
+.face.front { background: var(--ink); color: #fff; box-shadow: var(--shadow); }
+.face.front .q { font-size: 1.6rem; opacity: .9; }
+.face.back { transform: rotateY(180deg); background: var(--paper); box-shadow: var(--shadow); color: var(--ink); }
+.face.back.safe { background: var(--accent-soft); color: var(--accent); }
+.face.back.hit { background: var(--loss-soft); color: var(--loss); animation: shake .5s .6s; }
+.face .ic { font-size: 1.7rem; line-height: 1; }
+@keyframes shake { 20%, 60% { transform: rotateY(180deg) translateX(-4px); } 40%, 80% { transform: rotateY(180deg) translateX(4px); } }
+
+/* Event outcome */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.split div { border-radius: 10px; padding: 12px; text-align: center; }
+.split .paid { background: var(--accent-soft); color: var(--accent); }
+.split .you { background: var(--loss-soft); color: var(--loss); }
+.split b { display: block; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.split small { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+.verdict { font-weight: 600; color: var(--ink); }
+
+/* Ledger */
+.ledger { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 8px 0 4px; }
+.ledger td { padding: 7px 0; border-bottom: 1px solid var(--line); }
+.ledger td:last-child { text-align: right; font-weight: 600; }
+.ledger .plus { color: var(--accent); }
+.ledger .minus { color: var(--loss); }
+.ledger tr.total td { border-bottom: 0; padding-top: 12px; font-size: 1.1rem; color: var(--ink); font-weight: 700; }
+
+/* End */
+.big { font-family: "Source Serif 4", Georgia, serif; font-size: 2.6rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.big.neg { color: var(--loss); }
+.rivals { display: grid; gap: 10px; margin: 14px 0; }
+.rival { display: grid; grid-template-columns: 92px 1fr 84px; align-items: center; gap: 10px; font-size: .85rem; }
+.rival .bar { height: 14px; border-radius: 7px; background: var(--wash); position: relative; overflow: hidden; }
+.rival .bar i { position: absolute; top: 0; bottom: 0; border-radius: 7px; transition: width 1s cubic-bezier(.2,.9,.3,1), left 1s; }
+.rival .v { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+.rival .who b { color: var(--ink); display: block; }
+.badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 12px 0; }
+.badge { border-radius: 12px; padding: 12px; background: var(--wash); font-size: .8rem; opacity: .45; filter: grayscale(1); }
+.badge.got { opacity: 1; filter: none; background: #fff8e6; box-shadow: inset 0 0 0 2px var(--gold); animation: pop .5s both; }
+.badge .ic { font-size: 1.5rem; }
+.badge b { display: block; color: var(--ink); font-size: .9rem; }
+@keyframes pop { 0% { transform: scale(.6); } 70% { transform: scale(1.08); } 100% { transform: none; } }
+
+/* 1,000 lives */
+.sim-row { margin: 16px 0 6px; }
+.sim-row h3 { font-size: 1.05rem; margin: 0 0 4px; font-family: Inter, sans-serif; font-weight: 700; }
+.sim-row svg { display: block; width: 100%; height: auto; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; font-size: .75rem; margin-top: 4px; }
+.stats div { background: var(--wash); border-radius: 8px; padding: 6px 8px; }
+.stats b { display: block; font-size: .95rem; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stats .bad b { color: var(--loss); }
+.takeaway { background: var(--accent-soft); border-radius: 12px; padding: 14px 16px; color: var(--ink); margin-top: 16px; }
+.lessons-list { padding-left: 1.1rem; margin: 8px 0 0; }
+.lessons-list li { margin-bottom: 6px; }
+
+.center { text-align: center; }
+.muted { color: var(--muted); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 420px) {
+  .intro h1 { font-size: 1.9rem; }
+  .tile { height: 100px; }
+  .rival { grid-template-columns: 76px 1fr 74px; }
+  .big { font-size: 2.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<header class="hud" id="hud" hidden>
+  <div class="hud-in">
+    <a class="home" href="../index.html" title="Insurance Explained"><img src="../images/mark.svg" alt="Insurance Explained"></a>
+    <div class="timeline" id="timeline" aria-hidden="true"></div>
+    <div class="age" id="age"></div>
+    <div class="money" id="money" aria-live="polite"></div>
+  </div>
+  <div class="covers" id="covers"></div>
+</header>
+<main id="app" aria-live="polite"></main>
+
+<script id="core">
+// ===================== GAME MODEL (pure, no DOM) =====================
+// All numbers are made up for teaching. Premiums are set above expected claims,
+// as real premiums also pay for insurers' costs and profit (lesson 3).
+const M = {
+  years: 10, startAge: 25, startSavings: 5000, debtRate: 0.15,
+  surplus: y => (y <= 4 ? 8000 : 16000),             // money left over each year before insurance
+  phoneValue: [1200, 900, 600, 400, 1200, 900, 600, 400, 1200, 900],
+  carValue: y => Math.max(3000, 15000 - 1500 * (y - 2)), // bought in year 2
+  rebuildBase: 450000, stormP: 0.12, floodGivenStorm: 0.4,
+};
+
+function rng(seed) { // mulberry32
+  return function () {
+    seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// One life = random draws for every risk in every year, plus the storm timeline.
+function makeLife(rand, story) {
+  const rolls = [];
+  for (let y = 1; y <= M.years; y++) {
+    rolls[y] = {};
+    for (const k of ['ph', 'cb', 'cf', 'co', 'ct', 'cs', 'cB', 'tm', 'tl', 'st', 'fl', 'fi', 'ip']) rolls[y][k] = rand();
+  }
+  const storm = [];
+  if (story) { // the story always has one big storm, in year 6 to 9
+    const sy = 6 + Math.floor(rand() * 4);
+    for (let y = 1; y <= M.years; y++) storm[y] = y === sy;
+  } else {
+    for (let y = 1; y <= M.years; y++) storm[y] = y >= 5 && rolls[y].st < M.stormP;
+  }
+  // After each storm, building costs and home premiums rise (lessons 5 and 8).
+  const env = { storm, rebuild: [], homeMult: [], floodMult: [] };
+  let rb = M.rebuildBase, hm = 1, fm = 1;
+  for (let y = 1; y <= M.years; y++) {
+    env.rebuild[y] = rb; env.homeMult[y] = hm; env.floodMult[y] = fm;
+    if (storm[y]) { rb = Math.round(rb * 1.2); hm *= 1.25; fm *= 1.3; }
+  }
+  return { rolls, env };
+}
+
+const HOME_EXCESS = 1000, CAR_EXCESS = 800, TPP_EXCESS = 500;
+function homePremium(si, env, y) { return Math.round((1700 + si * 0.0036) * env.homeMult[y] / 10) * 10; }
+function floodPremium(env, y) { return Math.round(4500 * env.floodMult[y] / 10) * 10; }
+function carPremium(level, y) { return level === 'comp' ? Math.round((600 + 0.06 * M.carValue(y)) / 10) * 10 : level === 'tpp' ? 850 : 0; }
+function contentsPremium(level) { return level === 'low' ? 420 : level === 'high' ? 300 : 0; }
+function contentsExcess(level) { return level === 'low' ? 250 : 1000; }
+
+function premiums(y, c, env) {
+  const p = [];
+  if (c.phone) p.push(['Phone cover', 180]);
+  if (c.contents !== 'none') p.push(['Contents cover', contentsPremium(c.contents)]);
+  if (y >= 2 && c.car !== 'ctp') p.push([c.car === 'comp' ? 'Comprehensive car' : 'Third party car', carPremium(c.car, y)]);
+  if (y === 4 && c.travel) p.push(['Travel insurance', 380]);
+  if (y >= 5) {
+    p.push(['Home building cover', homePremium(c.si, env, y)]);
+    if (c.flood) p.push(['Flood cover', floodPremium(env, y)]);
+  }
+  if (y >= 6 && c.ip) p.push(['Income protection', 1800]);
+  return p;
+}
+
+const fmt = n => (n < 0 ? '−$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-AU');
+
+// Every event: what happened, the loss, what the insurer paid, and why.
+function events(y, c, r, env) {
+  const ev = [];
+  const add = (o) => ev.push(Object.assign({ paid: 0 }, o));
+  // Phone
+  if (r.ph < 0.15) {
+    const loss = M.phoneValue[y - 1];
+    add({ key: 'phone', ic: '📱', title: 'Your phone was stolen', loss, paid: c.phone ? loss - 100 : 0,
+      why: c.phone ? `Phone cover paid ${fmt(loss - 100)} after your $100 excess.` : `No phone cover, so you replace it from savings. A phone this age is worth about ${fmt(loss)}.`, lesson: 1 });
+  }
+  // Belongings
+  if (r.cb < 0.04) {
+    const loss = 4000, ex = contentsExcess(c.contents);
+    add({ key: 'contents', ic: '🔓', title: 'Burglary! Your laptop, bike and TV are gone', loss, paid: c.contents !== 'none' ? loss - ex : 0,
+      why: c.contents !== 'none' ? `Contents cover paid the loss minus your ${fmt(ex)} excess.` : (y >= 5 ? 'Your home building policy covers the building, not your belongings.' : `Your landlord's insurance covers the building, not your belongings.`), lesson: c.contents !== 'none' ? 4 : 6 });
+  }
+  if (r.cf < 0.005) {
+    const loss = 30000, ex = contentsExcess(c.contents);
+    add({ key: 'contents', ic: '🔥', title: 'A kitchen fire destroys most of your belongings', loss, paid: c.contents !== 'none' ? loss - ex : 0,
+      why: c.contents !== 'none' ? `Contents cover paid to replace your things, minus your ${fmt(ex)} excess.` : 'Without contents cover, you replace everything yourself.', lesson: 6 });
+  }
+  // Car
+  if (y >= 2) {
+    const v = M.carValue(y);
+    if (r.co < 0.07) {
+      const loss = Math.min(6000, v);
+      add({ key: 'car', ic: '🚗', title: 'You reverse into a pole', loss, paid: c.car === 'comp' ? Math.max(0, loss - CAR_EXCESS) : 0,
+        why: c.car === 'comp' ? `Comprehensive cover repairs your own car. You pay the $${CAR_EXCESS} excess.` : c.car === 'tpp' ? 'Third party cover pays for damage to other people’s property, not your own car.' : 'Compulsory third party (CTP) covers injuries to people, not damage to cars.', lesson: 6 });
+    }
+    if (r.ct < 0.01) {
+      add({ key: 'car', ic: '🚨', title: 'Your car is stolen', loss: v, paid: c.car === 'comp' ? v - CAR_EXCESS : 0,
+        why: c.car === 'comp' ? `Comprehensive cover paid the car's market value, ${fmt(v)}, minus your excess.` : 'Only comprehensive cover pays for theft of your own car.', lesson: 6 });
+    }
+    if (r.cs < 0.03) {
+      const loss = 10000, ex = c.car === 'comp' ? CAR_EXCESS : TPP_EXCESS;
+      add({ key: 'car', ic: '💥', title: "You rear-end someone's car", loss, paid: c.car !== 'ctp' ? loss - ex : 0,
+        why: c.car !== 'ctp' ? `Your cover paid to repair their car. You paid the ${fmt(ex)} excess.` : 'CTP covers injuries, not damage to their car. You owe the repair bill.', lesson: 6 });
+    }
+    if (r.cB < 0.005) {
+      const loss = 60000, ex = c.car === 'comp' ? CAR_EXCESS : TPP_EXCESS;
+      add({ key: 'car', ic: '🏎️', title: 'You crash into a luxury car', loss, paid: c.car !== 'ctp' ? loss - ex : 0,
+        why: c.car !== 'ctp' ? `A ${fmt(loss)} repair bill, paid by your insurer. You paid only the excess.` : `CTP does not pay for damage to other cars. You owe ${fmt(loss)}.`, lesson: 1 });
+    }
+  }
+  // Travel (year 4)
+  if (y === 4) {
+    if (r.tm < 0.004) add({ key: 'travel', ic: '🏥', title: 'You break your leg skiing overseas', loss: 60000, paid: c.travel ? 59800 : 0,
+      why: c.travel ? 'Travel insurance paid the hospital and the flight home, minus a $200 excess.' : 'Overseas hospitals can be very expensive, and your health cover at home may not pay.', lesson: 1 });
+    if (r.tl < 0.06) add({ key: 'travel', ic: '🧳', title: 'The airline loses your bag', loss: 1200, paid: c.travel ? 1000 : 0,
+      why: c.travel ? 'Travel insurance paid, minus a $200 excess.' : 'You buy new clothes from savings.', lesson: 4 });
+  }
+  // Home (from year 5)
+  if (y >= 5) {
+    if (env.storm[y]) {
+      add({ key: 'home', ic: '⛈️', title: 'A huge storm hits the whole city. Your roof is torn off', loss: 15000, paid: 15000 - HOME_EXCESS,
+        why: `Storm damage is covered by your home policy. You paid the $${HOME_EXCESS.toLocaleString()} excess. Thousands of neighbours claimed at the same time.`, lesson: 8 });
+      if (r.fl < M.floodGivenStorm) add({ key: 'home', ic: '🌊', title: 'The creek floods your house', loss: 100000, paid: c.flood ? 100000 - HOME_EXCESS : 0,
+        why: c.flood ? 'You added flood cover, so the repairs are paid.' : 'Flood was listed as an exclusion in your policy. You did not add flood cover, so you pay for the repairs.', lesson: 6 });
+    }
+    if (r.fi < 0.002) {
+      const loss = env.rebuild[y], paid = Math.min(c.si, loss) - HOME_EXCESS;
+      add({ key: 'home', ic: '🔥', title: 'An electrical fire destroys your home', loss, paid,
+        why: c.si >= loss ? `Your sum insured, ${fmt(c.si)}, covered the full cost of rebuilding.` : `Rebuilding costs ${fmt(loss)}, but your sum insured is ${fmt(c.si)}. You are underinsured, so you pay the gap.`, lesson: 5 });
+    }
+  }
+  // Income (from year 6)
+  if (y >= 6 && r.ip < 0.04) add({ key: 'ip', ic: '🩺', title: 'A serious illness stops you working for six months', loss: 50000, paid: c.ip ? 35000 : 0,
+    why: c.ip ? 'Income protection replaced most of your pay after a waiting period.' : 'Without income protection, you live on savings while you recover.', lesson: 1 });
+  return ev;
+}
+
+// Play one life with a strategy (a function from year to choices). Returns final savings and the yearly record.
+function playLife(life, strategy, startSavings) {
+  let s = startSavings == null ? M.startSavings : startSavings;
+  const log = [];
+  for (let y = 1; y <= M.years; y++) {
+    const c = strategy(y, life.env);
+    const prem = premiums(y, c, life.env).reduce((a, p) => a + p[1], 0);
+    const ev = events(y, c, life.rolls[y], life.env);
+    const youPay = ev.reduce((a, e) => a + (e.loss - e.paid), 0);
+    s += M.surplus(y) - prem - youPay;
+    const interest = s < 0 ? -s * M.debtRate : 0;
+    s -= interest;
+    log.push({ y, prem, youPay, interest, s });
+  }
+  return { final: s, log };
+}
+
+const STRATEGIES = {
+  cam: (y, env) => ({ phone: true, contents: 'low', car: 'comp', travel: true, si: env.rebuild[y], flood: true, ip: true }),
+  riley: () => ({ phone: false, contents: 'none', car: 'ctp', travel: false, si: 300000, flood: false, ip: false }),
+};
+function fromHistory(hist) { return (y) => hist[y]; }
+
+function simulate(strategy, n, seed) {
+  const rand = rng(seed), out = [];
+  for (let i = 0; i < n; i++) out.push(playLife(makeLife(rand, false), strategy).final);
+  out.sort((a, b) => a - b);
+  const mean = out.reduce((a, b) => a + b, 0) / n;
+  return { out, mean, p5: out[Math.floor(n * 0.05)], median: out[Math.floor(n / 2)], debt: out.filter(v => v < 0).length / n };
+}
+if (typeof module !== 'undefined') module.exports = { M, rng, makeLife, playLife, STRATEGIES, simulate, premiums, events };
+</script>
+
+<script>
+// ===================== GAME UI =====================
+const LESSONS = {
+  1: ['What is insurance for?', '../basics/what-insurance-is-for.html'],
+  2: ['How risk pooling works', '../learn/risk-pooling.html'],
+  3: ['What does a premium pay for?', '../basics/premium.html'],
+  4: ['What is an excess?', '../basics/excess.html'],
+  5: ['How much cover is enough?', '../basics/how-much-cover.html'],
+  6: ['What does a policy cover and exclude?', '../basics/cover-and-exclusions.html'],
+  7: ['Why do people pay different premiums?', '../basics/premiums-differ.html'],
+  8: ['What happens when disaster strikes many people at once?', '../basics/disasters.html'],
+  9: ['Who protects policyholders?', '../basics/protections.html'],
+};
+const lessonLink = n => `<a class="lesson-link" href="${LESSONS[n][1]}" target="_blank" rel="noopener">Lesson ${n}: ${LESSONS[n][0]} →</a>`;
+
+// ---------- Art: flat scenes in the site's lesson style (240 × 150) ----------
+const BG = (inner, sky = '#e6f3f1', ground = '#cfe6e1') =>
+  `<svg class="art" viewBox="0 0 240 150" preserveAspectRatio="xMidYMax meet" style="background:linear-gradient(${sky} 0 82.6%, ${ground} 82.6%)" aria-hidden="true"><rect width="240" height="150" fill="${sky}"/><rect y="124" width="240" height="26" fill="${ground}"/>${inner}</svg>`;
+const ART = {
+  start: BG(`<rect x="40" y="98" width="30" height="7" rx="3" fill="#e0a526"/><rect x="40" y="90" width="30" height="7" rx="3" fill="#e0a526"/><rect x="40" y="82" width="30" height="7" rx="3" fill="#e0a526"/><rect x="40" y="106" width="30" height="7" rx="3" fill="#e0a526"/><rect x="40" y="114" width="30" height="7" rx="3" fill="#e0a526"/>
+    <circle cx="125" cy="62" r="13" fill="#12233f"/><rect x="111" y="78" width="28" height="44" rx="10" fill="#0f766e"/><rect x="104" y="80" width="9" height="30" rx="4" fill="#0f766e"/><rect x="137" y="70" width="9" height="30" rx="4" fill="#0f766e" transform="rotate(-25 141 85)"/>
+    <path d="M170 124 l12 -60 l12 60 z" fill="#12233f"/><circle cx="182" cy="56" r="14" fill="#0f766e"/><circle cx="196" cy="66" r="11" fill="#0f766e" opacity=".75"/>`),
+  phone: BG(`<rect x="96" y="24" width="48" height="92" rx="9" fill="#12233f"/><rect x="101" y="34" width="38" height="66" rx="3" fill="#0f766e"/><circle cx="120" cy="108" r="3.5" fill="#fff"/><path d="M168 46 l10 -10 M172 60 h14 M168 74 l10 10" stroke="#e0a526" stroke-width="4" stroke-linecap="round"/><rect x="58" y="70" width="22" height="30" rx="4" fill="#fff" stroke="#12233f" stroke-width="2"/><text x="69" y="90" font-size="13" text-anchor="middle" fill="#12233f" font-family="Inter" font-weight="700">$</text>`),
+  contents: BG(`<rect x="40" y="62" width="160" height="62" fill="#fff"/><path d="M32 64 L120 22 L208 64 Z" fill="#12233f"/><rect x="58" y="92" width="56" height="22" rx="6" fill="#0f766e"/><rect x="54" y="86" width="12" height="28" rx="5" fill="#0f766e"/><rect x="106" y="86" width="12" height="28" rx="5" fill="#0f766e"/><rect x="134" y="76" width="44" height="28" rx="2" fill="#12233f"/><rect x="138" y="80" width="36" height="20" fill="#cfe6e1"/><rect x="152" y="104" width="8" height="10" fill="#12233f"/>`),
+  car: BG(`<path d="M50 104 L64 78 Q70 68 84 68 L150 68 Q164 68 172 78 L190 96 Q200 98 200 108 L200 114 L46 114 L46 108 Q46 104 50 104 Z" fill="#0f766e"/><path d="M74 96 L84 76 L114 76 L114 96 Z M122 96 L122 76 L148 76 L164 96 Z" fill="#cfe6e1"/><circle cx="82" cy="116" r="13" fill="#12233f"/><circle cx="82" cy="116" r="5" fill="#fff"/><circle cx="166" cy="116" r="13" fill="#12233f"/><circle cx="166" cy="116" r="5" fill="#fff"/><rect x="190" y="100" width="10" height="6" rx="2" fill="#e0a526"/>`),
+  plane: BG(`<path d="M30 92 L196 60 Q214 57 214 66 Q214 72 200 76 L40 104 Z" fill="#fff"/><path d="M110 76 L82 40 L98 38 L140 70 Z M112 92 L92 120 L106 120 L138 88 Z M44 96 L32 76 L42 75 L58 92 Z" fill="#0f766e"/><circle cx="150" cy="70" r="3" fill="#12233f"/><circle cx="162" cy="68" r="3" fill="#12233f"/><circle cx="174" cy="66" r="3" fill="#12233f"/><circle cx="196" cy="30" r="14" fill="#e0a526"/>`, '#dbeefa', '#cfe6e1'),
+  home: BG(`<path d="M0 124 Q60 118 120 126 T240 122 L240 150 L0 150 Z" fill="#9ec5d8"/><rect x="70" y="66" width="100" height="56" fill="#fff"/><path d="M60 68 L120 30 L180 68 Z" fill="#12233f"/><rect x="110" y="90" width="20" height="32" fill="#0f766e"/><rect x="82" y="80" width="18" height="16" fill="#cfe6e1"/><rect x="140" y="80" width="18" height="16" fill="#cfe6e1"/><text x="196" y="140" font-size="9" fill="#12233f" font-family="Inter" font-weight="600">creek</text>`),
+  health: BG(`<rect x="70" y="30" width="100" height="90" rx="14" fill="#fff"/><rect x="110" y="48" width="20" height="54" rx="3" fill="#0f766e"/><rect x="93" y="65" width="54" height="20" rx="3" fill="#0f766e"/><path d="M46 70 h14 l6 -12 l8 24 l6 -12 h10" stroke="#e0a526" stroke-width="3" fill="none"/><path d="M164 70 h12 l6 -12 l8 24 l6 -12 h10" stroke="#e0a526" stroke-width="3" fill="none"/>`),
+  storm: BG(`<ellipse cx="80" cy="44" rx="34" ry="18" fill="#7b8794"/><ellipse cx="120" cy="36" rx="40" ry="22" fill="#5f6b7d"/><ellipse cx="166" cy="46" rx="32" ry="17" fill="#7b8794"/><path d="M120 56 l-10 20 h10 l-8 20" stroke="#e0a526" stroke-width="4" fill="none" stroke-linejoin="round"/><g stroke="#5f6b7d" stroke-width="2.5" stroke-linecap="round"><path d="M60 70 l-6 14 M80 74 l-6 14 M150 70 l-6 14 M172 72 l-6 14 M196 66 l-6 14 M40 66 l-6 14"/></g><path d="M0 120 Q60 108 120 120 T240 116 L240 150 L0 150 Z" fill="#9ec5d8"/>`, '#d5dbe3', '#cfe6e1'),
+  renewal: BG(`<rect x="72" y="22" width="96" height="106" rx="6" fill="#fff" stroke="#12233f" stroke-width="2"/><rect x="84" y="36" width="50" height="6" rx="3" fill="#12233f"/><rect x="84" y="52" width="72" height="5" rx="2.5" fill="#cfe6e1"/><rect x="84" y="64" width="64" height="5" rx="2.5" fill="#cfe6e1"/><rect x="84" y="76" width="70" height="5" rx="2.5" fill="#cfe6e1"/><text x="88" y="112" font-size="18" fill="#c2410c" font-family="Inter" font-weight="700">+25%</text><path d="M180 100 L180 50 M168 62 L180 50 L192 62" stroke="#c2410c" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
+  complaint: BG(`<rect x="34" y="30" width="96" height="50" rx="12" fill="#fff"/><path d="M54 80 l-6 16 l20 -16 z" fill="#fff"/><rect x="46" y="44" width="60" height="6" rx="3" fill="#12233f"/><rect x="46" y="58" width="44" height="6" rx="3" fill="#cfe6e1"/><rect x="112" y="64" width="96" height="46" rx="12" fill="#0f766e"/><path d="M186 110 l8 14 l-22 -14 z" fill="#0f766e"/><rect x="124" y="78" width="60" height="6" rx="3" fill="#fff"/><rect x="124" y="92" width="40" height="6" rx="3" fill="#cfe6e1"/>`),
+  end: BG(`<rect x="40" y="70" width="34" height="54" fill="#cfe6e1"/><rect x="84" y="52" width="34" height="72" fill="#0f766e" opacity=".7"/><rect x="128" y="36" width="34" height="88" fill="#0f766e"/><path d="M178 40 l8 16 l18 2 l-13 12 l4 18 l-17 -9 l-17 9 l4 -18 l-13 -12 l18 -2 z" fill="#e0a526"/>`),
+};
+
+// ---------- State ----------
+let S;
+function newGame() {
+  const seed = (Math.random() * 2 ** 31) | 0;
+  S = {
+    seed, life: makeLife(rng(seed), true), y: 1, savings: M.startSavings,
+    c: { phone: false, contents: 'none', car: 'ctp', travel: false, si: 300000, flood: false, ip: false },
+    hist: [], log: [], lossesThisYear: 0, disputed: false, complaintWon: null, flags: {}, totalPaidByInsurer: 0, queue: [],
+  };
+}
+
+// ---------- Decision cards ----------
+function decisionsFor(y) {
+  const env = S.life.env, c = S.c, d = [];
+  if (y === 1) {
+    d.push({ art: 'phone', kicker: 'Age 25 · Your first job', title: 'The shop offers insurance for your new $1,200 phone',
+      body: 'Phone cover costs $180 a year, with a $100 excess. You have $5,000 in savings.',
+      hint: 'About 1 in 7 phones is lost, stolen or broken each year in this game. Could you replace a phone from savings? Small losses you can afford are often cheaper to cover yourself.', lesson: 1,
+      options: [
+        { label: 'Buy phone cover', sub: '$100 excess per claim', price: 180, apply: () => c.phone = true },
+        { label: 'Skip it', sub: 'Keep the money as a rainy-day fund', price: 0, apply: () => c.phone = false },
+      ] });
+    d.push({ art: 'contents', kicker: 'Age 25 · Renting a flat', title: 'Do you insure your belongings?',
+      body: 'You rent. Your laptop, bike, furniture and clothes are worth about $30,000 all together.',
+      hint: "Your landlord's insurance covers the building, not your things. A higher excess (the part of a claim you pay yourself) means a lower premium.", lesson: 4,
+      options: [
+        { label: 'Contents cover, $250 excess', sub: 'Lower excess, higher premium', price: 420, apply: () => c.contents = 'low' },
+        { label: 'Contents cover, $1,000 excess', sub: 'You pay more when you claim', price: 300, apply: () => c.contents = 'high' },
+        { label: 'No contents cover', sub: 'Replace things yourself if needed', price: 0, apply: () => c.contents = 'none' },
+      ] });
+  }
+  if (y === 2) d.push({ art: 'car', kicker: 'Age 26 · Wheels!', title: 'You buy a $15,000 used car',
+    body: 'Registration includes compulsory third party (CTP) insurance, which covers injuries to people. What else do you add?',
+    hint: 'CTP does not pay for damage to cars. If you damage someone else’s expensive car, you could owe tens of thousands of dollars.', lesson: 6,
+    options: [
+      { label: 'Comprehensive', sub: 'Your car and other people’s · $800 excess', price: carPremium('comp', 2), apply: () => c.car = 'comp' },
+      { label: 'Third party property', sub: 'Other people’s cars and property only', price: 850, apply: () => c.car = 'tpp' },
+      { label: 'CTP only', sub: 'Injuries to people only', price: 0, apply: () => c.car = 'ctp' },
+    ] });
+  if (y === 3 && c.phone) d.push({ art: 'phone', kicker: 'Age 27 · Renewal', title: 'Your phone is now worth $600',
+    body: 'Phone cover still costs $180 a year.', hint: 'As things lose value, the most an insurer will pay falls, but the premium may not.', lesson: 5,
+    options: [
+      { label: 'Keep phone cover', price: 180, apply: () => c.phone = true },
+      { label: 'Cancel it', sub: 'Self-insure from now on', price: 0, apply: () => c.phone = false },
+    ] });
+  if (y === 4) d.push({ art: 'plane', kicker: 'Age 28 · Holiday', title: 'A month overseas! Travel insurance?',
+    body: 'Travel insurance costs $380 for the trip, with a $200 excess. It covers overseas medical bills, cancellations and lost bags.',
+    hint: 'Overseas hospital bills can be huge, and your health cover at home may not pay for them. This is a small chance of a very big loss.', lesson: 1,
+    options: [
+      { label: 'Buy travel insurance', price: 380, apply: () => c.travel = true },
+      { label: 'Travel without it', price: 0, apply: () => c.travel = false },
+    ] });
+  if (y === 5) {
+    d.push({ art: 'home', kicker: 'Age 29 · Your own home', title: 'You buy a house near a creek',
+      body: `Your bank requires home building insurance. A builder says rebuilding would cost ${fmt(env.rebuild[5])}. How much cover (the “sum insured”) do you choose?`,
+      hint: 'If the sum insured is less than the cost to rebuild, you pay the gap. Building costs can also jump after a disaster.', lesson: 5,
+      options: [
+        { label: `Sum insured ${fmt(env.rebuild[5])}`, sub: 'Matches the rebuild estimate', price: homePremium(env.rebuild[5], env, 5), apply: () => c.si = env.rebuild[5] },
+        { label: 'Sum insured $300,000', sub: 'Cheaper, but less than the estimate', price: homePremium(300000, env, 5), apply: () => c.si = 300000 },
+      ] });
+    d.push({ art: 'renewal', kicker: 'Age 29 · The fine print', title: 'Page 14 of your policy: “Flood is not covered”',
+      body: 'You can add flood cover. Because your house is near a creek, it is expensive.',
+      hint: 'Exclusions are listed in the policy. Storm damage is covered, but flood is excluded unless you add it. A flood could cost $100,000.', lesson: 6,
+      options: [
+        { label: 'Add flood cover', price: floodPremium(env, 5), apply: () => { c.flood = true; S.flags.readFine = true; } },
+        { label: 'Leave flood out', sub: 'Hope the creek behaves', price: 0, apply: () => c.flood = false },
+      ] });
+    if (c.contents === 'none') d.push({ art: 'contents', kicker: 'Age 29 · Moving in', title: 'Home building cover does not include your belongings',
+      body: 'Do you want contents cover for your new home?', hint: 'Building cover pays to repair the house. Contents cover is for the things inside it.', lesson: 6,
+      options: [
+        { label: 'Contents cover, $1,000 excess', price: 300, apply: () => c.contents = 'high' },
+        { label: 'No thanks', price: 0, apply: () => c.contents = 'none' },
+      ] });
+  }
+  if (y === 6) d.push({ art: 'health', kicker: 'Age 30 · A promotion', title: 'What if you could not work for months?',
+    body: 'Income protection costs $1,800 a year. If illness or injury stops you working, it pays about 75% of your income after a waiting period.',
+    hint: 'Your ability to earn is probably your biggest asset. Could your savings cover six months without pay?', lesson: 1,
+    options: [
+      { label: 'Buy income protection', price: 1800, apply: () => c.ip = true },
+      { label: 'Rely on savings', price: 0, apply: () => c.ip = false },
+    ] });
+  if (y >= 6 && env.storm[y - 1]) {
+    const rb = env.rebuild[y];
+    const opts = [
+      { label: `Raise sum insured to ${fmt(rb)}`, sub: 'Keep up with building costs', price: homePremium(rb, env, y) + (c.flood ? floodPremium(env, y) : 0), apply: () => c.si = rb },
+      { label: `Keep sum insured at ${fmt(c.si)}`, sub: c.si < rb ? 'Now less than the cost to rebuild' : '', price: homePremium(c.si, env, y) + (c.flood ? floodPremium(env, y) : 0), apply: () => {} },
+    ];
+    if (c.flood) opts.push({ label: 'Drop flood cover to save money', sub: `Saves ${fmt(floodPremium(env, y))} a year`, price: homePremium(c.si, env, y), apply: () => c.flood = false });
+    d.push({ art: 'renewal', kicker: `Age ${M.startAge + y - 1} · After the storm`, title: 'Your home insurance renewal arrives. Premiums are up 25%',
+      body: `So many people claimed after the storm that insurers raised prices across the city. Builders are busy too: rebuilding your home would now cost ${fmt(rb)}.`,
+      hint: 'Disasters hit many people at once, so insurers pay huge amounts together. Prices for everyone in the area can rise afterwards.', lesson: 8, options: opts });
+  }
+  if (y === 8 && c.car === 'comp') d.push({ art: 'car', kicker: 'Age 32 · Renewal', title: `Your car is now worth ${fmt(M.carValue(8))}`,
+    body: 'Comprehensive cover is cheaper now, but it can only ever pay what the car is worth.',
+    hint: 'For an older car, third party property cover still protects you from the big risk: damaging someone else’s car.', lesson: 7,
+    options: [
+      { label: 'Keep comprehensive', price: carPremium('comp', 8), apply: () => c.car = 'comp' },
+      { label: 'Switch to third party property', price: 850, apply: () => c.car = 'tpp' },
+    ] });
+  return d;
+}
+
+// ---------- Rendering helpers ----------
+const $ = s => document.querySelector(s);
+const app = () => $('#app');
+function show(html) {
+  const old = app().querySelector('.card');
+  const put = () => { app().innerHTML = html; window.scrollTo({ top: 0, behavior: 'smooth' }); const f = app().querySelector('button'); if (f) f.focus({ preventScroll: true }); };
+  if (old) { old.classList.add('out'); setTimeout(put, 220); } else put();
+}
+let shownMoney = M.startSavings;
+function animateMoney(to) {
+  const el = $('#money'), from = shownMoney, t0 = performance.now(), dur = 900;
+  shownMoney = to;
+  const step = (t) => {
+    const k = Math.min(1, (t - t0) / dur), v = from + (to - from) * (1 - Math.pow(1 - k, 3));
+    el.innerHTML = `<small>Savings</small>${fmt(v)}`; el.classList.toggle('neg', v < 0);
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function hud() {
+  $('#hud').hidden = false;
+  $('#timeline').innerHTML = Array.from({ length: M.years }, (_, i) => `<i class="${i + 1 < S.y ? 'done' : i + 1 === S.y ? 'now' : ''}"></i>`).join('');
+  $('#age').textContent = `Age ${M.startAge + S.y - 1}`;
+  const c = S.c, chips = [];
+  if (c.phone) chips.push('Phone');
+  if (c.contents !== 'none') chips.push('Contents');
+  if (S.y >= 2) chips.push(c.car === 'comp' ? 'Comprehensive car' : c.car === 'tpp' ? 'Third party car' : 'CTP only');
+  if (S.y === 4 && c.travel) chips.push('Travel');
+  if (S.y >= 5) chips.push(`Home ${fmt(c.si / 1000)}k`), c.flood && chips.push('Flood');
+  if (S.y >= 6 && c.ip) chips.push('Income protection');
+  $('#covers').innerHTML = chips.map(t => `<span class="chip">${t}</span>`).join('');
+}
+
+// ---------- Screens ----------
+function intro() {
+  $('#hud').hidden = true;
+  app().innerHTML = `<div class="card intro">${ART.start}<div class="card-body">
+    <div class="kicker">A game from Insurance Explained</div>
+    <h1>Life Happens</h1>
+    <div class="tag">Ten years. One life. What will you insure?</div>
+    <p>You're 25, with a new job and $5,000 saved. Over the next ten years you'll rent, buy a car, travel and buy a home. Each year you decide what to insure. Then life happens.</p>
+    <div class="facts"><div><b>5 min</b>to play</div><div><b>10</b>years of life</div><div><b>1,000</b>lives at the end</div></div>
+    <p class="muted" style="font-size:.9rem">Your goal: reach 35 with as much money as you can, without getting wiped out.</p>
+    <button class="btn wide" id="go">Start my life</button>
+    <p class="fine">Made-up numbers in dollars, simplified to teach the ideas. General information only, not financial product advice.</p>
+  </div></div>`;
+  $('#go').onclick = () => { newGame(); shownMoney = S.savings; startYear(); };
+}
+
+function startYear() {
+  hud(); animateMoney(S.savings);
+  S.queue = decisionsFor(S.y);
+  nextDecision();
+}
+
+function nextDecision() {
+  if (!S.queue.length) return lifeHappens();
+  const d = S.queue.shift();
+  show(`<div class="card">${ART[d.art]}<div class="card-body">
+    <div class="kicker">${d.kicker}</div><h2>${d.title}</h2><p class="lead">${d.body}</p>
+    <div class="options">${d.options.map((o, i) => `<button class="opt" data-i="${i}"><div><b>${o.label}</b>${o.sub ? `<span>${o.sub}</span>` : ''}</div>
+      <div class="price ${o.price ? '' : 'free'}">${o.price ? fmt(o.price) + (d.art === 'plane' ? '' : '/yr') : '$0'}</div></button>`).join('')}</div>
+    <details class="hint"><summary>Think it through</summary><p>${d.hint}</p><p>${lessonLink(d.lesson)}</p></details>
+  </div></div>`);
+  setTimeout(() => app().querySelectorAll('.opt').forEach(b => b.onclick = () => { d.options[+b.dataset.i].apply(); hud(); nextDecision(); }), 230);
+}
+
+const RISKS = [
+  { key: 'phone', ic: '📱', label: 'Phone', from: 1 },
+  { key: 'contents', ic: '🛋️', label: 'Belongings', from: 1 },
+  { key: 'car', ic: '🚗', label: 'Car', from: 2 },
+  { key: 'travel', ic: '✈️', label: 'Trip', only: 4 },
+  { key: 'home', ic: '🏠', label: 'Home', from: 5 },
+  { key: 'ip', ic: '🩺', label: 'Health', from: 6 },
+];
+
+function lifeHappens() {
+  S.hist[S.y] = Object.assign({}, S.c);
+  const y = S.y, ev = events(y, S.c, S.life.rolls[y], S.life.env);
+  S.yearEvents = ev;
+  const risks = RISKS.filter(r => r.only ? r.only === y : y >= r.from);
+  show(`<div class="year-title"><div class="kicker">Age ${M.startAge + y - 1}</div><h2>Life happens…</h2></div>
+    <div class="tiles">${risks.map(r => {
+      const hit = ev.filter(e => e.key === r.key);
+      return `<div class="tile" data-k="${r.key}"><div class="tile-in">
+        <div class="face front"><span class="q">?</span>${r.label}</div>
+        <div class="face back ${hit.length ? 'hit' : 'safe'}"><span class="ic">${hit.length ? hit[0].ic : r.ic}</span>${hit.length ? (hit.length > 1 ? hit.length + ' events!' : 'Uh oh!') : 'All fine'}</div>
+      </div></div>`; }).join('')}</div>
+    <div class="row" style="justify-content:center"><button class="btn" id="cont" style="visibility:hidden">${ev.length ? 'See what happened' : 'A quiet year. Continue'}</button></div>`);
+  setTimeout(() => {
+    const tiles = [...app().querySelectorAll('.tile')];
+    tiles.forEach((t, i) => setTimeout(() => t.classList.add('flipped'), 350 + i * 380));
+    setTimeout(() => { const b = $('#cont'); b.style.visibility = 'visible'; b.focus(); b.onclick = () => { S.evIndex = 0; nextEvent(); }; }, 500 + tiles.length * 380);
+  }, 240);
+}
+
+function nextEvent() {
+  const ev = S.yearEvents;
+  if (S.evIndex >= ev.length) return ledger();
+  const e = ev[S.evIndex++];
+  // First big claim on property: the insurer offers less (lesson 9).
+  if (!S.disputed && e.paid >= 3000 && ['contents', 'home', 'car'].includes(e.key)) {
+    S.disputed = true;
+    return dispute(e);
+  }
+  eventCard(e);
+}
+
+function eventCard(e, extra = '') {
+  const you = e.loss - e.paid;
+  S.totalPaidByInsurer += e.paid;
+  const art = { phone: 'phone', contents: 'contents', car: 'car', travel: 'plane', home: e.ic === '⛈️' || e.ic === '🌊' ? 'storm' : 'home', ip: 'health' }[e.key];
+  show(`<div class="card">${ART[art]}<div class="card-body">
+    <div class="kicker loss">${e.ic} Age ${M.startAge + S.y - 1}</div><h2>${e.title}</h2>
+    <p>The loss: <b>${fmt(e.loss)}</b></p>
+    <div class="split"><div class="paid"><small>Insurer paid</small><b>${fmt(e.paid)}</b></div><div class="you"><small>You pay</small><b>${fmt(you)}</b></div></div>
+    <p class="verdict">${e.why}</p>${extra}
+    <p>${lessonLink(e.lesson)}</p>
+    <button class="btn wide" id="ok">Continue</button>
+  </div></div>`);
+  setTimeout(() => { $('#ok').onclick = nextEvent; }, 230);
+}
+
+function dispute(e) {
+  const offer = Math.round(e.paid * 0.6 / 100) * 100, gap = e.paid - offer;
+  show(`<div class="card">${ART.complaint}<div class="card-body">
+    <div class="kicker loss">${e.ic} ${e.title}</div><h2>The insurer offers you ${fmt(offer)}</h2>
+    <p class="lead">Your quotes say the claim is worth ${fmt(e.paid)} after the excess. The insurer says some of the damage was “wear and tear”. You think that's wrong.</p>
+    <div class="options">
+      <button class="opt" id="acc"><div><b>Accept the offer</b><span>Take ${fmt(offer)} and move on</span></div></button>
+      <button class="opt" id="comp"><div><b>Make a complaint</b><span>Ask the insurer to review its decision</span></div><div class="price free">Free</div></button>
+    </div>
+    <details class="hint"><summary>Think it through</summary><p>You can complain to the insurer first. If you're still unhappy, many countries have a free, independent ombudsman. In Australia, it's AFCA.</p><p>${lessonLink(9)}</p></details>
+  </div></div>`);
+  setTimeout(() => {
+    $('#acc').onclick = () => { S.complaintWon = false; eventCard(Object.assign({}, e, { paid: offer, why: `You accepted ${fmt(offer)}. You gave up ${fmt(gap)} without asking for a review.` })); };
+    $('#comp').onclick = () => {
+      const r = S.life.rolls[S.y].cs; // reuse a draw: does the insurer fix it at the first step?
+      if (r > 0.35) { S.complaintWon = true; eventCard(e, `<div class="takeaway">✅ <b>Complaint upheld.</b> The insurer reviewed your claim and paid the full ${fmt(e.paid)}.</div>`); }
+      else ombudsman(e, offer);
+    };
+  }, 230);
+}
+function ombudsman(e, offer) {
+  show(`<div class="card">${ART.complaint}<div class="card-body">
+    <div class="kicker loss">Complaint</div><h2>The insurer says no</h2>
+    <p class="lead">It stands by its offer of ${fmt(offer)}. What now?</p>
+    <div class="options">
+      <button class="opt" id="ombo"><div><b>Take it to the ombudsman</b><span>Independent, free for consumers</span></div><div class="price free">Free</div></button>
+      <button class="opt" id="give"><div><b>Give up</b><span>Accept ${fmt(offer)}</span></div></button>
+    </div></div></div>`);
+  setTimeout(() => {
+    $('#ombo').onclick = () => { S.complaintWon = true; eventCard(e, `<div class="takeaway">⚖️ <b>The ombudsman agreed with you.</b> The insurer had to pay the full ${fmt(e.paid)}.</div>`); };
+    $('#give').onclick = () => { S.complaintWon = false; eventCard(Object.assign({}, e, { paid: offer, why: `You accepted ${fmt(offer)}. An ombudsman could have reviewed it for free.` })); };
+  }, 230);
+}
+
+function ledger() {
+  const y = S.y, prem = premiums(y, S.c, S.life.env);
+  // Recompute what you paid, using what actually happened (including disputes).
+  const youPay = S.yearYouPay != null ? S.yearYouPay : 0;
+  const start = S.savings, inc = M.surplus(y);
+  const premTotal = prem.reduce((a, p) => a + p[1], 0);
+  let s = start + inc - premTotal - S.lossesThisYear;
+  const interest = s < 0 ? -s * M.debtRate : 0; s -= interest;
+  S.log.push({ y, start, inc, premTotal, losses: S.lossesThisYear, interest, end: s });
+  S.savings = s; S.lossesThisYear = 0;
+  if (s < 0) S.flags.debt = true;
+  animateMoney(s);
+  show(`<div class="card"><div class="card-body">
+    <div class="kicker">Age ${M.startAge + y - 1} · End of year ${y}</div><h2>${y === M.years ? 'Ten years done!' : 'Year in review'}</h2>
+    <table class="ledger">
+      <tr><td>Savings at the start</td><td>${fmt(start)}</td></tr>
+      <tr><td>Money left over from pay, after living costs</td><td class="plus">+${fmt(inc)}</td></tr>
+      ${prem.map(p => `<tr><td>${p[0]}</td><td class="minus">−${fmt(p[1]).replace('$', '$')}</td></tr>`).join('')}
+      ${S.log[S.log.length - 1].losses ? `<tr><td>Losses and excesses you paid</td><td class="minus">−${fmt(S.log[S.log.length - 1].losses)}</td></tr>` : ''}
+      ${interest ? `<tr><td>Interest on debt (15%)</td><td class="minus">−${fmt(interest)}</td></tr>` : ''}
+      <tr class="total"><td>Savings now</td><td>${fmt(s)}</td></tr>
+    </table>
+    ${s < 0 ? '<p class="muted" style="font-size:.9rem">You are in debt. You borrowed to pay the bills, and the interest adds up every year.</p>' : ''}
+    <button class="btn wide" id="next">${y === M.years ? 'See how you did' : `On to age ${M.startAge + y}`}</button>
+  </div></div>`);
+  setTimeout(() => { $('#next').onclick = () => { if (y === M.years) return ending(); S.y++; startYear(); }; }, 230);
+}
+
+// Track what you paid as events are shown (handles disputes).
+const _eventCard = eventCard;
+eventCard = function (e, extra) { S.lossesThisYear = (S.lossesThisYear || 0) + (e.loss - e.paid); return _eventCard(e, extra); };
+
+// ---------- Ending ----------
+function ending() {
+  $('#covers').innerHTML = ''; $('#age').textContent = 'Age 35';
+  $('#timeline').querySelectorAll('i').forEach(i => i.className = 'done');
+  const cam = playLife(S.life, STRATEGIES.cam).final, riley = playLife(S.life, STRATEGIES.riley).final, me = S.savings;
+  const all = [me, cam, riley], lo = Math.min(0, ...all), hi = Math.max(...all, 1);
+  const bar = (v, col) => { const z = (0 - lo) / (hi - lo) * 100, x = (v - lo) / (hi - lo) * 100; return `<i style="left:${Math.min(z, x)}%;width:0;background:${col}" data-w="${Math.abs(x - z)}"></i>`; };
+  const h = S.hist, stormYear = S.life.env.storm.findIndex(Boolean);
+  const hadFlood = S.log && S.life.rolls[stormYear] && S.life.rolls[stormYear].fl < M.floodGivenStorm;
+  const badges = [
+    { ic: '🐷', t: 'Rainy-day fund', d: 'Skipped cover for small losses you could afford', got: !h[1].phone || (h[3] && !h[3].phone) },
+    { ic: '🔎', t: 'Fine print reader', d: 'Added flood cover after spotting the exclusion', got: !!S.flags.readFine },
+    { ic: '🧱', t: 'Fully rebuilt', d: 'Kept your sum insured up with building costs', got: h[10].si >= S.life.env.rebuild[10] },
+    { ic: '📣', t: 'Spoke up', d: 'Complained and got a fair payout', got: S.complaintWon === true },
+    { ic: '🛟', t: 'Never in debt', d: 'Stayed above $0 for all ten years', got: !S.flags.debt },
+    { ic: '🌩️', t: 'Storm survivor', d: hadFlood ? 'The creek flooded. You came through it' : 'Came through the big storm', got: S.log[stormYear - 1] && S.log[stormYear - 1].end >= 0 },
+  ];
+  show(`<div class="card">${ART.end}<div class="card-body">
+    <div class="kicker">Age 35</div><h2>You made it to 35 with</h2>
+    <div class="big ${me < 0 ? 'neg' : ''}">${fmt(me)}</div>
+    <p class="muted">Insurers paid you ${fmt(S.totalPaidByInsurer)} in claims over ten years.</p>
+    <h3 style="margin-top:18px">Same luck, different choices</h3>
+    <p style="font-size:.9rem">Two friends lived exactly the same ten years, with the same storms, thefts and crashes.</p>
+    <div class="rivals">
+      <div class="rival"><div class="who"><b>You</b></div><div class="bar">${bar(me, '#e0a526')}</div><div class="v">${fmt(me)}</div></div>
+      <div class="rival"><div class="who"><b>Careful Cam</b>insured everything</div><div class="bar">${bar(cam, '#0f766e')}</div><div class="v">${fmt(cam)}</div></div>
+      <div class="rival"><div class="who"><b>Risky Riley</b>only what's required</div><div class="bar">${bar(riley, '#c2410c')}</div><div class="v">${fmt(riley)}</div></div>
+    </div>
+    <h3 style="margin-top:18px">Badges</h3>
+    <div class="badges">${badges.map((b, i) => `<div class="badge ${b.got ? 'got' : ''}" style="animation-delay:${i * .12}s"><span class="ic">${b.ic}</span><b>${b.t}</b>${b.d}</div>`).join('')}</div>
+    <div class="takeaway"><b>But that was just one life.</b> Luck played a big part. Did your choices work because they were good, or because you were lucky?</div>
+    <div class="row"><button class="btn wide" id="sim">Live it 1,000 times →</button></div>
+  </div></div>`);
+  setTimeout(() => {
+    app().querySelectorAll('.bar i').forEach(i => requestAnimationFrame(() => { i.style.width = i.dataset.w + '%'; }));
+    $('#sim').onclick = thousand;
+  }, 300);
+}
+
+function strip(res, lo, hi, col) {
+  // Every one of the 1,000 lives is a small dot. The shaded zone on the left means ending in debt.
+  const W = 380, H = 78, mid = 38, X = v => 8 + (v - lo) / (hi - lo) * (W - 16);
+  const r = rng(7); let dots = '';
+  res.out.forEach(v => { dots += `<circle cx="${X(v).toFixed(1)}" cy="${(mid + (r() - .5) * 34).toFixed(1)}" r="2.6" fill="${v < 0 ? '#c2410c' : col}" fill-opacity=".45"/>`; });
+  const x0 = X(0), xm = X(res.median);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Final savings in 1,000 lives">
+    ${lo < 0 ? `<rect x="0" y="12" width="${x0}" height="52" rx="6" fill="#fdeee6"/><text x="6" y="${H - 2}" font-size="11" fill="#c2410c" font-family="Inter" font-weight="600">in debt</text>` : ''}
+    <line x1="${x0}" x2="${x0}" y1="12" y2="64" stroke="#5f6b7d" stroke-dasharray="3 3"/><text x="${x0 + 4}" y="${H - 2}" font-size="11" fill="#5f6b7d" font-family="Inter">$0</text>
+    ${dots}
+    <line x1="${xm}" x2="${xm}" y1="8" y2="68" stroke="#12233f" stroke-width="2.5"/><text x="${Math.min(xm + 5, W - 70)}" y="10" font-size="11" fill="#12233f" font-family="Inter" font-weight="600">typical life</text>
+  </svg>`;
+}
+
+function thousand() {
+  const seed = S.seed ^ 0x5bd1e995;
+  const R = { you: simulate(fromHistory(S.hist), 1000, seed), cam: simulate(STRATEGIES.cam, 1000, seed), riley: simulate(STRATEGIES.riley, 1000, seed) };
+  const lo = Math.min(R.you.out[0], R.cam.out[0], R.riley.out[0]), hi = Math.max(R.you.out[999], R.cam.out[999], R.riley.out[999]);
+  const row = (name, sub, r, col) => `<div class="sim-row"><h3>${name} <span class="muted" style="font-weight:500;font-size:.85rem">${sub}</span></h3>${strip(r, lo, hi, col)}
+    <div class="stats"><div><b>${fmt(r.median)}</b>in a typical life</div><div class="bad"><b>${fmt(r.p5)}</b>worst 1 in 20 lives</div><div class="bad"><b>${Math.round(r.debt * 100)}%</b>end in debt</div></div></div>`;
+  const best = [['You', R.you], ['Cam', R.cam], ['Riley', R.riley]];
+  const richest = best.slice().sort((a, b) => b[1].median - a[1].median)[0][0], safest = best.slice().sort((a, b) => b[1].p5 - a[1].p5)[0][0];
+  let msg = R.riley.median > R.cam.median
+    ? `<b>In a typical life, Riley ends up richer than Cam</b> (${fmt(R.riley.median)} against ${fmt(R.cam.median)}). Premiums cost more than the average claim, because insurers also pay for their costs (lesson 3). `
+    : `<b>Cam's premiums cost more than the average claim</b>, because insurers also pay for their costs (lesson 3). `;
+  msg += `<b>But Riley's bad lives are very bad.</b> In ${Math.round(R.riley.debt * 100)}% of lives Riley ends in debt, often after a flood or a big car crash. `;
+  msg += `Insurance isn't a way to make money on average. It's a way to avoid being wiped out. The smart move is to insure the losses you couldn't afford, and save for the small ones.`;
+  show(`<div class="card"><div class="card-body">
+    <div class="kicker">1,000 lives</div><h2>Your choices, with 1,000 different kinds of luck</h2>
+    <p style="font-size:.9rem">Each dot is one life. Orange dots end in debt. The storm doesn't come in every life, and in some it comes twice.</p>
+    ${row('You', 'your choices', R.you, '#e0a526')}
+    ${row('Careful Cam', 'insures everything', R.cam, '#0f766e')}
+    ${row('Risky Riley', 'only what’s required', R.riley, '#7b8794')}
+    <div class="takeaway">${msg}${richest === 'You' && safest === 'You' ? '<br><br>🏆 <b>Your choices did best in a typical life and in the bad lives.</b> That’s hard to do!' : safest === 'You' ? '<br><br>🛟 <b>Your choices protected you best in the bad lives.</b>' : ''}</div>
+    <h3 style="margin-top:20px">Learn the ideas behind the game</h3>
+    <ol class="lessons-list">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<li><a href="${LESSONS[n][1]}">${LESSONS[n][0]}</a></li>`).join('')}</ol>
+    <div class="row"><button class="btn" id="again">Play again with new luck</button><a class="btn ghost" href="../basics.html">All lessons</a></div>
+  </div></div>`);
+  setTimeout(() => { $('#again').onclick = () => { newGame(); shownMoney = S.savings; startYear(); }; }, 230);
+}
+
+intro();
+</script>
+</body>
+</html>

@@ -63,7 +63,7 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c835d8f604ad67556846764a2a6717b0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-6292cef56a3aba6a49bb5e209e88cf8d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -103,6 +103,30 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+<script>
+// Citation pop-ups: page pinpoints are hidden in the superscript (styles.scss) and
+// added under the matching source in the pop-up instead. Runs after Quarto sets up tippy.
+window.addEventListener('load', function () {
+  var zh = (document.documentElement.lang || '').indexOf('zh') === 0;
+  var label = zh ? '引用位置：' : 'Cited at ';
+  document.querySelectorAll('.citation[data-cites]').forEach(function (c) {
+    var locs = {};
+    c.querySelectorAll('a[role="doc-biblioref"]').forEach(function (a) {
+      var s = a.querySelector('.smallcaps');
+      if (s) locs[a.getAttribute('href').split('#ref-').pop()] = s.textContent.replace(/^,\s*/, '');
+    });
+    if (!Object.keys(locs).length) return;
+    var html = c.dataset.cites.split(' ').map(function (k) {
+      var b = document.getElementById('ref-' + k);
+      var loc = locs[k] ? '<div class="cite-loc">' + label + locs[k] + '</div>' : '';
+      return '<div class="hanging-indent csl-entry">' + (b ? b.innerHTML : '') + loc + '</div>';
+    }).join('');
+    c.querySelectorAll('sup, a[role="doc-biblioref"]').forEach(function (el) {
+      if (el._tippy) el._tippy.setContent(html);
+    });
+  });
+});
+</script>
 
 
 <meta property="og:title" content="How risk pooling works – Insurance Explained">
@@ -158,6 +182,10 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
         <li>
     <a class="dropdown-item" href="../quiz.html">
  <span class="dropdown-text">Quiz</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../game/index.html">
+ <span class="dropdown-text">Game: Life Happens</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../glossary.html">
@@ -307,7 +335,7 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </div>
 <div class="short-answer">
 <p><span class="label">Short answer</span></p>
-<p>Premiums from policyholders are pooled into a fund that pays the claims of those who suffer a loss<span class="citation" data-cites="icafact klein2005"><sup><a href="#ref-icafact" role="doc-biblioref">1</a>; <a href="#ref-klein2005" role="doc-biblioref">2, p. 6</a></sup></span>. The international body of insurance supervisors calls pooling of risks central to how insurance works<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">3, p. 187</a></sup></span>. The model below shows why pooling helps. Each household faces a small chance of a large loss. As a pool grows, its actual losses tend to come closer to its expected losses. This is called the law of large numbers<span class="citation" data-cites="klein2005"><sup><a href="#ref-klein2005" role="doc-biblioref">2, p. 7</a></sup></span>. So across many households, the total cost each year is far easier to predict than any one household’s loss.</p>
+<p>Premiums from policyholders are pooled into a fund that pays the claims of those who suffer a loss. The international body of insurance supervisors calls pooling of risks central to how insurance works<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1<span class="smallcaps">, p. 187</span></a></sup></span>. The model below shows why pooling helps. Each household faces a small chance of a large loss. As a pool grows, its actual losses tend to come closer to its expected losses. This is called the law of large numbers. So across many households, the total cost each year is far easier to predict than any one household’s loss.</p>
 </div>
 <section id="a-community-of-1000-households" class="level2">
 <h2 class="anchored" data-anchor-id="a-community-of-1000-households">A community of 1,000 households</h2>
@@ -380,9 +408,9 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </section>
 <section id="what-the-model-leaves-out" class="level2">
 <h2 class="anchored" data-anchor-id="what-the-model-leaves-out">What the model leaves out</h2>
-<p><strong>Costs on top of claims.</strong> Premiums also cover reinsurance and running costs<span class="citation" data-cites="icafact"><sup><a href="#ref-icafact" role="doc-biblioref">1</a></sup></span>. Australia’s competition regulator, the ACCC, lists the costs insurers consider when setting a home insurance premium. These are expected claims costs, reinsurance, operating costs, commissions and a margin for profit or return on capital<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">4, p. 61</a></sup></span>. Taxes are added on top<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">4, p. 54</a></sup></span>. <a href="../explainers/what-is-insurance.html#what-a-premium-pays-for">What a premium pays for</a> explains more.</p>
-<p><strong>Risks that differ.</strong> In the model, every household has the same chance of a loss. Home and car insurance are risk rated, so premiums differ between policyholders<span class="citation" data-cites="healthphi"><sup><a href="#ref-healthphi" role="doc-biblioref">5</a></sup></span>. Some insurance is community rated instead. In Australia, private health insurance works this way, so everyone pays the same price for a particular policy<span class="citation" data-cites="healthphi"><sup><a href="#ref-healthphi" role="doc-biblioref">5</a></sup></span>. <a href="../explainers/data-and-fairness.html">How do insurers use data, and when can it be unfair?</a> explains more.</p>
-<p><strong>Losses that happen together.</strong> In the model, losses are independent. Pooling works best when they are<span class="citation" data-cites="klein2005"><sup><a href="#ref-klein2005" role="doc-biblioref">2, p. 9</a></sup></span>. A major storm or flood can cause losses for many policyholders at once. Insurers buy reinsurance, often called insurance for insurance companies, to help pay claims when losses are higher than expected<span class="citation" data-cites="naicreins icafact"><sup><a href="#ref-icafact" role="doc-biblioref">1</a>; <a href="#ref-naicreins" role="doc-biblioref">6</a></sup></span>. <a href="../explainers/natural-disasters.html">How do natural disasters affect insurance premiums?</a> explains more.</p>
+<p><strong>Costs on top of claims.</strong> Premiums also cover reinsurance and running costs<span class="citation" data-cites="icafact"><sup><a href="#ref-icafact" role="doc-biblioref">2</a></sup></span>. Australia’s competition regulator, the ACCC, lists the costs insurers consider when setting a home insurance premium. These are expected claims costs, reinsurance, operating costs, commissions and a margin for profit or return on capital. Taxes are added on top<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">3<span class="smallcaps">, pp. 54, 61</span></a></sup></span>. <a href="../explainers/what-is-insurance.html#what-a-premium-pays-for">What a premium pays for</a> explains more.</p>
+<p><strong>Risks that differ.</strong> In the model, every household has the same chance of a loss. Home and car insurance are risk rated, so premiums differ between policyholders<span class="citation" data-cites="healthphi"><sup><a href="#ref-healthphi" role="doc-biblioref">4</a></sup></span>. Some insurance is community rated instead. In Australia, private health insurance works this way, so everyone pays the same price for a particular policy<span class="citation" data-cites="healthphi"><sup><a href="#ref-healthphi" role="doc-biblioref">4</a></sup></span>. <a href="../explainers/data-and-fairness.html">How do insurers use data, and when can it be unfair?</a> explains more.</p>
+<p><strong>Losses that happen together.</strong> In the model, losses are independent. Pooling works best when they are<span class="citation" data-cites="klein2005"><sup><a href="#ref-klein2005" role="doc-biblioref">5<span class="smallcaps">, p. 9</span></a></sup></span>. A major storm or flood can cause losses for many policyholders at once. Insurers buy reinsurance, often called insurance for insurance companies, to help pay claims when losses are higher than expected<span class="citation" data-cites="naicreins icafact"><sup><a href="#ref-icafact" role="doc-biblioref">2</a>; <a href="#ref-naicreins" role="doc-biblioref">6</a></sup></span>. <a href="../explainers/natural-disasters.html">How do natural disasters affect insurance premiums?</a> explains more.</p>
 <div class="self-check">
 <p><span class="sc-title">Check your understanding</span></p>
 <div class="q" data-answer="2">
@@ -581,20 +609,20 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </section>
 
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">Sources</h2><div id="refs" class="references csl-bib-body" role="list">
-<div id="ref-icafact" class="csl-entry" role="listitem">
-<div class="csl-left-margin">1. </div><div class="csl-right-inline">Insurance Council of Australia. <span class="nocase">Australia’s insurance industry snapshot 2025</span>. Published online 2025. <a href="https://insurancecouncil.com.au/wp-content/uploads/2025/06/INCA015-Fact-Pack-2025_v3.6.pdf">https://insurancecouncil.com.au/wp-content/uploads/2025/06/INCA015-Fact-Pack-2025_v3.6.pdf</a></div>
-</div>
-<div id="ref-klein2005" class="csl-entry" role="listitem">
-<div class="csl-left-margin">2. </div><div class="csl-right-inline">Klein RW. <em>A Regulator’s Introduction to the Insurance Industry</em>. 2nd ed. National Association of Insurance Commissioners; 2005. <a href="https://content.naic.org/sites/default/files/inline-files/prod_serv_marketreg_rii_zb.pdf">https://content.naic.org/sites/default/files/inline-files/prod_serv_marketreg_rii_zb.pdf</a></div>
-</div>
 <div id="ref-iaisicp" class="csl-entry" role="listitem">
-<div class="csl-left-margin">3. </div><div class="csl-right-inline">International Association of Insurance Supervisors. <em>Insurance Core Principles and Common Framework for the Supervision of Internationally Active Insurance Groups</em>. IAIS; 2026. <a href="https://www.iais.org/uploads/2026/11/IAIS-ICPs-and-ComFrame-November-2026.pdf">https://www.iais.org/uploads/2026/11/IAIS-ICPs-and-ComFrame-November-2026.pdf</a></div>
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">International Association of Insurance Supervisors. <em>Insurance Core Principles and Common Framework for the Supervision of Internationally Active Insurance Groups</em>. IAIS; 2026. <a href="https://www.iais.org/uploads/2026/11/IAIS-ICPs-and-ComFrame-November-2026.pdf">https://www.iais.org/uploads/2026/11/IAIS-ICPs-and-ComFrame-November-2026.pdf</a></div>
+</div>
+<div id="ref-icafact" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">Insurance Council of Australia. <span class="nocase">Australia’s insurance industry snapshot 2025</span>. Published online 2025. <a href="https://insurancecouncil.com.au/wp-content/uploads/2025/06/INCA015-Fact-Pack-2025_v3.6.pdf">https://insurancecouncil.com.au/wp-content/uploads/2025/06/INCA015-Fact-Pack-2025_v3.6.pdf</a></div>
 </div>
 <div id="ref-accc2020" class="csl-entry" role="listitem">
-<div class="csl-left-margin">4. </div><div class="csl-right-inline">ACCC. <em><span class="nocase">Northern Australia Insurance Inquiry: Final report</span></em>. <span>Australian Competition and Consumer Commission</span>; 2020. <a href="https://www.accc.gov.au/about-us/publications/northern-australia-insurance-inquiry-final-report">https://www.accc.gov.au/about-us/publications/northern-australia-insurance-inquiry-final-report</a></div>
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">ACCC. <em><span class="nocase">Northern Australia Insurance Inquiry: Final report</span></em>. <span>Australian Competition and Consumer Commission</span>; 2020. <a href="https://www.accc.gov.au/about-us/publications/northern-australia-insurance-inquiry-final-report">https://www.accc.gov.au/about-us/publications/northern-australia-insurance-inquiry-final-report</a></div>
 </div>
 <div id="ref-healthphi" class="csl-entry" role="listitem">
-<div class="csl-left-margin">5. </div><div class="csl-right-inline">Department of Health, Disability and Ageing. <span class="nocase">About private health insurance</span>. Published online 2026. <a href="https://www.health.gov.au/topics/private-health-insurance/about-private-health-insurance">https://www.health.gov.au/topics/private-health-insurance/about-private-health-insurance</a></div>
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Department of Health, Disability and Ageing. <span class="nocase">About private health insurance</span>. Published online 2026. <a href="https://www.health.gov.au/topics/private-health-insurance/about-private-health-insurance">https://www.health.gov.au/topics/private-health-insurance/about-private-health-insurance</a></div>
+</div>
+<div id="ref-klein2005" class="csl-entry" role="listitem">
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">Klein RW. <em>A Regulator’s Introduction to the Insurance Industry</em>. 2nd ed. National Association of Insurance Commissioners; 2005. <a href="https://content.naic.org/sites/default/files/inline-files/prod_serv_marketreg_rii_zb.pdf">https://content.naic.org/sites/default/files/inline-files/prod_serv_marketreg_rii_zb.pdf</a></div>
 </div>
 <div id="ref-naicreins" class="csl-entry" role="listitem">
 <div class="csl-left-margin">6. </div><div class="csl-right-inline">National Association of Insurance Commissioners. Reinsurance. Published online 2025. <a href="https://content.naic.org/insurance-topics/reinsurance">https://content.naic.org/insurance-topics/reinsurance</a></div>

@@ -63,7 +63,7 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-c835d8f604ad67556846764a2a6717b0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-6292cef56a3aba6a49bb5e209e88cf8d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -103,6 +103,30 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+<script>
+// Citation pop-ups: page pinpoints are hidden in the superscript (styles.scss) and
+// added under the matching source in the pop-up instead. Runs after Quarto sets up tippy.
+window.addEventListener('load', function () {
+  var zh = (document.documentElement.lang || '').indexOf('zh') === 0;
+  var label = zh ? '引用位置：' : 'Cited at ';
+  document.querySelectorAll('.citation[data-cites]').forEach(function (c) {
+    var locs = {};
+    c.querySelectorAll('a[role="doc-biblioref"]').forEach(function (a) {
+      var s = a.querySelector('.smallcaps');
+      if (s) locs[a.getAttribute('href').split('#ref-').pop()] = s.textContent.replace(/^,\s*/, '');
+    });
+    if (!Object.keys(locs).length) return;
+    var html = c.dataset.cites.split(' ').map(function (k) {
+      var b = document.getElementById('ref-' + k);
+      var loc = locs[k] ? '<div class="cite-loc">' + label + locs[k] + '</div>' : '';
+      return '<div class="hanging-indent csl-entry">' + (b ? b.innerHTML : '') + loc + '</div>';
+    }).join('');
+    c.querySelectorAll('sup, a[role="doc-biblioref"]').forEach(function (el) {
+      if (el._tippy) el._tippy.setContent(html);
+    });
+  });
+});
+</script>
 
 
 <meta property="og:title" content="风险汇集是怎样运作的 – Insurance Explained">
@@ -158,6 +182,10 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
         <li>
     <a class="dropdown-item" href="../../quiz.html">
  <span class="dropdown-text">Quiz</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../game/index.html">
+ <span class="dropdown-text">Game: Life Happens</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../../glossary.html">
@@ -308,7 +336,7 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </div>
 <div class="short-answer">
 <p><span class="label">简要回答</span></p>
-<p>投保人缴纳的保险费汇集成一笔资金，用来支付遭受损失的人的索赔<span class="citation" data-cites="icafact klein2005"><sup><a href="#ref-icafact" role="doc-biblioref">1</a>; <a href="#ref-klein2005" role="doc-biblioref">2</a>, p.&nbsp;6</sup></span>。国际保险监督官协会（IAIS）认为，风险汇集是保险运作的核心<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">3</a>, p.&nbsp;187</sup></span>。下面的模型说明风险汇集为什么有帮助。每户家庭都面临一个小概率的大损失。保险池越大，实际损失往往越接近预期损失。这叫做大数法则<span class="citation" data-cites="klein2005"><sup><a href="#ref-klein2005" role="doc-biblioref">2</a>, p.&nbsp;7</sup></span>。所以，放在很多户家庭中看，每年的总费用比任何一户家庭的损失都容易预测得多。</p>
+<p>投保人缴纳的保险费汇集成一笔资金，用来支付遭受损失的人的索赔。国际保险监督官协会（IAIS）认为，风险汇集是保险运作的核心<span class="citation" data-cites="iaisicp"><sup><a href="#ref-iaisicp" role="doc-biblioref">1</a>, p.&nbsp;187</sup></span>。下面的模型说明风险汇集为什么有帮助。每户家庭都面临一个小概率的大损失。保险池越大，实际损失往往越接近预期损失。这叫做大数法则。所以，放在很多户家庭中看，每年的总费用比任何一户家庭的损失都容易预测得多。</p>
 </div>
 <section id="一个有1000户家庭的社区" class="level2">
 <h2 class="anchored" data-anchor-id="一个有1000户家庭的社区">一个有1,000户家庭的社区</h2>
@@ -381,9 +409,9 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </section>
 <section id="模型没有包括什么" class="level2">
 <h2 class="anchored" data-anchor-id="模型没有包括什么">模型没有包括什么</h2>
-<p><strong>索赔以外的费用。</strong>保险费还要支付再保险和运营费用<span class="citation" data-cites="icafact"><sup><a href="#ref-icafact" role="doc-biblioref">1</a></sup></span>。以澳大利亚为例，竞争监管机构 ACCC 列出了保险公司在确定房屋保险保费时考虑的费用。这些费用包括预期索赔费用、再保险、运营费用、佣金，以及利润或资本回报<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">4</a>, p.&nbsp;61</sup></span>。税费另外加收<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">4</a>, p.&nbsp;54</sup></span>。</p>
-<p><strong>风险各不相同。</strong>在模型中，每户家庭遭受损失的可能性都一样。房屋保险和汽车保险是按风险定价的，所以不同投保人的保险费不同<span class="citation" data-cites="healthphi"><sup><a href="#ref-healthphi" role="doc-biblioref">5</a></sup></span>。有些保险则采用统一定价（community rating）。在澳大利亚，私人健康保险就是这样，同一份保单，每个人支付的价格相同<span class="citation" data-cites="healthphi"><sup><a href="#ref-healthphi" role="doc-biblioref">5</a></sup></span>。</p>
-<p><strong>同时发生的损失。</strong>在模型中，损失是相互独立的。损失相互独立时，风险汇集的效果最好<span class="citation" data-cites="klein2005"><sup><a href="#ref-klein2005" role="doc-biblioref">2</a>, p.&nbsp;9</sup></span>。一场大风暴或洪水，可能让很多投保人同时遭受损失。保险公司会购买再保险，也就是常说的“保险公司的保险”，在损失高于预期时帮助支付索赔<span class="citation" data-cites="naicreins icafact"><sup><a href="#ref-icafact" role="doc-biblioref">1</a>; <a href="#ref-naicreins" role="doc-biblioref">6</a></sup></span>。</p>
+<p><strong>索赔以外的费用。</strong>保险费还要支付再保险和运营费用<span class="citation" data-cites="icafact"><sup><a href="#ref-icafact" role="doc-biblioref">2</a></sup></span>。以澳大利亚为例，竞争监管机构 ACCC 列出了保险公司在确定房屋保险保费时考虑的费用。这些费用包括预期索赔费用、再保险、运营费用、佣金，以及利润或资本回报。税费另外加收<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">3</a>, pp.&nbsp;54, 61</sup></span>。</p>
+<p><strong>风险各不相同。</strong>在模型中，每户家庭遭受损失的可能性都一样。房屋保险和汽车保险是按风险定价的，所以不同投保人的保险费不同<span class="citation" data-cites="healthphi"><sup><a href="#ref-healthphi" role="doc-biblioref">4</a></sup></span>。有些保险则采用统一定价（community rating）。在澳大利亚，私人健康保险就是这样，同一份保单，每个人支付的价格相同<span class="citation" data-cites="healthphi"><sup><a href="#ref-healthphi" role="doc-biblioref">4</a></sup></span>。</p>
+<p><strong>同时发生的损失。</strong>在模型中，损失是相互独立的。损失相互独立时，风险汇集的效果最好<span class="citation" data-cites="klein2005"><sup><a href="#ref-klein2005" role="doc-biblioref">5</a>, p.&nbsp;9</sup></span>。一场大风暴或洪水，可能让很多投保人同时遭受损失。保险公司会购买再保险，也就是常说的“保险公司的保险”，在损失高于预期时帮助支付索赔<span class="citation" data-cites="naicreins icafact"><sup><a href="#ref-icafact" role="doc-biblioref">2</a>; <a href="#ref-naicreins" role="doc-biblioref">6</a></sup></span>。</p>
 </section>
 <section id="本课用词" class="level2">
 <h2 class="anchored" data-anchor-id="本课用词">本课用词</h2>
@@ -404,12 +432,12 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <tr class="odd">
 <td>风险汇集</td>
 <td>risk pooling</td>
-<td>很多人缴纳的保险费汇集成一笔资金，用来支付遭受损失的人的索赔<span class="citation" data-cites="icafact"><sup><a href="#ref-icafact" role="doc-biblioref">1</a></sup></span></td>
+<td>很多人缴纳的保险费汇集成一笔资金，用来支付遭受损失的人的索赔<span class="citation" data-cites="icafact"><sup><a href="#ref-icafact" role="doc-biblioref">2</a></sup></span></td>
 </tr>
 <tr class="even">
 <td>大数法则</td>
 <td>law of large numbers</td>
-<td>保险池越大，实际损失往往越接近预期损失<span class="citation" data-cites="klein2005"><sup><a href="#ref-klein2005" role="doc-biblioref">2</a>, p.&nbsp;7</sup></span></td>
+<td>保险池越大，实际损失往往越接近预期损失<span class="citation" data-cites="klein2005"><sup><a href="#ref-klein2005" role="doc-biblioref">5</a>, p.&nbsp;7</sup></span></td>
 </tr>
 <tr class="odd">
 <td>再保险</td>
@@ -419,12 +447,12 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <tr class="even">
 <td>按风险定价</td>
 <td>risk rating</td>
-<td>保险费因投保人的风险不同而不同<span class="citation" data-cites="icafact"><sup><a href="#ref-icafact" role="doc-biblioref">1</a></sup></span></td>
+<td>保险费因投保人的风险不同而不同<span class="citation" data-cites="icafact"><sup><a href="#ref-icafact" role="doc-biblioref">2</a></sup></span></td>
 </tr>
 <tr class="odd">
 <td>统一定价</td>
 <td>community rating</td>
-<td>同一份保单，每个人支付相同的价格<span class="citation" data-cites="healthphi"><sup><a href="#ref-healthphi" role="doc-biblioref">5</a></sup></span></td>
+<td>同一份保单，每个人支付相同的价格<span class="citation" data-cites="healthphi"><sup><a href="#ref-healthphi" role="doc-biblioref">4</a></sup></span></td>
 </tr>
 </tbody>
 </table>
@@ -626,20 +654,20 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </section>
 
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">资料来源</h2><div id="refs" class="references csl-bib-body" role="list">
-<div id="ref-icafact" class="csl-entry" role="listitem">
-<div class="csl-left-margin">1. </div><div class="csl-right-inline">Insurance Council of Australia. <span>Australia’s insurance industry snapshot 2025</span>. 网络首发 2025年. <a href="https://insurancecouncil.com.au/wp-content/uploads/2025/06/INCA015-Fact-Pack-2025_v3.6.pdf">https://insurancecouncil.com.au/wp-content/uploads/2025/06/INCA015-Fact-Pack-2025_v3.6.pdf</a></div>
-</div>
-<div id="ref-klein2005" class="csl-entry" role="listitem">
-<div class="csl-left-margin">2. </div><div class="csl-right-inline">Klein RW. <em>A Regulator’s Introduction to the Insurance Industry</em>. 2 版. National Association of Insurance Commissioners; 2005年. <a href="https://content.naic.org/sites/default/files/inline-files/prod_serv_marketreg_rii_zb.pdf">https://content.naic.org/sites/default/files/inline-files/prod_serv_marketreg_rii_zb.pdf</a></div>
-</div>
 <div id="ref-iaisicp" class="csl-entry" role="listitem">
-<div class="csl-left-margin">3. </div><div class="csl-right-inline">International Association of Insurance Supervisors. <em>Insurance Core Principles and Common Framework for the Supervision of Internationally Active Insurance Groups</em>. IAIS; 2026年. <a href="https://www.iais.org/uploads/2026/11/IAIS-ICPs-and-ComFrame-November-2026.pdf">https://www.iais.org/uploads/2026/11/IAIS-ICPs-and-ComFrame-November-2026.pdf</a></div>
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">International Association of Insurance Supervisors. <em>Insurance Core Principles and Common Framework for the Supervision of Internationally Active Insurance Groups</em>. IAIS; 2026年. <a href="https://www.iais.org/uploads/2026/11/IAIS-ICPs-and-ComFrame-November-2026.pdf">https://www.iais.org/uploads/2026/11/IAIS-ICPs-and-ComFrame-November-2026.pdf</a></div>
+</div>
+<div id="ref-icafact" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">Insurance Council of Australia. <span>Australia’s insurance industry snapshot 2025</span>. 网络首发 2025年. <a href="https://insurancecouncil.com.au/wp-content/uploads/2025/06/INCA015-Fact-Pack-2025_v3.6.pdf">https://insurancecouncil.com.au/wp-content/uploads/2025/06/INCA015-Fact-Pack-2025_v3.6.pdf</a></div>
 </div>
 <div id="ref-accc2020" class="csl-entry" role="listitem">
-<div class="csl-left-margin">4. </div><div class="csl-right-inline">ACCC. <em><span>Northern Australia Insurance Inquiry: Final report</span></em>. <span>Australian Competition and Consumer Commission</span>; 2020年. <a href="https://www.accc.gov.au/about-us/publications/northern-australia-insurance-inquiry-final-report">https://www.accc.gov.au/about-us/publications/northern-australia-insurance-inquiry-final-report</a></div>
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">ACCC. <em><span>Northern Australia Insurance Inquiry: Final report</span></em>. <span>Australian Competition and Consumer Commission</span>; 2020年. <a href="https://www.accc.gov.au/about-us/publications/northern-australia-insurance-inquiry-final-report">https://www.accc.gov.au/about-us/publications/northern-australia-insurance-inquiry-final-report</a></div>
 </div>
 <div id="ref-healthphi" class="csl-entry" role="listitem">
-<div class="csl-left-margin">5. </div><div class="csl-right-inline">Department of Health, Disability and Ageing. <span>About private health insurance</span>. 网络首发 2026年. <a href="https://www.health.gov.au/topics/private-health-insurance/about-private-health-insurance">https://www.health.gov.au/topics/private-health-insurance/about-private-health-insurance</a></div>
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Department of Health, Disability and Ageing. <span>About private health insurance</span>. 网络首发 2026年. <a href="https://www.health.gov.au/topics/private-health-insurance/about-private-health-insurance">https://www.health.gov.au/topics/private-health-insurance/about-private-health-insurance</a></div>
+</div>
+<div id="ref-klein2005" class="csl-entry" role="listitem">
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">Klein RW. <em>A Regulator’s Introduction to the Insurance Industry</em>. 2 版. National Association of Insurance Commissioners; 2005年. <a href="https://content.naic.org/sites/default/files/inline-files/prod_serv_marketreg_rii_zb.pdf">https://content.naic.org/sites/default/files/inline-files/prod_serv_marketreg_rii_zb.pdf</a></div>
 </div>
 <div id="ref-naicreins" class="csl-entry" role="listitem">
 <div class="csl-left-margin">6. </div><div class="csl-right-inline">National Association of Insurance Commissioners. Reinsurance. 网络首发 2025年. <a href="https://content.naic.org/insurance-topics/reinsurance">https://content.naic.org/insurance-topics/reinsurance</a></div>
