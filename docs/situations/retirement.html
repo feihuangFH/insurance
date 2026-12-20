@@ -63,7 +63,7 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c835d8f604ad67556846764a2a6717b0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-6292cef56a3aba6a49bb5e209e88cf8d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -103,6 +103,30 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+<script>
+// Citation pop-ups: page pinpoints are hidden in the superscript (styles.scss) and
+// added under the matching source in the pop-up instead. Runs after Quarto sets up tippy.
+window.addEventListener('load', function () {
+  var zh = (document.documentElement.lang || '').indexOf('zh') === 0;
+  var label = zh ? '引用位置：' : 'Cited at ';
+  document.querySelectorAll('.citation[data-cites]').forEach(function (c) {
+    var locs = {};
+    c.querySelectorAll('a[role="doc-biblioref"]').forEach(function (a) {
+      var s = a.querySelector('.smallcaps');
+      if (s) locs[a.getAttribute('href').split('#ref-').pop()] = s.textContent.replace(/^,\s*/, '');
+    });
+    if (!Object.keys(locs).length) return;
+    var html = c.dataset.cites.split(' ').map(function (k) {
+      var b = document.getElementById('ref-' + k);
+      var loc = locs[k] ? '<div class="cite-loc">' + label + locs[k] + '</div>' : '';
+      return '<div class="hanging-indent csl-entry">' + (b ? b.innerHTML : '') + loc + '</div>';
+    }).join('');
+    c.querySelectorAll('sup, a[role="doc-biblioref"]').forEach(function (el) {
+      if (el._tippy) el._tippy.setContent(html);
+    });
+  });
+});
+</script>
 
 
 <meta property="og:title" content="I’m preparing for retirement – Insurance Explained">
@@ -151,6 +175,10 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
         <li>
     <a class="dropdown-item" href="../quiz.html">
  <span class="dropdown-text">Quiz</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../game/index.html">
+ <span class="dropdown-text">Game: Life Happens</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../glossary.html">
@@ -302,16 +330,16 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <div class="short-answer key-points">
 <p><span class="label">Key points</span></p>
 <ul>
-<li>Savings may need to last for an unknown number of years. Lifetime income streams, such as lifetime annuities, pay a regular income for as long as you live<span class="citation" data-cites="mslifetime"><sup><a href="#ref-mslifetime" role="doc-biblioref">1</a></sup></span>.</li>
-<li>Medicare and private health insurance do not cover every health cost. Medicare does not cover routine dental care for most adults<span class="citation" data-cites="mshealthret"><sup><a href="#ref-mshealthret" role="doc-biblioref">2</a></sup></span>.</li>
-<li>Insurance held through super usually ends at set ages. TPD cover usually ends at 65, and life cover usually ends at 70<span class="citation" data-cites="msinsuper"><sup><a href="#ref-msinsuper" role="doc-biblioref">3</a></sup></span>.</li>
-<li>Travel insurance can have age limits or other conditions<span class="citation" data-cites="mstravel"><sup><a href="#ref-mstravel" role="doc-biblioref">4</a></sup></span>.</li>
+<li>Savings may need to last for an unknown number of years. Lifetime income streams, such as lifetime annuities, pay a regular income for as long as you live.</li>
+<li>Medicare and private health insurance do not cover every health cost. Medicare does not cover routine dental care for most adults.</li>
+<li>Insurance held through super usually ends at set ages. TPD cover usually ends at 65, and life cover usually ends at 70.</li>
+<li>Travel insurance can have age limits or other conditions.</li>
 </ul>
 </div>
 <section id="risks-to-understand" class="level2">
 <h2 class="anchored" data-anchor-id="risks-to-understand">Risks to understand</h2>
 <table class="risk-table caption-top table">
-<caption>Source:<span class="citation" data-cites="mslifetime mshealthret mstravel msinsuper"><sup><a href="#ref-mslifetime" role="doc-biblioref">1</a>–<a href="#ref-mstravel" role="doc-biblioref">4</a></sup></span>. These are examples. Products differ.</caption>
+<caption>Source:<span class="citation" data-cites="mslifetime mshealthret mstravel msinsuper"><sup><a href="#ref-mslifetime" role="doc-biblioref">1</a>–<a href="#ref-msinsuper" role="doc-biblioref">4</a></sup></span>. These are examples. Products differ.</caption>
 <colgroup>
 <col style="width: 30%">
 <col style="width: 32%">
@@ -362,15 +390,15 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <section id="how-insurance-changes-with-age" class="level2">
 <h2 class="anchored" data-anchor-id="how-insurance-changes-with-age">How insurance changes with age</h2>
 <ul>
-<li><strong>Insurance through super.</strong> TPD cover in super usually ends at 65, and life cover in super usually ends at 70. People over 60 or with a pre-existing medical condition may not be able to get the cover they want<span class="citation" data-cites="msinsuper"><sup><a href="#ref-msinsuper" role="doc-biblioref">3</a></sup></span>.</li>
-<li><strong>Premiums and retirement savings.</strong> Premiums for insurance held through super reduce retirement savings, which matters more as retirement gets closer<span class="citation" data-cites="msinsuper"><sup><a href="#ref-msinsuper" role="doc-biblioref">3</a></sup></span>.</li>
+<li><strong>Insurance through super.</strong> TPD cover in super usually ends at 65, and life cover in super usually ends at 70. People over 60 or with a pre-existing medical condition may not be able to get the cover they want<span class="citation" data-cites="msinsuper"><sup><a href="#ref-msinsuper" role="doc-biblioref">4</a></sup></span>.</li>
+<li><strong>Premiums and retirement savings.</strong> Premiums for insurance held through super reduce retirement savings, which matters more as retirement gets closer<span class="citation" data-cites="msinsuper"><sup><a href="#ref-msinsuper" role="doc-biblioref">4</a></sup></span>.</li>
 <li><strong>Income protection</strong> pays for a set benefit period, such as two or five years or up to an age such as 65<span class="citation" data-cites="msincome"><sup><a href="#ref-msincome" role="doc-biblioref">6</a></sup></span>.</li>
-<li><strong>Travel insurance</strong> can have age limits or other conditions<span class="citation" data-cites="mstravel"><sup><a href="#ref-mstravel" role="doc-biblioref">4</a></sup></span>.</li>
+<li><strong>Travel insurance</strong> can have age limits or other conditions<span class="citation" data-cites="mstravel"><sup><a href="#ref-mstravel" role="doc-biblioref">3</a></sup></span>.</li>
 </ul>
 </section>
 <section id="what-to-check" class="level2">
 <h2 class="anchored" data-anchor-id="what-to-check">What to check</h2>
-<p>These points come from Moneysmart’s guidance<span class="citation" data-cites="msinsuper msannuity mstravel"><sup><a href="#ref-msinsuper" role="doc-biblioref">3</a>–<a href="#ref-msannuity" role="doc-biblioref">5</a></sup></span>:</p>
+<p>These points come from Moneysmart’s guidance<span class="citation" data-cites="msinsuper msannuity mstravel"><sup><a href="#ref-mstravel" role="doc-biblioref">3</a>–<a href="#ref-msannuity" role="doc-biblioref">5</a></sup></span>:</p>
 <ul>
 <li>what insurance is held through super, and when it ends</li>
 <li>for an annuity or lifetime income stream, what happens to payments on death</li>
@@ -415,11 +443,11 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <div id="ref-mshealthret" class="csl-entry" role="listitem">
 <div class="csl-left-margin">2. </div><div class="csl-right-inline">Moneysmart. <span class="nocase">Manage health costs in retirement</span>. Published online 2026. <a href="https://moneysmart.gov.au/manage-your-money-in-retirement/manage-health-costs-in-retirement">https://moneysmart.gov.au/manage-your-money-in-retirement/manage-health-costs-in-retirement</a></div>
 </div>
-<div id="ref-msinsuper" class="csl-entry" role="listitem">
-<div class="csl-left-margin">3. </div><div class="csl-right-inline">Moneysmart. <span class="nocase">Insurance through super</span>. Published online 2026. <a href="https://moneysmart.gov.au/how-life-insurance-works/insurance-through-super">https://moneysmart.gov.au/how-life-insurance-works/insurance-through-super</a></div>
-</div>
 <div id="ref-mstravel" class="csl-entry" role="listitem">
-<div class="csl-left-margin">4. </div><div class="csl-right-inline">Moneysmart. <span class="nocase">Travel insurance</span>. Published online 2026. <a href="https://moneysmart.gov.au/other-types-of-insurance/travel-insurance">https://moneysmart.gov.au/other-types-of-insurance/travel-insurance</a></div>
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">Moneysmart. <span class="nocase">Travel insurance</span>. Published online 2026. <a href="https://moneysmart.gov.au/other-types-of-insurance/travel-insurance">https://moneysmart.gov.au/other-types-of-insurance/travel-insurance</a></div>
+</div>
+<div id="ref-msinsuper" class="csl-entry" role="listitem">
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Moneysmart. <span class="nocase">Insurance through super</span>. Published online 2026. <a href="https://moneysmart.gov.au/how-life-insurance-works/insurance-through-super">https://moneysmart.gov.au/how-life-insurance-works/insurance-through-super</a></div>
 </div>
 <div id="ref-msannuity" class="csl-entry" role="listitem">
 <div class="csl-left-margin">5. </div><div class="csl-right-inline">Moneysmart. <span>Annuities</span>. Published online 2026. <a href="https://moneysmart.gov.au/retirement-income-sources/annuities">https://moneysmart.gov.au/retirement-income-sources/annuities</a></div>

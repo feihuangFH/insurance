@@ -63,7 +63,7 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c835d8f604ad67556846764a2a6717b0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-6292cef56a3aba6a49bb5e209e88cf8d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -103,6 +103,30 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+<script>
+// Citation pop-ups: page pinpoints are hidden in the superscript (styles.scss) and
+// added under the matching source in the pop-up instead. Runs after Quarto sets up tippy.
+window.addEventListener('load', function () {
+  var zh = (document.documentElement.lang || '').indexOf('zh') === 0;
+  var label = zh ? '引用位置：' : 'Cited at ';
+  document.querySelectorAll('.citation[data-cites]').forEach(function (c) {
+    var locs = {};
+    c.querySelectorAll('a[role="doc-biblioref"]').forEach(function (a) {
+      var s = a.querySelector('.smallcaps');
+      if (s) locs[a.getAttribute('href').split('#ref-').pop()] = s.textContent.replace(/^,\s*/, '');
+    });
+    if (!Object.keys(locs).length) return;
+    var html = c.dataset.cites.split(' ').map(function (k) {
+      var b = document.getElementById('ref-' + k);
+      var loc = locs[k] ? '<div class="cite-loc">' + label + locs[k] + '</div>' : '';
+      return '<div class="hanging-indent csl-entry">' + (b ? b.innerHTML : '') + loc + '</div>';
+    }).join('');
+    c.querySelectorAll('sup, a[role="doc-biblioref"]').forEach(function (el) {
+      if (el._tippy) el._tippy.setContent(html);
+    });
+  });
+});
+</script>
 
 
 <meta property="og:title" content="I’m supporting a family – Insurance Explained">
@@ -151,6 +175,10 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
         <li>
     <a class="dropdown-item" href="../quiz.html">
  <span class="dropdown-text">Quiz</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../game/index.html">
+ <span class="dropdown-text">Game: Life Happens</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../glossary.html">
@@ -302,16 +330,16 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <div class="short-answer key-points">
 <p><span class="label">Key points</span></p>
 <ul>
-<li>A family that relies on one or two incomes faces the risk of losing an income through death, disability or illness<span class="citation" data-cites="mslifecover"><sup><a href="#ref-mslifecover" role="doc-biblioref">1</a></sup></span>.</li>
-<li>Life insurance can pay a lump sum or replace part of an income in these cases<span class="citation" data-cites="mslifecover msincome"><sup><a href="#ref-mslifecover" role="doc-biblioref">1</a>; <a href="#ref-msincome" role="doc-biblioref">2</a></sup></span>.</li>
-<li>Most super funds automatically give members aged 25 or over life and TPD cover<span class="citation" data-cites="msinsuper"><sup><a href="#ref-msinsuper" role="doc-biblioref">3</a></sup></span>.</li>
-<li>If no beneficiary is nominated for cover held in super, the fund trustee decides who receives the payout<span class="citation" data-cites="mslifecover"><sup><a href="#ref-mslifecover" role="doc-biblioref">1</a></sup></span>.</li>
+<li>A family that relies on one or two incomes faces the risk of losing an income through death, disability or illness.</li>
+<li>Life insurance can pay a lump sum or replace part of an income in these cases.</li>
+<li>Most super funds automatically give members aged 25 or over life and TPD cover.</li>
+<li>If no beneficiary is nominated for cover held in super, the fund trustee decides who receives the payout.</li>
 </ul>
 </div>
 <section id="risks-to-understand" class="level2">
 <h2 class="anchored" data-anchor-id="risks-to-understand">Risks to understand</h2>
 <table class="risk-table caption-top table">
-<caption>Source:<span class="citation" data-cites="mslifecover mstpd mstrauma msincome mshealth mshome"><sup><a href="#ref-mslifecover" role="doc-biblioref">1</a>; <a href="#ref-msincome" role="doc-biblioref">2</a>; <a href="#ref-mstpd" role="doc-biblioref">4</a>–<a href="#ref-mshome" role="doc-biblioref">7</a></sup></span>. These are examples. Policies differ.</caption>
+<caption>Source:<span class="citation" data-cites="mslifecover mstpd mstrauma msincome mshealth mshome"><sup><a href="#ref-mslifecover" role="doc-biblioref">1</a>–<a href="#ref-mshome" role="doc-biblioref">6</a></sup></span>. These are examples. Policies differ.</caption>
 <colgroup>
 <col style="width: 30%">
 <col style="width: 32%">
@@ -365,12 +393,12 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </section>
 <section id="cover-you-may-already-have" class="level2">
 <h2 class="anchored" data-anchor-id="cover-you-may-already-have">Cover you may already have</h2>
-<p><strong>Through super.</strong> Most super funds automatically give members aged 25 or over life and TPD cover, usually without medical checks. Some also give income protection. Premiums come out of the super balance<span class="citation" data-cites="msinsuper"><sup><a href="#ref-msinsuper" role="doc-biblioref">3</a></sup></span>. <a href="../insurance/super.html">Insurance through super</a> explains when this cover starts and stops.</p>
+<p><strong>Through super.</strong> Most super funds automatically give members aged 25 or over life and TPD cover, usually without medical checks. Some also give income protection. Premiums come out of the super balance<span class="citation" data-cites="msinsuper"><sup><a href="#ref-msinsuper" role="doc-biblioref">7</a></sup></span>. <a href="../insurance/super.html">Insurance through super</a> explains when this cover starts and stops.</p>
 <p><strong>Medicare</strong> covers most Australian residents for health care, though not everything<span class="citation" data-cites="phiabout"><sup><a href="#ref-phiabout" role="doc-biblioref">8</a></sup></span>.</p>
 </section>
 <section id="what-to-check" class="level2">
 <h2 class="anchored" data-anchor-id="what-to-check">What to check</h2>
-<p>These points, drawn from Moneysmart’s guidance, affect what life insurance pays<span class="citation" data-cites="mslifecover msinsuper msincome"><sup><a href="#ref-mslifecover" role="doc-biblioref">1</a>–<a href="#ref-msinsuper" role="doc-biblioref">3</a></sup></span>:</p>
+<p>These points, drawn from Moneysmart’s guidance, affect what life insurance pays<span class="citation" data-cites="mslifecover msinsuper msincome"><sup><a href="#ref-mslifecover" role="doc-biblioref">1</a>; <a href="#ref-msincome" role="doc-biblioref">4</a>; <a href="#ref-msinsuper" role="doc-biblioref">7</a></sup></span>:</p>
 <ul>
 <li><strong>How much cover there is.</strong> Moneysmart suggests adding up what the family would need, such as debts, child care, school fees and living costs. It then suggests subtracting what would be available, such as super and savings.</li>
 <li><strong>Beneficiaries.</strong> If none is nominated for cover held in super, the fund trustee decides who receives the payout.</li>
@@ -388,14 +416,14 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <h2 class="anchored" data-anchor-id="ways-to-reduce-risk">Ways to reduce risk</h2>
 <ul>
 <li><strong>Nominating beneficiaries.</strong> ASIC found that almost 60% of super members had not nominated a beneficiary. This can make claims take longer<span class="citation" data-cites="mslifecover"><sup><a href="#ref-mslifecover" role="doc-biblioref">1</a></sup></span>.</li>
-<li><strong>Knowing what cover is already held.</strong> Members can check cover through their super fund’s website, annual statement or product disclosure statement<span class="citation" data-cites="msinsuper"><sup><a href="#ref-msinsuper" role="doc-biblioref">3</a></sup></span>.</li>
+<li><strong>Knowing what cover is already held.</strong> Members can check cover through their super fund’s website, annual statement or product disclosure statement<span class="citation" data-cites="msinsuper"><sup><a href="#ref-msinsuper" role="doc-biblioref">7</a></sup></span>.</li>
 </ul>
 </section>
 <section id="in-australia" class="level2">
 <h2 class="anchored" data-anchor-id="in-australia">In Australia</h2>
 <ul>
 <li>Life insurance claims are handled under the <strong>Life Insurance Code of Practice</strong>. It sets timeframes for deciding claims<span class="citation" data-cites="mslifeclaim"><sup><a href="#ref-mslifeclaim" role="doc-biblioref">10</a></sup></span>.</li>
-<li>Unresolved complaints about life insurance or super can go to the <strong>Australian Financial Complaints Authority</strong> (AFCA). Complaints about health insurance can go to the <strong>Commonwealth Ombudsman</strong><span class="citation" data-cites="mslifeclaim mshealth"><sup><a href="#ref-mshealth" role="doc-biblioref">6</a>; <a href="#ref-mslifeclaim" role="doc-biblioref">10</a></sup></span>.</li>
+<li>Unresolved complaints about life insurance or super can go to the <strong>Australian Financial Complaints Authority</strong> (AFCA). Complaints about health insurance can go to the <strong>Commonwealth Ombudsman</strong><span class="citation" data-cites="mslifeclaim mshealth"><sup><a href="#ref-mshealth" role="doc-biblioref">5</a>; <a href="#ref-mslifeclaim" role="doc-biblioref">10</a></sup></span>.</li>
 <li>People without private hospital cover who earn above an income threshold may pay the <strong>Medicare levy surcharge</strong><span class="citation" data-cites="phimls"><sup><a href="#ref-phimls" role="doc-biblioref">11</a></sup></span>.</li>
 </ul>
 </section>
@@ -422,23 +450,23 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <div id="ref-mslifecover" class="csl-entry" role="listitem">
 <div class="csl-left-margin">1. </div><div class="csl-right-inline">Moneysmart. <span class="nocase">Life insurance cover</span>. Published online 2026. <a href="https://moneysmart.gov.au/how-life-insurance-works/life-insurance-cover">https://moneysmart.gov.au/how-life-insurance-works/life-insurance-cover</a></div>
 </div>
-<div id="ref-msincome" class="csl-entry" role="listitem">
-<div class="csl-left-margin">2. </div><div class="csl-right-inline">Moneysmart. <span class="nocase">Income protection insurance</span>. Published online 2026. <a href="https://moneysmart.gov.au/how-life-insurance-works/income-protection-insurance">https://moneysmart.gov.au/how-life-insurance-works/income-protection-insurance</a></div>
-</div>
-<div id="ref-msinsuper" class="csl-entry" role="listitem">
-<div class="csl-left-margin">3. </div><div class="csl-right-inline">Moneysmart. <span class="nocase">Insurance through super</span>. Published online 2026. <a href="https://moneysmart.gov.au/how-life-insurance-works/insurance-through-super">https://moneysmart.gov.au/how-life-insurance-works/insurance-through-super</a></div>
-</div>
 <div id="ref-mstpd" class="csl-entry" role="listitem">
-<div class="csl-left-margin">4. </div><div class="csl-right-inline">Moneysmart. <span class="nocase">Total and permanent disability (TPD) insurance</span>. Published online 2026. <a href="https://moneysmart.gov.au/how-life-insurance-works/total-and-permanent-disability-tpd-insurance">https://moneysmart.gov.au/how-life-insurance-works/total-and-permanent-disability-tpd-insurance</a></div>
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">Moneysmart. <span class="nocase">Total and permanent disability (TPD) insurance</span>. Published online 2026. <a href="https://moneysmart.gov.au/how-life-insurance-works/total-and-permanent-disability-tpd-insurance">https://moneysmart.gov.au/how-life-insurance-works/total-and-permanent-disability-tpd-insurance</a></div>
 </div>
 <div id="ref-mstrauma" class="csl-entry" role="listitem">
-<div class="csl-left-margin">5. </div><div class="csl-right-inline">Moneysmart. <span class="nocase">Trauma insurance</span>. Published online 2026. <a href="https://moneysmart.gov.au/how-life-insurance-works/trauma-insurance">https://moneysmart.gov.au/how-life-insurance-works/trauma-insurance</a></div>
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">Moneysmart. <span class="nocase">Trauma insurance</span>. Published online 2026. <a href="https://moneysmart.gov.au/how-life-insurance-works/trauma-insurance">https://moneysmart.gov.au/how-life-insurance-works/trauma-insurance</a></div>
+</div>
+<div id="ref-msincome" class="csl-entry" role="listitem">
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Moneysmart. <span class="nocase">Income protection insurance</span>. Published online 2026. <a href="https://moneysmart.gov.au/how-life-insurance-works/income-protection-insurance">https://moneysmart.gov.au/how-life-insurance-works/income-protection-insurance</a></div>
 </div>
 <div id="ref-mshealth" class="csl-entry" role="listitem">
-<div class="csl-left-margin">6. </div><div class="csl-right-inline">Moneysmart. <span class="nocase">Health insurance</span>. Published online 2026. <a href="https://moneysmart.gov.au/other-types-of-insurance/health-insurance">https://moneysmart.gov.au/other-types-of-insurance/health-insurance</a></div>
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">Moneysmart. <span class="nocase">Health insurance</span>. Published online 2026. <a href="https://moneysmart.gov.au/other-types-of-insurance/health-insurance">https://moneysmart.gov.au/other-types-of-insurance/health-insurance</a></div>
 </div>
 <div id="ref-mshome" class="csl-entry" role="listitem">
-<div class="csl-left-margin">7. </div><div class="csl-right-inline">Moneysmart. <span class="nocase">Choosing home insurance</span>. Published online 2026. <a href="https://moneysmart.gov.au/home-insurance/choosing-home-insurance">https://moneysmart.gov.au/home-insurance/choosing-home-insurance</a></div>
+<div class="csl-left-margin">6. </div><div class="csl-right-inline">Moneysmart. <span class="nocase">Choosing home insurance</span>. Published online 2026. <a href="https://moneysmart.gov.au/home-insurance/choosing-home-insurance">https://moneysmart.gov.au/home-insurance/choosing-home-insurance</a></div>
+</div>
+<div id="ref-msinsuper" class="csl-entry" role="listitem">
+<div class="csl-left-margin">7. </div><div class="csl-right-inline">Moneysmart. <span class="nocase">Insurance through super</span>. Published online 2026. <a href="https://moneysmart.gov.au/how-life-insurance-works/insurance-through-super">https://moneysmart.gov.au/how-life-insurance-works/insurance-through-super</a></div>
 </div>
 <div id="ref-phiabout" class="csl-entry" role="listitem">
 <div class="csl-left-margin">8. </div><div class="csl-right-inline"><span class="nocase">privatehealth.gov.au</span>. <span class="nocase">Private health insurance</span>. Published online 2026. <a href="https://www.privatehealth.gov.au/health_insurance/index.htm">https://www.privatehealth.gov.au/health_insurance/index.htm</a></div>

@@ -63,7 +63,7 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c835d8f604ad67556846764a2a6717b0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-6292cef56a3aba6a49bb5e209e88cf8d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -103,6 +103,30 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+<script>
+// Citation pop-ups: page pinpoints are hidden in the superscript (styles.scss) and
+// added under the matching source in the pop-up instead. Runs after Quarto sets up tippy.
+window.addEventListener('load', function () {
+  var zh = (document.documentElement.lang || '').indexOf('zh') === 0;
+  var label = zh ? '引用位置：' : 'Cited at ';
+  document.querySelectorAll('.citation[data-cites]').forEach(function (c) {
+    var locs = {};
+    c.querySelectorAll('a[role="doc-biblioref"]').forEach(function (a) {
+      var s = a.querySelector('.smallcaps');
+      if (s) locs[a.getAttribute('href').split('#ref-').pop()] = s.textContent.replace(/^,\s*/, '');
+    });
+    if (!Object.keys(locs).length) return;
+    var html = c.dataset.cites.split(' ').map(function (k) {
+      var b = document.getElementById('ref-' + k);
+      var loc = locs[k] ? '<div class="cite-loc">' + label + locs[k] + '</div>' : '';
+      return '<div class="hanging-indent csl-entry">' + (b ? b.innerHTML : '') + loc + '</div>';
+    }).join('');
+    c.querySelectorAll('sup, a[role="doc-biblioref"]').forEach(function (el) {
+      if (el._tippy) el._tippy.setContent(html);
+    });
+  });
+});
+</script>
 
 
 <meta property="og:title" content="Making a claim – Insurance Explained">
@@ -151,6 +175,10 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
         <li>
     <a class="dropdown-item" href="../quiz.html">
  <span class="dropdown-text">Quiz</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../game/index.html">
+ <span class="dropdown-text">Game: Life Happens</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../glossary.html">
@@ -298,7 +326,7 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </div>
 <div class="short-answer">
 <p><span class="label">Short answer</span></p>
-<p>A claim starts with the insurer, or with the super fund for cover held through super. The insurer may ask for photos, reports or documents, and you usually pay the excess. In Australia, codes of practice set timeframes for insurers to respond to and decide claims<span class="citation" data-cites="msclaim mscarclaim mslifeclaim"><sup><a href="#ref-msclaim" role="doc-biblioref">1</a>–<a href="#ref-mslifeclaim" role="doc-biblioref">3</a></sup></span>.</p>
+<p>A claim starts with the insurer, or with the super fund for cover held through super. The insurer may ask for photos, reports or documents, and you usually pay the excess. In Australia, codes of practice set timeframes for insurers to respond to and decide claims.</p>
 </div>
 <section id="home-and-contents-claims" class="level2">
 <h2 class="anchored" data-anchor-id="home-and-contents-claims">Home and contents claims</h2>
@@ -315,18 +343,18 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <section id="car-claims" class="level2">
 <h2 class="anchored" data-anchor-id="car-claims">Car claims</h2>
 <p>After an accident, Moneysmart suggests exchanging details with the other driver, calling 000 if anyone is hurt or unsafe and taking photos if possible. The insurer may ask for the location, photos, a police report number, tow truck details and witness details<span class="citation" data-cites="mscarclaim"><sup><a href="#ref-mscarclaim" role="doc-biblioref">2</a></sup></span>.</p>
-<p>An excess generally applies whether or not you were at fault<span class="citation" data-cites="mscarclaim"><sup><a href="#ref-mscarclaim" role="doc-biblioref">2</a></sup></span>. A claim can reduce or remove a no claim bonus<span class="citation" data-cites="msncb"><sup><a href="#ref-msncb" role="doc-biblioref">4</a></sup></span>.</p>
+<p>An excess generally applies whether or not you were at fault<span class="citation" data-cites="mscarclaim"><sup><a href="#ref-mscarclaim" role="doc-biblioref">2</a></sup></span>. A claim can reduce or remove a no claim bonus<span class="citation" data-cites="msncb"><sup><a href="#ref-msncb" role="doc-biblioref">3</a></sup></span>.</p>
 </section>
 <section id="life-and-income-protection-claims" class="level2">
 <h2 class="anchored" data-anchor-id="life-and-income-protection-claims">Life and income protection claims</h2>
-<p>Claims start with the insurer, or with the super fund for cover held through super. Insurers may ask for medical reports, details of your work and income, or a death certificate, and may arrange an independent medical examination<span class="citation" data-cites="mslifeclaim"><sup><a href="#ref-mslifeclaim" role="doc-biblioref">3</a></sup></span>.</p>
+<p>Claims start with the insurer, or with the super fund for cover held through super. Insurers may ask for medical reports, details of your work and income, or a death certificate, and may arrange an independent medical examination<span class="citation" data-cites="mslifeclaim"><sup><a href="#ref-mslifeclaim" role="doc-biblioref">4</a></sup></span>.</p>
 </section>
 <section id="in-australia" class="level2">
 <h2 class="anchored" data-anchor-id="in-australia">In Australia</h2>
 <p><strong>General insurance timeframes.</strong> Under the General Insurance Code of Practice, the insurer responds to a home claim within 10 business days and says what more it needs. It updates you at least every 20 business days and decides the claim within four months, with some exceptions. If a claim is refused, the insurer must give reasons and explain how to complain<span class="citation" data-cites="msclaim"><sup><a href="#ref-msclaim" role="doc-biblioref">1</a></sup></span>. In October 2026 the Insurance Council submitted a revised Code to ASIC for approval, so these timeframes may change<span class="citation" data-cites="icacode2026"><sup><a href="#ref-icacode2026" role="doc-biblioref">5</a></sup></span>.</p>
 <p><strong>Natural disasters.</strong> If a claim after a natural disaster was finalised within one month of the event, you can ask for it to be reviewed within 12 months, even if you accepted a settlement<span class="citation" data-cites="msclaim"><sup><a href="#ref-msclaim" role="doc-biblioref">1</a></sup></span>.</p>
-<p><strong>Life insurance timeframes.</strong> Under the Life Insurance Code of Practice, and depending on the circumstances, income protection claims are decided within two months of notification or of the waiting period ending. Other claims are decided within six months of either point<span class="citation" data-cites="mslifeclaim"><sup><a href="#ref-mslifeclaim" role="doc-biblioref">3</a></sup></span>.</p>
-<p><strong>Urgent help.</strong> People in financial hardship can ask a home insurer for an advance payment or to defer the excess. Life insurers and super funds can be asked for a faster assessment or an advance payment<span class="citation" data-cites="msclaim mslifeclaim"><sup><a href="#ref-msclaim" role="doc-biblioref">1</a>; <a href="#ref-mslifeclaim" role="doc-biblioref">3</a></sup></span>.</p>
+<p><strong>Life insurance timeframes.</strong> Under the Life Insurance Code of Practice, and depending on the circumstances, income protection claims are decided within two months of notification or of the waiting period ending. Other claims are decided within six months of either point<span class="citation" data-cites="mslifeclaim"><sup><a href="#ref-mslifeclaim" role="doc-biblioref">4</a></sup></span>.</p>
+<p><strong>Urgent help.</strong> People in financial hardship can ask a home insurer for an advance payment or to defer the excess. Life insurers and super funds can be asked for a faster assessment or an advance payment<span class="citation" data-cites="msclaim mslifeclaim"><sup><a href="#ref-msclaim" role="doc-biblioref">1</a>; <a href="#ref-mslifeclaim" role="doc-biblioref">4</a></sup></span>.</p>
 </section>
 <section id="keep-learning" class="level2">
 <h2 class="anchored" data-anchor-id="keep-learning">Keep learning</h2>
@@ -353,11 +381,11 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <div id="ref-mscarclaim" class="csl-entry" role="listitem">
 <div class="csl-left-margin">2. </div><div class="csl-right-inline">Moneysmart. <span class="nocase">Claiming on your car insurance</span>. Published online 2026. <a href="https://moneysmart.gov.au/car-insurance/claiming-on-your-car-insurance">https://moneysmart.gov.au/car-insurance/claiming-on-your-car-insurance</a></div>
 </div>
-<div id="ref-mslifeclaim" class="csl-entry" role="listitem">
-<div class="csl-left-margin">3. </div><div class="csl-right-inline">Moneysmart. <span class="nocase">Making a life insurance claim</span>. Published online 2026. <a href="https://moneysmart.gov.au/how-life-insurance-works/making-a-life-insurance-claim">https://moneysmart.gov.au/how-life-insurance-works/making-a-life-insurance-claim</a></div>
-</div>
 <div id="ref-msncb" class="csl-entry" role="listitem">
-<div class="csl-left-margin">4. </div><div class="csl-right-inline">Moneysmart. <span class="nocase">No claim bonus on car insurance</span>. Published online 2026. <a href="https://moneysmart.gov.au/car-insurance/no-claim-bonus-on-car-insurance">https://moneysmart.gov.au/car-insurance/no-claim-bonus-on-car-insurance</a></div>
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">Moneysmart. <span class="nocase">No claim bonus on car insurance</span>. Published online 2026. <a href="https://moneysmart.gov.au/car-insurance/no-claim-bonus-on-car-insurance">https://moneysmart.gov.au/car-insurance/no-claim-bonus-on-car-insurance</a></div>
+</div>
+<div id="ref-mslifeclaim" class="csl-entry" role="listitem">
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Moneysmart. <span class="nocase">Making a life insurance claim</span>. Published online 2026. <a href="https://moneysmart.gov.au/how-life-insurance-works/making-a-life-insurance-claim">https://moneysmart.gov.au/how-life-insurance-works/making-a-life-insurance-claim</a></div>
 </div>
 <div id="ref-icacode2026" class="csl-entry" role="listitem">
 <div class="csl-left-margin">5. </div><div class="csl-right-inline">Insurance Council of Australia. <span class="nocase">Insurers submit enhanced Code of Practice to regulator</span>. Published online 2026. <a href="https://insurancecouncil.com.au/resource/insurers-submit-enhanced-code-of-practice-to-regulator/">https://insurancecouncil.com.au/resource/insurers-submit-enhanced-code-of-practice-to-regulator/</a></div>

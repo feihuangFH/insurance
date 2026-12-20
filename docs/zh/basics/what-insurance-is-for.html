@@ -63,7 +63,7 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-c835d8f604ad67556846764a2a6717b0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-6292cef56a3aba6a49bb5e209e88cf8d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -103,6 +103,30 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+<script>
+// Citation pop-ups: page pinpoints are hidden in the superscript (styles.scss) and
+// added under the matching source in the pop-up instead. Runs after Quarto sets up tippy.
+window.addEventListener('load', function () {
+  var zh = (document.documentElement.lang || '').indexOf('zh') === 0;
+  var label = zh ? '引用位置：' : 'Cited at ';
+  document.querySelectorAll('.citation[data-cites]').forEach(function (c) {
+    var locs = {};
+    c.querySelectorAll('a[role="doc-biblioref"]').forEach(function (a) {
+      var s = a.querySelector('.smallcaps');
+      if (s) locs[a.getAttribute('href').split('#ref-').pop()] = s.textContent.replace(/^,\s*/, '');
+    });
+    if (!Object.keys(locs).length) return;
+    var html = c.dataset.cites.split(' ').map(function (k) {
+      var b = document.getElementById('ref-' + k);
+      var loc = locs[k] ? '<div class="cite-loc">' + label + locs[k] + '</div>' : '';
+      return '<div class="hanging-indent csl-entry">' + (b ? b.innerHTML : '') + loc + '</div>';
+    }).join('');
+    c.querySelectorAll('sup, a[role="doc-biblioref"]').forEach(function (el) {
+      if (el._tippy) el._tippy.setContent(html);
+    });
+  });
+});
+</script>
 
 
 <meta property="og:title" content="保险有什么用？ – Insurance Explained">
@@ -158,6 +182,10 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
         <li>
     <a class="dropdown-item" href="../../quiz.html">
  <span class="dropdown-text">Quiz</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../game/index.html">
+ <span class="dropdown-text">Game: Life Happens</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../../glossary.html">
@@ -312,11 +340,11 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </div>
 <div class="short-answer">
 <p><span class="label">简要回答</span></p>
-<p>保险帮助你防范财务风险<span class="citation" data-cites="fcachow"><sup><a href="#ref-fcachow" role="doc-biblioref">1</a></sup></span>。你支付保险费。作为回报，保险公司同意为保险单承保的损失或损坏付款<span class="citation" data-cites="fcachow icafact"><sup><a href="#ref-fcachow" role="doc-biblioref">1</a>; <a href="#ref-icafact" role="doc-biblioref">2</a></sup></span>。并不是每种保险都适合每个人<span class="citation" data-cites="msinsurance"><sup><a href="#ref-msinsurance" role="doc-biblioref">3</a></sup></span>。</p>
+<p>保险帮助你防范财务风险。你支付保险费。作为回报，保险公司同意为保险单承保的损失或损坏付款。并不是每种保险都适合每个人。</p>
 </div>
 <section id="风险是指可能会出问题" class="level2">
 <h2 class="anchored" data-anchor-id="风险是指可能会出问题">风险是指可能会出问题</h2>
-<p>买保险，就是请求保障，防范出问题的风险<span class="citation" data-cites="msinsurancebasics"><sup><a href="#ref-msinsurancebasics" role="doc-biblioref">4</a></sup></span>。风险是指在保险单有效期内，发生承保事件的可能性<span class="citation" data-cites="fcachow"><sup><a href="#ref-fcachow" role="doc-biblioref">1</a></sup></span>。有些风险影响你拥有的东西，比如房屋、汽车或个人物品。另一些风险影响你的收入、健康，或依靠你生活的人<span class="citation" data-cites="msinsurance"><sup><a href="#ref-msinsurance" role="doc-biblioref">3</a></sup></span>。</p>
+<p>买保险，就是请求保障，防范出问题的风险<span class="citation" data-cites="msinsurancebasics"><sup><a href="#ref-msinsurancebasics" role="doc-biblioref">1</a></sup></span>。风险是指在保险单有效期内，发生承保事件的可能性<span class="citation" data-cites="fcachow"><sup><a href="#ref-fcachow" role="doc-biblioref">2</a></sup></span>。有些风险影响你拥有的东西，比如房屋、汽车或个人物品。另一些风险影响你的收入、健康，或依靠你生活的人<span class="citation" data-cites="msinsurance"><sup><a href="#ref-msinsurance" role="doc-biblioref">3</a></sup></span>。</p>
 <section id="日常生活中的风险" class="level3">
 <h3 class="anchored" data-anchor-id="日常生活中的风险">日常生活中的风险</h3>
 <p>下面是一些常见的风险，以及可能与之相关的保险。这些只是例子。</p>
@@ -334,7 +362,7 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <section id="在路上" class="level3">
 <h3 class="anchored" data-anchor-id="在路上">在路上</h3>
 <p><span class="scene-label">可能的风险</span> 交通事故、受伤或汽车被盗</p>
-<p><span class="scene-label">可能相关的保险</span> 交强险和机动车商业保险<span class="citation" data-cites="cnctp"><sup><a href="#ref-cnctp" role="doc-biblioref">5</a></sup></span></p>
+<p><span class="scene-label">可能相关的保险</span> 交强险和机动车商业保险<span class="citation" data-cites="cnctp"><sup><a href="#ref-cnctp" role="doc-biblioref">4</a></sup></span></p>
 </section>
 </div>
 <div class="scene-card">
@@ -350,7 +378,7 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <section id="你的收入" class="level3">
 <h3 class="anchored" data-anchor-id="你的收入">你的收入</h3>
 <p><span class="scene-label">可能的风险</span> 因病或受伤无法工作</p>
-<p><span class="scene-label">可能相关的保险</span> 收入保障保险和工伤保险<span class="citation" data-cites="cnworkinjury"><sup><a href="#ref-cnworkinjury" role="doc-biblioref">6</a></sup></span></p>
+<p><span class="scene-label">可能相关的保险</span> 收入保障保险和工伤保险<span class="citation" data-cites="cnworkinjury"><sup><a href="#ref-cnworkinjury" role="doc-biblioref">5</a></sup></span></p>
 </section>
 </div>
 <div class="scene-card">
@@ -390,7 +418,7 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </section>
 <section id="保险怎样提供帮助" class="level2">
 <h2 class="anchored" data-anchor-id="保险怎样提供帮助">保险怎样提供帮助</h2>
-<p>澳大利亚政府的理财指南网站 Moneysmart 把保险形容为出问题时的保护网<span class="citation" data-cites="mszhinsurance"><sup><a href="#ref-mszhinsurance" role="doc-biblioref">7</a></sup></span>。很多人缴纳保险费。保险费汇集成一笔资金。遭受损失的人从这笔资金获得赔付<span class="citation" data-cites="icafact"><sup><a href="#ref-icafact" role="doc-biblioref">2</a></sup></span>。实际上，每个人支付一笔较小、较确定的费用，换取对较大、不确定损失的保障<span class="citation" data-cites="klein2005"><sup><a href="#ref-klein2005" role="doc-biblioref">8</a>, p.&nbsp;6</sup></span>。</p>
+<p>澳大利亚政府的理财指南网站 Moneysmart 把保险形容为出问题时的保护网<span class="citation" data-cites="mszhinsurance"><sup><a href="#ref-mszhinsurance" role="doc-biblioref">6</a></sup></span>。很多人缴纳保险费。保险费汇集成一笔资金。遭受损失的人从这笔资金获得赔付<span class="citation" data-cites="icafact"><sup><a href="#ref-icafact" role="doc-biblioref">7</a></sup></span>。实际上，每个人支付一笔较小、较确定的费用，换取对较大、不确定损失的保障<span class="citation" data-cites="klein2005"><sup><a href="#ref-klein2005" role="doc-biblioref">8</a>, p.&nbsp;6</sup></span>。</p>
 <div class="viz">
 <p><span class="viz-title">保险怎样用汇集的资金赔付损失</span></p>
 <div class="viz-steps">
@@ -411,7 +439,7 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </div>
 </div>
 <div class="viz-cap">
-<p>根据澳大利亚保险委员会的说明<span class="citation" data-cites="icafact"><sup><a href="#ref-icafact" role="doc-biblioref">2</a></sup></span>。</p>
+<p>根据澳大利亚保险委员会的说明。</p>
 </div>
 </div>
 <div class="example">
@@ -422,7 +450,7 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </section>
 <section id="什么时候保险可能不划算" class="level2">
 <h2 class="anchored" data-anchor-id="什么时候保险可能不划算">什么时候保险可能不划算</h2>
-<p>Moneysmart 说，有些保险你可能并不需要。它建议先看看自己是否需要、是否负担得起<span class="citation" data-cites="mszhinsurance"><sup><a href="#ref-mszhinsurance" role="doc-biblioref">7</a></sup></span>。</p>
+<p>Moneysmart 说，有些保险你可能并不需要。它建议先看看自己是否需要、是否负担得起<span class="citation" data-cites="mszhinsurance"><sup><a href="#ref-mszhinsurance" role="doc-biblioref">6</a></sup></span>。</p>
 <p>关于手机、平板电脑和笔记本电脑保险，Moneysmart 说在以下情况下可能不划算<span class="citation" data-cites="msmobile"><sup><a href="#ref-msmobile" role="doc-biblioref">9</a></sup></span>：</p>
 <ul>
 <li>设备已经旧了，不值多少钱</li>
@@ -434,11 +462,11 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </section>
 <section id="有些保险是必须买的" class="level2">
 <h2 class="anchored" data-anchor-id="有些保险是必须买的">有些保险是必须买的</h2>
-<p>很多地方要求必须买某些保险。在中国内地，在道路上行驶的机动车的所有人或者管理人，应当投保机动车交通事故责任强制保险（交强险）<span class="citation" data-cites="cnctp"><sup><a href="#ref-cnctp" role="doc-biblioref">5</a></sup></span>。用人单位应当参加工伤保险<span class="citation" data-cites="cnworkinjury"><sup><a href="#ref-cnworkinjury" role="doc-biblioref">6</a></sup></span>。在加拿大，车主必须买汽车保险，其中包括对汽车给他人造成伤害的责任保险<span class="citation" data-cites="fcaccar"><sup><a href="#ref-fcaccar" role="doc-biblioref">11</a></sup></span>。美国大多数州要求司机有一定的保险才能合法驾驶<span class="citation" data-cites="naicauto"><sup><a href="#ref-naicauto" role="doc-biblioref">12</a></sup></span>。美国大多数房贷机构要求在贷款期间一直有房屋保险<span class="citation" data-cites="naichome"><sup><a href="#ref-naichome" role="doc-biblioref">13</a></sup></span>。</p>
+<p>很多地方要求必须买某些保险。在中国内地，在道路上行驶的机动车的所有人或者管理人，应当投保机动车交通事故责任强制保险（交强险）<span class="citation" data-cites="cnctp"><sup><a href="#ref-cnctp" role="doc-biblioref">4</a></sup></span>。用人单位应当参加工伤保险<span class="citation" data-cites="cnworkinjury"><sup><a href="#ref-cnworkinjury" role="doc-biblioref">5</a></sup></span>。在加拿大，车主必须买汽车保险，其中包括对汽车给他人造成伤害的责任保险<span class="citation" data-cites="fcaccar"><sup><a href="#ref-fcaccar" role="doc-biblioref">11</a></sup></span>。美国大多数州要求司机有一定的保险才能合法驾驶<span class="citation" data-cites="naicauto"><sup><a href="#ref-naicauto" role="doc-biblioref">12</a></sup></span>。美国大多数房贷机构要求在贷款期间一直有房屋保险<span class="citation" data-cites="naichome"><sup><a href="#ref-naichome" role="doc-biblioref">13</a></sup></span>。</p>
 </section>
 <section id="你的风险影响你的价格" class="level2">
 <h2 class="anchored" data-anchor-id="你的风险影响你的价格">你的风险影响你的价格</h2>
-<p>在给你保险之前，保险公司会评估你的风险<span class="citation" data-cites="msinsurancebasics"><sup><a href="#ref-msinsurancebasics" role="doc-biblioref">4</a></sup></span>。如果保险公司认为你更有可能提出索赔，就可能收取更高的保险费<span class="citation" data-cites="fcachow"><sup><a href="#ref-fcachow" role="doc-biblioref">1</a></sup></span>。Moneysmart 举的例子包括位于洪水区的房屋和高风险的工作<span class="citation" data-cites="msinsurancebasics"><sup><a href="#ref-msinsurancebasics" role="doc-biblioref">4</a></sup></span>。风险越高，保险费可能越高<span class="citation" data-cites="mszhinsurance"><sup><a href="#ref-mszhinsurance" role="doc-biblioref">7</a></sup></span>。</p>
+<p>在给你保险之前，保险公司会评估你的风险<span class="citation" data-cites="msinsurancebasics"><sup><a href="#ref-msinsurancebasics" role="doc-biblioref">1</a></sup></span>。如果保险公司认为你更有可能提出索赔，就可能收取更高的保险费<span class="citation" data-cites="fcachow"><sup><a href="#ref-fcachow" role="doc-biblioref">2</a></sup></span>。Moneysmart 举的例子包括位于洪水区的房屋和高风险的工作<span class="citation" data-cites="msinsurancebasics"><sup><a href="#ref-msinsurancebasics" role="doc-biblioref">1</a></sup></span>。风险越高，保险费可能越高<span class="citation" data-cites="mszhinsurance"><sup><a href="#ref-mszhinsurance" role="doc-biblioref">6</a></sup></span>。</p>
 <p><a href="../../zh/basics/premiums-differ.html">第7课</a>解释为什么不同的人支付不同的保险费。</p>
 </section>
 <section id="本课用词" class="level2">
@@ -476,17 +504,17 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <tr class="even">
 <td>保险单（保单）</td>
 <td>policy</td>
-<td>你和保险公司之间的法律协议<span class="citation" data-cites="mszhinsurance"><sup><a href="#ref-mszhinsurance" role="doc-biblioref">7</a></sup></span></td>
+<td>你和保险公司之间的法律协议<span class="citation" data-cites="mszhinsurance"><sup><a href="#ref-mszhinsurance" role="doc-biblioref">6</a></sup></span></td>
 </tr>
 <tr class="odd">
 <td>索赔</td>
 <td>claim</td>
-<td>向保险公司要求赔付<span class="citation" data-cites="mszhinsurance"><sup><a href="#ref-mszhinsurance" role="doc-biblioref">7</a></sup></span></td>
+<td>向保险公司要求赔付<span class="citation" data-cites="mszhinsurance"><sup><a href="#ref-mszhinsurance" role="doc-biblioref">6</a></sup></span></td>
 </tr>
 <tr class="even">
 <td>免赔额</td>
 <td>excess (deductible)</td>
-<td>获得赔付前，你需要自己先付的金额。Moneysmart 的中文页面称为“自付额”<span class="citation" data-cites="mszhinsurance"><sup><a href="#ref-mszhinsurance" role="doc-biblioref">7</a></sup></span></td>
+<td>获得赔付前，你需要自己先付的金额。Moneysmart 的中文页面称为“自付额”<span class="citation" data-cites="mszhinsurance"><sup><a href="#ref-mszhinsurance" role="doc-biblioref">6</a></sup></span></td>
 </tr>
 <tr class="odd">
 <td>犹豫期、冷静期</td>
@@ -554,26 +582,26 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </section>
 
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">资料来源</h2><div id="refs" class="references csl-bib-body" role="list">
-<div id="ref-fcachow" class="csl-entry" role="listitem">
-<div class="csl-left-margin">1. </div><div class="csl-right-inline">Financial Consumer Agency of Canada. How insurance works. 网络首发 2025年. <a href="https://www.canada.ca/en/financial-consumer-agency/services/insurance/determining-insurance-needs.html">https://www.canada.ca/en/financial-consumer-agency/services/insurance/determining-insurance-needs.html</a></div>
+<div id="ref-msinsurancebasics" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">Moneysmart. <span>Insurance (money tips)</span>. 网络首发 2026年. <a href="https://moneysmart.gov.au/publications-and-resources/money-tips-in-other-languages/insurance">https://moneysmart.gov.au/publications-and-resources/money-tips-in-other-languages/insurance</a></div>
 </div>
-<div id="ref-icafact" class="csl-entry" role="listitem">
-<div class="csl-left-margin">2. </div><div class="csl-right-inline">Insurance Council of Australia. <span>Australia’s insurance industry snapshot 2025</span>. 网络首发 2025年. <a href="https://insurancecouncil.com.au/wp-content/uploads/2025/06/INCA015-Fact-Pack-2025_v3.6.pdf">https://insurancecouncil.com.au/wp-content/uploads/2025/06/INCA015-Fact-Pack-2025_v3.6.pdf</a></div>
+<div id="ref-fcachow" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">Financial Consumer Agency of Canada. How insurance works. 网络首发 2025年. <a href="https://www.canada.ca/en/financial-consumer-agency/services/insurance/determining-insurance-needs.html">https://www.canada.ca/en/financial-consumer-agency/services/insurance/determining-insurance-needs.html</a></div>
 </div>
 <div id="ref-msinsurance" class="csl-entry" role="listitem">
 <div class="csl-left-margin">3. </div><div class="csl-right-inline">Moneysmart. <span>Insurance</span>. 网络首发 2026年. <a href="https://moneysmart.gov.au/insurance">https://moneysmart.gov.au/insurance</a></div>
 </div>
-<div id="ref-msinsurancebasics" class="csl-entry" role="listitem">
-<div class="csl-left-margin">4. </div><div class="csl-right-inline">Moneysmart. <span>Insurance (money tips)</span>. 网络首发 2026年. <a href="https://moneysmart.gov.au/publications-and-resources/money-tips-in-other-languages/insurance">https://moneysmart.gov.au/publications-and-resources/money-tips-in-other-languages/insurance</a></div>
-</div>
 <div id="ref-cnctp" class="csl-entry" role="listitem">
-<div class="csl-left-margin">5. </div><div class="csl-right-inline">国务院. <span>机动车交通事故责任强制保险条例（国务院令第462号）</span>. 网络首发 2006年. <a href="https://www.gov.cn/flfg/2006-03/28/content_238591.htm">https://www.gov.cn/flfg/2006-03/28/content_238591.htm</a></div>
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">国务院. <span>机动车交通事故责任强制保险条例（国务院令第462号）</span>. 网络首发 2006年. <a href="https://www.gov.cn/flfg/2006-03/28/content_238591.htm">https://www.gov.cn/flfg/2006-03/28/content_238591.htm</a></div>
 </div>
 <div id="ref-cnworkinjury" class="csl-entry" role="listitem">
-<div class="csl-left-margin">6. </div><div class="csl-right-inline">国务院. <span>国务院关于修改《工伤保险条例》的决定（国务院令第586号）</span>. 网络首发 2010年. <a href="https://www.gov.cn/gongbao/content/2011/content_1778064.htm">https://www.gov.cn/gongbao/content/2011/content_1778064.htm</a></div>
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">国务院. <span>国务院关于修改《工伤保险条例》的决定（国务院令第586号）</span>. 网络首发 2010年. <a href="https://www.gov.cn/gongbao/content/2011/content_1778064.htm">https://www.gov.cn/gongbao/content/2011/content_1778064.htm</a></div>
 </div>
 <div id="ref-mszhinsurance" class="csl-entry" role="listitem">
-<div class="csl-left-margin">7. </div><div class="csl-right-inline">Moneysmart. <span>保险 (Insurance)</span>. 网络首发 2026年. <a href="https://moneysmart.gov.au/publications-and-resources/money-tips-in-other-languages/money-tips-simplified-chinese/insurance">https://moneysmart.gov.au/publications-and-resources/money-tips-in-other-languages/money-tips-simplified-chinese/insurance</a></div>
+<div class="csl-left-margin">6. </div><div class="csl-right-inline">Moneysmart. <span>保险 (Insurance)</span>. 网络首发 2026年. <a href="https://moneysmart.gov.au/publications-and-resources/money-tips-in-other-languages/money-tips-simplified-chinese/insurance">https://moneysmart.gov.au/publications-and-resources/money-tips-in-other-languages/money-tips-simplified-chinese/insurance</a></div>
+</div>
+<div id="ref-icafact" class="csl-entry" role="listitem">
+<div class="csl-left-margin">7. </div><div class="csl-right-inline">Insurance Council of Australia. <span>Australia’s insurance industry snapshot 2025</span>. 网络首发 2025年. <a href="https://insurancecouncil.com.au/wp-content/uploads/2025/06/INCA015-Fact-Pack-2025_v3.6.pdf">https://insurancecouncil.com.au/wp-content/uploads/2025/06/INCA015-Fact-Pack-2025_v3.6.pdf</a></div>
 </div>
 <div id="ref-klein2005" class="csl-entry" role="listitem">
 <div class="csl-left-margin">8. </div><div class="csl-right-inline">Klein RW. <em>A Regulator’s Introduction to the Insurance Industry</em>. 2 版. National Association of Insurance Commissioners; 2005年. <a href="https://content.naic.org/sites/default/files/inline-files/prod_serv_marketreg_rii_zb.pdf">https://content.naic.org/sites/default/files/inline-files/prod_serv_marketreg_rii_zb.pdf</a></div>

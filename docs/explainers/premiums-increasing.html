@@ -63,7 +63,7 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c835d8f604ad67556846764a2a6717b0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-6292cef56a3aba6a49bb5e209e88cf8d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -103,6 +103,30 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+<script>
+// Citation pop-ups: page pinpoints are hidden in the superscript (styles.scss) and
+// added under the matching source in the pop-up instead. Runs after Quarto sets up tippy.
+window.addEventListener('load', function () {
+  var zh = (document.documentElement.lang || '').indexOf('zh') === 0;
+  var label = zh ? '引用位置：' : 'Cited at ';
+  document.querySelectorAll('.citation[data-cites]').forEach(function (c) {
+    var locs = {};
+    c.querySelectorAll('a[role="doc-biblioref"]').forEach(function (a) {
+      var s = a.querySelector('.smallcaps');
+      if (s) locs[a.getAttribute('href').split('#ref-').pop()] = s.textContent.replace(/^,\s*/, '');
+    });
+    if (!Object.keys(locs).length) return;
+    var html = c.dataset.cites.split(' ').map(function (k) {
+      var b = document.getElementById('ref-' + k);
+      var loc = locs[k] ? '<div class="cite-loc">' + label + locs[k] + '</div>' : '';
+      return '<div class="hanging-indent csl-entry">' + (b ? b.innerHTML : '') + loc + '</div>';
+    }).join('');
+    c.querySelectorAll('sup, a[role="doc-biblioref"]').forEach(function (el) {
+      if (el._tippy) el._tippy.setContent(html);
+    });
+  });
+});
+</script>
 
 
 <meta property="og:title" content="Why are insurance premiums increasing in Australia? – Insurance Explained">
@@ -151,6 +175,10 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
         <li>
     <a class="dropdown-item" href="../quiz.html">
  <span class="dropdown-text">Quiz</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../game/index.html">
+ <span class="dropdown-text">Game: Life Happens</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../glossary.html">
@@ -318,8 +346,8 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <blockquote class="blockquote">
 <p>Technical premium = expected claims + reinsurance + expenses + margin</p>
 </blockquote>
-<p>Expected claims depend on how often claims happen and how much each one costs. Reinsurance is insurance that insurers buy to protect themselves against large losses<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">4, p. 100</a></sup></span>. Expenses are operating costs (administration, marketing and claims handling) and commissions paid to intermediaries. The margin is for profit or return on capital<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">4, pp. 60-61</a></sup></span>.</p>
-<p>Insurers then adjust the technical premium for competitive or market positioning, or to manage their exposure. These adjustments are not directly related to the risk of the property. One type of adjustment is price optimisation. It takes account of characteristics that are usually unrelated to risk, such as how likely a customer is to shop around<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">4, p. 233</a></sup></span>. One insurer told the ACCC that it used quote data from other insurers to estimate a market premium for its own policies<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">4, p. 244</a></sup></span>. Price optimisation can lead to renewing customers paying more than new customers, often called a “loyalty tax”. The ACCC found that insurers tended to set higher premiums for renewing customers, but that at least some appeared to be moving away from this practice<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">4, p. 245</a></sup></span>. Discounts, surcharges for options such as monthly payment, taxes, duties and levies are applied last, giving the price the customer pays<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">4, pp. 60-61</a></sup></span>.</p>
+<p>Expected claims depend on how often claims happen and how much each one costs. Reinsurance is insurance that insurers buy to protect themselves against large losses<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">4<span class="smallcaps">, p. 100</span></a></sup></span>. Expenses are operating costs (administration, marketing and claims handling) and commissions paid to intermediaries. The margin is for profit or return on capital<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">4<span class="smallcaps">, pp. 60-61</span></a></sup></span>.</p>
+<p>Insurers then adjust the technical premium for competitive or market positioning, or to manage their exposure. These adjustments are not directly related to the risk of the property. One type of adjustment is price optimisation. It takes account of characteristics that are usually unrelated to risk, such as how likely a customer is to shop around. One insurer told the ACCC that it used quote data from other insurers to estimate a market premium for its own policies<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">4<span class="smallcaps">, pp. 233, 244</span></a></sup></span>. Price optimisation can lead to renewing customers paying more than new customers, often called a “loyalty tax”. The ACCC found that insurers tended to set higher premiums for renewing customers, but that at least some appeared to be moving away from this practice. Discounts, surcharges for options such as monthly payment, taxes, duties and levies are applied last, giving the price the customer pays<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">4<span class="smallcaps">, pp. 60-61, 245</span></a></sup></span>.</p>
 </section>
 <section id="what-regulators-and-industry-bodies-report" class="level2">
 <h2 class="anchored" data-anchor-id="what-regulators-and-industry-bodies-report">What regulators and industry bodies report</h2>
@@ -342,11 +370,11 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </section>
 <section id="competition-and-pricing-strategy" class="level3">
 <h3 class="anchored" data-anchor-id="competition-and-pricing-strategy">Competition and pricing strategy</h3>
-<p>ASIC found that 31% of car insurance customers who contacted their insurer about a renewal obtained a lower premium without changing their cover<span class="citation" data-cites="asic2026"><sup><a href="#ref-asic2026" role="doc-biblioref">1</a></sup></span>. The ACCC noted that insurers are entitled to set their own premiums, including through premium adjustments. It found that stronger competition would limit the use of price optimisation<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">4, p. 252</a></sup></span>.</p>
+<p>ASIC found that 31% of car insurance customers who contacted their insurer about a renewal obtained a lower premium without changing their cover<span class="citation" data-cites="asic2026"><sup><a href="#ref-asic2026" role="doc-biblioref">1</a></sup></span>. The ACCC noted that insurers are entitled to set their own premiums, including through premium adjustments. It found that stronger competition would limit the use of price optimisation<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">4<span class="smallcaps">, p. 252</span></a></sup></span>.</p>
 </section>
 <section id="data-and-risk-modelling" class="level3">
 <h3 class="anchored" data-anchor-id="data-and-risk-modelling">Data and risk modelling</h3>
-<p>The ACCC’s Northern Australia Insurance Inquiry found that better access to data, and more sophisticated analysis of it, has enabled insurers in northern Australia to price risk at an individual address level, not at a postcode or regional level, particularly for cyclone and flood risk. This has resulted in very large premium increases for some customers, while lower-risk customers may have seen reductions<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">4, p. ix</a></sup></span>. In one case, an insurer’s move to address-level cyclone pricing raised one customer’s premium by 70%, from about $3,000 to $5,000, and lowered another’s by 21%, from about $1,900 to $1,500<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">4, p. 65</a></sup></span>.</p>
+<p>The ACCC’s Northern Australia Insurance Inquiry found that better access to data, and more sophisticated analysis of it, has enabled insurers in northern Australia to price risk at an individual address level, not at a postcode or regional level, particularly for cyclone and flood risk. This has resulted in very large premium increases for some customers, while lower-risk customers may have seen reductions. In one case, an insurer’s move to address-level cyclone pricing raised one customer’s premium by 70%, from about $3,000 to $5,000, and lowered another’s by 21%, from about $1,900 to $1,500<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">4<span class="smallcaps">, pp. ix, 65</span></a></sup></span>.</p>
 <p>AI and big data allow insurers to estimate risk in more detail, down to individual properties. This more individualised pricing can lead to higher premiums for properties with higher risk levels<span class="citation" data-cites="huang2024"><sup><a href="#ref-huang2024" role="doc-biblioref">7</a></sup></span>.</p>
 </section>
 </section>

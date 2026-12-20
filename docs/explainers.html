@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c835d8f604ad67556846764a2a6717b0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6292cef56a3aba6a49bb5e209e88cf8d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -115,6 +115,30 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+<script>
+// Citation pop-ups: page pinpoints are hidden in the superscript (styles.scss) and
+// added under the matching source in the pop-up instead. Runs after Quarto sets up tippy.
+window.addEventListener('load', function () {
+  var zh = (document.documentElement.lang || '').indexOf('zh') === 0;
+  var label = zh ? '引用位置：' : 'Cited at ';
+  document.querySelectorAll('.citation[data-cites]').forEach(function (c) {
+    var locs = {};
+    c.querySelectorAll('a[role="doc-biblioref"]').forEach(function (a) {
+      var s = a.querySelector('.smallcaps');
+      if (s) locs[a.getAttribute('href').split('#ref-').pop()] = s.textContent.replace(/^,\s*/, '');
+    });
+    if (!Object.keys(locs).length) return;
+    var html = c.dataset.cites.split(' ').map(function (k) {
+      var b = document.getElementById('ref-' + k);
+      var loc = locs[k] ? '<div class="cite-loc">' + label + locs[k] + '</div>' : '';
+      return '<div class="hanging-indent csl-entry">' + (b ? b.innerHTML : '') + loc + '</div>';
+    }).join('');
+    c.querySelectorAll('sup, a[role="doc-biblioref"]').forEach(function (el) {
+      if (el._tippy) el._tippy.setContent(html);
+    });
+  });
+});
+</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
@@ -196,6 +220,10 @@ window.Quarto = {
         <li>
     <a class="dropdown-item" href="./quiz.html">
  <span class="dropdown-text">Quiz</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./game/index.html">
+ <span class="dropdown-text">Game: Life Happens</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./glossary.html">
@@ -314,7 +342,7 @@ window.Quarto = {
 <div class="wrap">
 <div id="listing-explainer-list" class="quarto-listing quarto-listing-container-custom">
 <div class="cards two list-cards">
-<div class="card-q" data-index="0" data-listing-file-modified-sort="1797056503103" data-listing-reading-time-sort="4" data-listing-word-count-sort="747">
+<div class="card-q" data-index="0" data-listing-file-modified-sort="1797742595424" data-listing-reading-time-sort="4" data-listing-word-count-sort="743">
 <span class="kicker">Basics</span>
 <h2>
 <a href="./explainers/what-is-insurance.html">What is insurance and how does it work?</a>
@@ -324,7 +352,7 @@ Why people insure, how premiums are pooled to pay claims, how prices are set, an
 </p>
 <p><span class="foot"> Last reviewed 7 November 2026 </span></p>
 </div>
-<div class="card-q" data-index="1" data-listing-file-modified-sort="1797214012338" data-listing-reading-time-sort="6" data-listing-word-count-sort="1199">
+<div class="card-q" data-index="1" data-listing-file-modified-sort="1797214012000" data-listing-reading-time-sort="6" data-listing-word-count-sort="1199">
 <span class="kicker">Basics</span>
 <h2>
 <a href="./explainers/insurance-types.html">What types of insurance do households buy?</a>
@@ -334,7 +362,7 @@ The main types of insurance in Australia, what each covers, common limits, and w
 </p>
 <p><span class="foot"> Last reviewed 6 November 2026 </span></p>
 </div>
-<div class="card-q" data-index="2" data-listing-file-modified-sort="1797056065980" data-listing-reading-time-sort="7" data-listing-word-count-sort="1373">
+<div class="card-q" data-index="2" data-listing-file-modified-sort="1797056065000" data-listing-reading-time-sort="7" data-listing-word-count-sort="1373">
 <span class="kicker">Basics</span>
 <h2>
 <a href="./explainers/who-regulates-insurance.html">Who regulates home and car insurance in Australia?</a>
@@ -344,7 +372,7 @@ The regulators and laws behind home and car insurance, who sets premiums, and wh
 </p>
 <p><span class="foot"> Last reviewed 5 November 2026 </span></p>
 </div>
-<div class="card-q" data-index="3" data-listing-file-modified-sort="1797056065981" data-listing-reading-time-sort="6" data-listing-word-count-sort="1166">
+<div class="card-q" data-index="3" data-listing-file-modified-sort="1797742595301" data-listing-reading-time-sort="6" data-listing-word-count-sort="1160">
 <span class="kicker">Pricing</span>
 <h2>
 <a href="./explainers/premiums-increasing.html">Why are insurance premiums increasing in Australia?</a>
@@ -354,7 +382,7 @@ What the price data show, and the cost pressures reported by regulators and indu
 </p>
 <p><span class="foot"> Last reviewed 5 November 2026 </span></p>
 </div>
-<div class="card-q" data-index="4" data-listing-file-modified-sort="1797056066027" data-listing-reading-time-sort="6" data-listing-word-count-sort="1118">
+<div class="card-q" data-index="4" data-listing-file-modified-sort="1797742595302" data-listing-reading-time-sort="6" data-listing-word-count-sort="1106">
 <span class="kicker">Pricing</span>
 <h2>
 <a href="./explainers/insurance-taxes.html">How much do taxes add to home insurance premiums?</a>
@@ -364,7 +392,7 @@ The taxes and levies on home insurance in each state, what the Insurance Council
 </p>
 <p><span class="foot"> Last reviewed 26 November 2026 </span></p>
 </div>
-<div class="card-q" data-index="5" data-listing-file-modified-sort="1797214078418" data-listing-reading-time-sort="10" data-listing-word-count-sort="1925">
+<div class="card-q" data-index="5" data-listing-file-modified-sort="1797742595303" data-listing-reading-time-sort="10" data-listing-word-count-sort="1923">
 <span class="kicker">Pricing</span>
 <h2>
 <a href="./explainers/insurer-profits.html">How profitable are home and car insurers?</a>
@@ -374,7 +402,7 @@ How insurers make a profit, what the ACCC, APRA and the Reserve Bank report abou
 </p>
 <p><span class="foot"> Last reviewed 1 December 2026 </span></p>
 </div>
-<div class="card-q" data-index="6" data-listing-file-modified-sort="1797214078418" data-listing-reading-time-sort="3" data-listing-word-count-sort="447">
+<div class="card-q" data-index="6" data-listing-file-modified-sort="1797214078000" data-listing-reading-time-sort="3" data-listing-word-count-sort="447">
 <span class="kicker">Inflation</span>
 <h2>
 <a href="./explainers/insurance-and-inflation.html">How does insurance contribute to inflation?</a>
@@ -384,7 +412,7 @@ How the ABS measures insurance prices, insurance’s weight in the CPI, and how 
 </p>
 <p><span class="foot"> Last reviewed 5 November 2026 </span></p>
 </div>
-<div class="card-q" data-index="7" data-listing-file-modified-sort="1797056065986" data-listing-reading-time-sort="6" data-listing-word-count-sort="1052">
+<div class="card-q" data-index="7" data-listing-file-modified-sort="1797742595303" data-listing-reading-time-sort="6" data-listing-word-count-sort="1050">
 <span class="kicker">Disasters and climate</span>
 <h2>
 <a href="./explainers/natural-disasters.html">How do natural disasters affect insurance premiums?</a>
@@ -394,7 +422,7 @@ How insurers price natural hazard risk, what recent disasters cost, and what the
 </p>
 <p><span class="foot"> Last reviewed 7 November 2026 </span></p>
 </div>
-<div class="card-q" data-index="8" data-listing-file-modified-sort="1797056065997" data-listing-reading-time-sort="3" data-listing-word-count-sort="547">
+<div class="card-q" data-index="8" data-listing-file-modified-sort="1797056065000" data-listing-reading-time-sort="3" data-listing-word-count-sort="547">
 <span class="kicker">Affordability</span>
 <h2>
 <a href="./explainers/underinsurance.html">Why are some households underinsured or uninsured?</a>
@@ -404,7 +432,7 @@ Affordability stress, underinsurance and non-insurance are different measures. W
 </p>
 <p><span class="foot"> Last reviewed 5 November 2026 </span></p>
 </div>
-<div class="card-q" data-index="9" data-listing-file-modified-sort="1797217064619" data-listing-reading-time-sort="5" data-listing-word-count-sort="898">
+<div class="card-q" data-index="9" data-listing-file-modified-sort="1797742595302" data-listing-reading-time-sort="5" data-listing-word-count-sort="885">
 <span class="kicker">Data and fairness</span>
 <h2>
 <a href="./explainers/data-and-fairness.html">How do insurers use data, and when can it be unfair?</a>
@@ -414,7 +442,7 @@ What information insurers use to set prices, what anti-discrimination law allows
 </p>
 <p><span class="foot"> Last reviewed 5 November 2026 </span></p>
 </div>
-<div class="card-q" data-index="10" data-listing-file-modified-sort="1797056065982" data-listing-reading-time-sort="3" data-listing-word-count-sort="516">
+<div class="card-q" data-index="10" data-listing-file-modified-sort="1797742595301" data-listing-reading-time-sort="3" data-listing-word-count-sort="514">
 <span class="kicker">Consumers</span>
 <h2>
 <a href="./explainers/what-consumers-can-do.html">What can consumers do about rising premiums?</a>
@@ -424,7 +452,7 @@ What regulators found about renewals, payment options and mitigation, and where 
 </p>
 <p><span class="foot"> Last reviewed 5 November 2026 </span></p>
 </div>
-<div class="card-q" data-index="11" data-listing-file-modified-sort="1794034344295" data-listing-reading-time-sort="5" data-listing-word-count-sort="869">
+<div class="card-q" data-index="11" data-listing-file-modified-sort="1794034344000" data-listing-reading-time-sort="5" data-listing-word-count-sort="869">
 <span class="kicker">Retirement</span>
 <h2>
 <a href="./explainers/annuities.html">How can annuities and lifetime pensions protect against outliving your savings?</a>

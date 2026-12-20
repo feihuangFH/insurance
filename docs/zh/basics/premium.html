@@ -63,7 +63,7 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-c835d8f604ad67556846764a2a6717b0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-6292cef56a3aba6a49bb5e209e88cf8d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -103,6 +103,30 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+<script>
+// Citation pop-ups: page pinpoints are hidden in the superscript (styles.scss) and
+// added under the matching source in the pop-up instead. Runs after Quarto sets up tippy.
+window.addEventListener('load', function () {
+  var zh = (document.documentElement.lang || '').indexOf('zh') === 0;
+  var label = zh ? '引用位置：' : 'Cited at ';
+  document.querySelectorAll('.citation[data-cites]').forEach(function (c) {
+    var locs = {};
+    c.querySelectorAll('a[role="doc-biblioref"]').forEach(function (a) {
+      var s = a.querySelector('.smallcaps');
+      if (s) locs[a.getAttribute('href').split('#ref-').pop()] = s.textContent.replace(/^,\s*/, '');
+    });
+    if (!Object.keys(locs).length) return;
+    var html = c.dataset.cites.split(' ').map(function (k) {
+      var b = document.getElementById('ref-' + k);
+      var loc = locs[k] ? '<div class="cite-loc">' + label + locs[k] + '</div>' : '';
+      return '<div class="hanging-indent csl-entry">' + (b ? b.innerHTML : '') + loc + '</div>';
+    }).join('');
+    c.querySelectorAll('sup, a[role="doc-biblioref"]').forEach(function (el) {
+      if (el._tippy) el._tippy.setContent(html);
+    });
+  });
+});
+</script>
 
 
 <meta property="og:title" content="保险费都用在哪里？ – Insurance Explained">
@@ -158,6 +182,10 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
         <li>
     <a class="dropdown-item" href="../../quiz.html">
  <span class="dropdown-text">Quiz</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../game/index.html">
+ <span class="dropdown-text">Game: Life Happens</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../../glossary.html">
@@ -306,7 +334,7 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </div>
 <div class="short-answer">
 <p><span class="label">简要回答</span></p>
-<p>保险费是你为保险支付的价格<span class="citation" data-cites="fcachow"><sup><a href="#ref-fcachow" role="doc-biblioref">1</a></sup></span>。它用来支付预期的索赔，也用来支付再保险、运营费用、佣金和利润。税费可能另外加收。澳大利亚的竞争监管机构 ACCC 给出了一个清楚的分解<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">2</a>, pp.&nbsp;54, 61</sup></span>。</p>
+<p>保险费是你为保险支付的价格<span class="citation" data-cites="fcachow"><sup><a href="#ref-fcachow" role="doc-biblioref">1</a></sup></span>。它用来支付预期的索赔，也用来支付再保险、运营费用、佣金和利润。税费可能另外加收。澳大利亚的竞争监管机构 ACCC 给出了一个清楚的分解。</p>
 </div>
 <section id="保险费的组成部分" class="level2">
 <h2 class="anchored" data-anchor-id="保险费的组成部分">保险费的组成部分</h2>
@@ -328,7 +356,7 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <p><span class="b5">技术保费</span><span class="b1">另外加收</span></p>
 </div>
 <div class="viz-cap">
-<p>各部分不按比例绘制。根据 ACCC 列出的组成部分<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">2</a>, pp.&nbsp;54, 61</sup></span>。</p>
+<p>各部分不按比例绘制。根据 ACCC 列出的组成部分。</p>
 </div>
 </div>
 <p>保险公司还通过低风险的投资获得收入<span class="citation" data-cites="icafact"><sup><a href="#ref-icafact" role="doc-biblioref">4</a></sup></span>。</p>

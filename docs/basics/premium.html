@@ -63,7 +63,7 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c835d8f604ad67556846764a2a6717b0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-6292cef56a3aba6a49bb5e209e88cf8d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -103,6 +103,30 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+<script>
+// Citation pop-ups: page pinpoints are hidden in the superscript (styles.scss) and
+// added under the matching source in the pop-up instead. Runs after Quarto sets up tippy.
+window.addEventListener('load', function () {
+  var zh = (document.documentElement.lang || '').indexOf('zh') === 0;
+  var label = zh ? '引用位置：' : 'Cited at ';
+  document.querySelectorAll('.citation[data-cites]').forEach(function (c) {
+    var locs = {};
+    c.querySelectorAll('a[role="doc-biblioref"]').forEach(function (a) {
+      var s = a.querySelector('.smallcaps');
+      if (s) locs[a.getAttribute('href').split('#ref-').pop()] = s.textContent.replace(/^,\s*/, '');
+    });
+    if (!Object.keys(locs).length) return;
+    var html = c.dataset.cites.split(' ').map(function (k) {
+      var b = document.getElementById('ref-' + k);
+      var loc = locs[k] ? '<div class="cite-loc">' + label + locs[k] + '</div>' : '';
+      return '<div class="hanging-indent csl-entry">' + (b ? b.innerHTML : '') + loc + '</div>';
+    }).join('');
+    c.querySelectorAll('sup, a[role="doc-biblioref"]').forEach(function (el) {
+      if (el._tippy) el._tippy.setContent(html);
+    });
+  });
+});
+</script>
 
 
 <meta property="og:title" content="What does a premium pay for? – Insurance Explained">
@@ -158,6 +182,10 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
         <li>
     <a class="dropdown-item" href="../quiz.html">
  <span class="dropdown-text">Quiz</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../game/index.html">
+ <span class="dropdown-text">Game: Life Happens</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../glossary.html">
@@ -305,11 +333,11 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </div>
 <div class="short-answer">
 <p><span class="label">Short answer</span></p>
-<p>A premium is the price you pay for insurance<span class="citation" data-cites="fcachow"><sup><a href="#ref-fcachow" role="doc-biblioref">1</a></sup></span>. It pays for expected claims. It also pays for reinsurance, running costs, commissions and a margin for profit. Taxes and levies can be added on top. One clear breakdown comes from Australia’s competition regulator, the ACCC<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">2, pp. 54, 61</a></sup></span>.</p>
+<p>A premium is the price you pay for insurance<span class="citation" data-cites="fcachow"><sup><a href="#ref-fcachow" role="doc-biblioref">1</a></sup></span>. It pays for expected claims. It also pays for reinsurance, running costs, commissions and a margin for profit. Taxes and levies can be added on top. One clear breakdown comes from Australia’s competition regulator, the ACCC.</p>
 </div>
 <section id="the-parts-of-a-premium" class="level2">
 <h2 class="anchored" data-anchor-id="the-parts-of-a-premium">The parts of a premium</h2>
-<p>The ACCC’s 2020 inquiry into insurance in northern Australia gives a clear example. It described what insurers consider when setting a home insurance premium<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">2, p. 61</a></sup></span>. There are five parts.</p>
+<p>The ACCC’s 2020 inquiry into insurance in northern Australia gives a clear example. It described what insurers consider when setting a home insurance premium<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">2<span class="smallcaps">, p. 61</span></a></sup></span>. There are five parts.</p>
 <ol type="1">
 <li><strong>Expected claims costs.</strong> What the insurer expects to pay in claims.</li>
 <li><strong>Reinsurance costs.</strong> Reinsurance is insurance for insurance companies<span class="citation" data-cites="naicreins"><sup><a href="#ref-naicreins" role="doc-biblioref">3</a></sup></span>. It helps them pay claims when losses are higher than expected, such as after a major storm or flood<span class="citation" data-cites="icafact"><sup><a href="#ref-icafact" role="doc-biblioref">4</a></sup></span>.</li>
@@ -317,7 +345,7 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <li><strong>Commissions.</strong> These are paid to intermediaries.</li>
 <li><strong>A margin for profit</strong> or return on capital.</li>
 </ol>
-<p>The ACCC calls the total of these the technical premium. The insurer then adjusts it, and adds discounts, surcharges, taxes, duties and levies. The result is the price the customer pays<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">2, pp. 60-61</a></sup></span>.</p>
+<p>The ACCC calls the total of these the technical premium. The insurer then adjusts it, and adds discounts, surcharges, taxes, duties and levies. The result is the price the customer pays<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">2<span class="smallcaps">, pp. 60-61</span></a></sup></span>.</p>
 <div class="viz">
 <p><span class="viz-title">What’s inside a premium</span></p>
 <div class="viz-stack">
@@ -327,7 +355,7 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <p><span class="b5">Technical premium</span><span class="b1">Added on top</span></p>
 </div>
 <div class="viz-cap">
-<p>Parts are not drawn to scale. Based on the ACCC’s list<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">2, pp. 54, 61</a></sup></span>.</p>
+<p>Parts are not drawn to scale. Based on the ACCC’s list.</p>
 </div>
 </div>
 <p>Insurers also earn income from low-risk investments<span class="citation" data-cites="icafact"><sup><a href="#ref-icafact" role="doc-biblioref">4</a></sup></span>.</p>
@@ -336,13 +364,13 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <section id="taxes-on-top" class="level2">
 <h2 class="anchored" data-anchor-id="taxes-on-top">Taxes on top</h2>
 <p>Taxes on insurance depend on the country. In the United Kingdom, Insurance Premium Tax is charged on general insurance premiums. It has a standard rate, and a higher rate for travel insurance and some insurance sold with electrical appliances<span class="citation" data-cites="ukipt"><sup><a href="#ref-ukipt" role="doc-biblioref">5</a></sup></span>. Australia’s taxes are set out <a href="#in-australia">below</a>.</p>
-<p>Some taxes are a percentage of the premium. So when premiums grow, the amount of tax grows too. The ACCC notes this for Australian stamp duty<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">2, p. 60</a></sup></span>.</p>
+<p>Some taxes are a percentage of the premium. So when premiums grow, the amount of tax grows too. The ACCC notes this for Australian stamp duty<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">2<span class="smallcaps">, p. 60</span></a></sup></span>.</p>
 </section>
 <section id="in-australia" class="level2">
 <h2 class="anchored" data-anchor-id="in-australia">In Australia</h2>
 <ul>
-<li><strong>Taxes.</strong> GST of 10% applies to all general insurance. State stamp duty is charged on the premium including GST. Some states have also funded emergency services through levies on insurance<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">2, p. 54</a></sup></span>.</li>
-<li><strong>How much taxes add.</strong> In Queensland, Western Australia and the Northern Territory, GST and stamp duty made up between 16.6% and 17.4% of the retail price of home, contents and strata insurance<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">2, p. 55</a></sup></span>. <a href="../explainers/insurance-taxes.html">How much do taxes add to home insurance premiums?</a> works through an example for each state.</li>
+<li><strong>Taxes.</strong> GST of 10% applies to all general insurance. State stamp duty is charged on the premium including GST. Some states have also funded emergency services through levies on insurance<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">2<span class="smallcaps">, p. 54</span></a></sup></span>.</li>
+<li><strong>How much taxes add.</strong> In Queensland, Western Australia and the Northern Territory, GST and stamp duty made up between 16.6% and 17.4% of the retail price of home, contents and strata insurance<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">2<span class="smallcaps">, p. 55</span></a></sup></span>. <a href="../explainers/insurance-taxes.html">How much do taxes add to home insurance premiums?</a> works through an example for each state.</li>
 <li><strong>Who sets premiums.</strong> Insurers set their own home and car insurance premiums. ASIC has said that it cannot set insurance premiums, but it can hold insurers accountable for their pricing practices<span class="citation" data-cites="asickirkland2025"><sup><a href="#ref-asickirkland2025" role="doc-biblioref">6</a></sup></span>.</li>
 <li><strong>Compulsory third party insurance.</strong> CTP premiums are set differently in each state and territory. <a href="../explainers/who-regulates-insurance.html#who-sets-premiums">Who regulates home and car insurance in Australia?</a> explains how.</li>
 </ul>

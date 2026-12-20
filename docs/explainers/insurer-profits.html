@@ -98,7 +98,7 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c835d8f604ad67556846764a2a6717b0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-6292cef56a3aba6a49bb5e209e88cf8d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -140,6 +140,30 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+<script>
+// Citation pop-ups: page pinpoints are hidden in the superscript (styles.scss) and
+// added under the matching source in the pop-up instead. Runs after Quarto sets up tippy.
+window.addEventListener('load', function () {
+  var zh = (document.documentElement.lang || '').indexOf('zh') === 0;
+  var label = zh ? '引用位置：' : 'Cited at ';
+  document.querySelectorAll('.citation[data-cites]').forEach(function (c) {
+    var locs = {};
+    c.querySelectorAll('a[role="doc-biblioref"]').forEach(function (a) {
+      var s = a.querySelector('.smallcaps');
+      if (s) locs[a.getAttribute('href').split('#ref-').pop()] = s.textContent.replace(/^,\s*/, '');
+    });
+    if (!Object.keys(locs).length) return;
+    var html = c.dataset.cites.split(' ').map(function (k) {
+      var b = document.getElementById('ref-' + k);
+      var loc = locs[k] ? '<div class="cite-loc">' + label + locs[k] + '</div>' : '';
+      return '<div class="hanging-indent csl-entry">' + (b ? b.innerHTML : '') + loc + '</div>';
+    }).join('');
+    c.querySelectorAll('sup, a[role="doc-biblioref"]').forEach(function (el) {
+      if (el._tippy) el._tippy.setContent(html);
+    });
+  });
+});
+</script>
 
 
 <meta property="og:title" content="How profitable are home and car insurers? – Insurance Explained">
@@ -188,6 +212,10 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
         <li>
     <a class="dropdown-item" href="../quiz.html">
  <span class="dropdown-text">Quiz</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../game/index.html">
+ <span class="dropdown-text">Game: Life Happens</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../glossary.html">
@@ -340,16 +368,16 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </div>
 <section id="how-insurers-make-a-profit" class="level2">
 <h2 class="anchored" data-anchor-id="how-insurers-make-a-profit">How insurers make a profit</h2>
-<p>Insurers make money in two ways. The first is underwriting, which means collecting more in premiums than they pay out in claims, reinsurance and expenses<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1, p. 103</a></sup></span>. The second is investment income. APRA reports it in two parts. One is income on the assets that back insurers’ obligations to policyholders. The other is income on shareholders’ funds<span class="citation" data-cites="apraqgips"><sup><a href="#ref-apraqgips" role="doc-biblioref">2</a></sup></span>.</p>
+<p>Insurers make money in two ways. The first is underwriting, which means collecting more in premiums than they pay out in claims, reinsurance and expenses<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1<span class="smallcaps">, p. 103</span></a></sup></span>. The second is investment income. APRA reports it in two parts. One is income on the assets that back insurers’ obligations to policyholders. The other is income on shareholders’ funds<span class="citation" data-cites="apraqgips"><sup><a href="#ref-apraqgips" role="doc-biblioref">2</a></sup></span>.</p>
 <p>The result from underwriting alone is the underwriting result. Profit, as the ACCC and APRA report it, includes both underwriting and investment income. An insurer can lose money on underwriting and still make a profit overall.</p>
-<p>The ACCC uses several measures of profitability<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1, p. 103</a></sup></span>.</p>
+<p>The ACCC uses several measures of profitability<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1<span class="smallcaps">, p. 103</span></a></sup></span>.</p>
 <ul>
 <li><strong>Loss ratio.</strong> Claims as a share of premiums. A gross loss ratio of 150% means an insurer paid $1.50 in claims for every $1.00 of premium.</li>
-<li><strong>Combined operating ratio.</strong> Claims after reinsurance, plus underwriting expenses, as a share of premiums. A ratio below 100% means underwriting was profitable. The ratio leaves out investment returns, so an insurer with a ratio slightly above 100% can still make a profit overall<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1, pp. 103, 108</a></sup></span>.</li>
+<li><strong>Combined operating ratio.</strong> Claims after reinsurance, plus underwriting expenses, as a share of premiums. A ratio below 100% means underwriting was profitable. The ratio leaves out investment returns, so an insurer with a ratio slightly above 100% can still make a profit overall<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1<span class="smallcaps">, pp. 103, 108</span></a></sup></span>.</li>
 <li><strong>Underwriting margin.</strong> 100% minus the combined operating ratio. A combined operating ratio of 90% is an underwriting margin of 10%.</li>
 <li><strong>Profit margin.</strong> Net profit before tax as a share of premiums.</li>
 </ul>
-<p>For home insurance, the ACCC notes, citing the Australian Government Actuary, that a gross loss ratio of around 60% to 65% might be regarded as indicating broadly adequate premium rates. Higher ratios might indicate that premium rates are insufficient<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1, p. 105</a></sup></span>.</p>
+<p>For home insurance, the ACCC notes, citing the Australian Government Actuary, that a gross loss ratio of around 60% to 65% might be regarded as indicating broadly adequate premium rates. Higher ratios might indicate that premium rates are insufficient<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1<span class="smallcaps">, p. 105</span></a></sup></span>.</p>
 <section id="an-example" class="level3">
 <h3 class="anchored" data-anchor-id="an-example">An example</h3>
 <p>Suppose an insurer collects $100 in premiums and pays $65 in claims. It spends $15 on reinsurance and recovers $5 from its reinsurers. It spends $25 on expenses and earns $8 from investments. These figures are made up for illustration.</p>
@@ -389,7 +417,7 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </section>
 <section id="the-recent-record" class="level2">
 <h2 class="anchored" data-anchor-id="the-recent-record">The recent record</h2>
-<p>From 2022 to 2026, the ACCC monitored the prices, costs and profits of home, contents, strata and some small business insurance, using data it required 15 insurers to provide<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1, pp. 1, 102</a></sup></span>. Adjusted for inflation, these products together recorded:</p>
+<p>From 2022 to 2026, the ACCC monitored the prices, costs and profits of home, contents, strata and some small business insurance, using data it required 15 insurers to provide<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1<span class="smallcaps">, pp. 1, 102</span></a></sup></span>. Adjusted for inflation, these products together recorded:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -424,23 +452,23 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </tr>
 </tbody>
 </table>
-<p>Source: ACCC<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1, p. 103</a></sup></span>.</p>
-<p>The ACCC describes 2024–25 as the third consecutive year of recovery. It notes that APRA data show the general insurance industry recorded its strongest result in more than 10 years in 2024–25<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1, pp. 101, 104</a></sup></span>.</p>
-<p>Outside northern Australia, the home and contents gross loss ratio was 99% in 2021–22, the year of the 2022 floods in New South Wales and south-east Queensland. It fell to 58% in 2024–25<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1, p. 109</a></sup></span>.</p>
+<p>Source: ACCC<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1<span class="smallcaps">, p. 103</span></a></sup></span>.</p>
+<p>The ACCC describes 2024–25 as the third consecutive year of recovery. It notes that APRA data show the general insurance industry recorded its strongest result in more than 10 years in 2024–25<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1<span class="smallcaps">, pp. 101, 104</span></a></sup></span>.</p>
+<p>Outside northern Australia, the home and contents gross loss ratio was 99% in 2021–22, the year of the 2022 floods in New South Wales and south-east Queensland. It fell to 58% in 2024–25<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1<span class="smallcaps">, p. 109</span></a></sup></span>.</p>
 </section>
 <section id="why-profits-rose" class="level2">
 <h2 class="anchored" data-anchor-id="why-profits-rose">Why profits rose</h2>
-<p><strong>Higher premium rates.</strong> The ACCC found that the increase in profit in 2024–25 was largely due to higher premium rates. The number of home insurance policies stayed broadly stable, which the ACCC found suggests that premium rate increases drove the growth in profit<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1, pp. 101, 106</a></sup></span>.</p>
-<p>The ACCC’s report does not say whether premiums are too high. It notes that insurers often have years of losses as well as years of profits, and that these must be considered together to see the effect over the long term. It also expects any cost savings from the cyclone reinsurance pool to be passed on to consumers<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1, p. 102</a></sup></span>.</p>
-<p><strong>Lower reinsurance costs.</strong> Outside northern Australia, and adjusted for inflation, reinsurance costs for home and contents insurance rose by more than 19% in 2023–24, from $3.4 billion to $4.0 billion. They fell by 6% in 2024–25, the first fall since 2017–18<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1, p. 73</a></sup></span>. The ACCC counted lower reinsurance expenses and higher recoveries from reinsurers among the main reasons for higher profits<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1, p. 104</a></sup></span>.</p>
-<p><strong>Milder claims years.</strong> Loss ratios have improved since 2021–22, reflecting a more benign claims experience since the 2022 floods. Tropical Cyclone Alfred led to many claims in 2024–25, but many were for food spoilage, which kept the average claim cost lower<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1, p. 106</a></sup></span>.</p>
-<p><strong>Investment returns.</strong> The ACCC found that lower underwriting costs and improved investment returns contributed to a lesser extent<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1, p. 104</a></sup></span>. The Reserve Bank reported that general insurers’ profits were supported by higher premiums and investment returns in the year to March 2024<span class="citation" data-cites="rbafsr2024sep"><sup><a href="#ref-rbafsr2024sep" role="doc-biblioref">3</a></sup></span>. In March 2026 it pointed to growth in premiums, strong investment results and a softening reinsurance market<span class="citation" data-cites="rbafsr2026"><sup><a href="#ref-rbafsr2026" role="doc-biblioref">4</a></sup></span>.</p>
+<p><strong>Higher premium rates.</strong> The ACCC found that the increase in profit in 2024–25 was largely due to higher premium rates. The number of home insurance policies stayed broadly stable, which the ACCC found suggests that premium rate increases drove the growth in profit<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1<span class="smallcaps">, pp. 101, 106</span></a></sup></span>.</p>
+<p>The ACCC’s report does not say whether premiums are too high. It notes that insurers often have years of losses as well as years of profits, and that these must be considered together to see the effect over the long term. It also expects any cost savings from the cyclone reinsurance pool to be passed on to consumers<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1<span class="smallcaps">, p. 102</span></a></sup></span>.</p>
+<p><strong>Lower reinsurance costs.</strong> Outside northern Australia, and adjusted for inflation, reinsurance costs for home and contents insurance rose by more than 19% in 2023–24, from $3.4 billion to $4.0 billion. They fell by 6% in 2024–25, the first fall since 2017–18. The ACCC counted lower reinsurance expenses and higher recoveries from reinsurers among the main reasons for higher profits<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1<span class="smallcaps">, pp. 73, 104</span></a></sup></span>.</p>
+<p><strong>Milder claims years.</strong> Loss ratios have improved since 2021–22, reflecting a more benign claims experience since the 2022 floods. Tropical Cyclone Alfred led to many claims in 2024–25, but many were for food spoilage, which kept the average claim cost lower<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1<span class="smallcaps">, p. 106</span></a></sup></span>.</p>
+<p><strong>Investment returns.</strong> The ACCC found that lower underwriting costs and improved investment returns contributed to a lesser extent<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1<span class="smallcaps">, p. 104</span></a></sup></span>. The Reserve Bank reported that general insurers’ profits were supported by higher premiums and investment returns in the year to March 2024<span class="citation" data-cites="rbafsr2024sep"><sup><a href="#ref-rbafsr2024sep" role="doc-biblioref">3</a></sup></span>. In March 2026 it pointed to growth in premiums, strong investment results and a softening reinsurance market<span class="citation" data-cites="rbafsr2026"><sup><a href="#ref-rbafsr2026" role="doc-biblioref">4</a></sup></span>.</p>
 <p><strong>Why premiums rose in the first place.</strong> In September 2024, the Reserve Bank said profitability had risen as insurers raised premiums in response to higher reinsurance costs and higher claim payouts, caused by inflation and more frequent and larger natural disaster claims<span class="citation" data-cites="rbafsr2024sep"><sup><a href="#ref-rbafsr2024sep" role="doc-biblioref">3</a></sup></span>. <a href="../why-premiums-change.html">Why premiums change</a> covers these cost pressures in more detail.</p>
 </section>
 <section id="how-cost-changes-reach-prices" class="level2">
 <h2 class="anchored" data-anchor-id="how-cost-changes-reach-prices">How cost changes reach prices</h2>
-<p><strong>Price changes take time to reach customers.</strong> Most policies renew once a year. A pricing change reaches an existing customer only at renewal, so it can take up to 12 months to flow through<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1, pp. 10, 30</a></sup></span>. Premium income therefore adjusts gradually when costs change.</p>
-<p><strong>Insurers smooth price changes.</strong> Capping limits premium increases for renewing customers, and cupping limits decreases. In its 2020 inquiry, the ACCC found that capping slows premium increases but does not avoid them. In one case it described, an insurer cut its base rates, which reduced premiums by 4.3%. Its use of cupping meant only 30% of the reduction flowed through to renewing customers<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">5, p. 243</a></sup></span>.</p>
+<p><strong>Price changes take time to reach customers.</strong> Most policies renew once a year. A pricing change reaches an existing customer only at renewal, so it can take up to 12 months to flow through<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1<span class="smallcaps">, pp. 10, 30</span></a></sup></span>. Premium income therefore adjusts gradually when costs change.</p>
+<p><strong>Insurers smooth price changes.</strong> Capping limits premium increases for renewing customers, and cupping limits decreases. In its 2020 inquiry, the ACCC found that capping slows premium increases but does not avoid them. In one case it described, an insurer cut its base rates, which reduced premiums by 4.3%. Its use of cupping meant only 30% of the reduction flowed through to renewing customers<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">5<span class="smallcaps">, p. 243</span></a></sup></span>.</p>
 <p><strong>Slower inflation does not mean lower prices.</strong> When inflation falls but stays above zero, prices keep rising, only more slowly. Annual growth in insurance prices reached 16.4% in the March quarter 2024, the highest in the past ten years. Growth fell below 3% in 2025 and has since picked up. It was 5.1% in the September quarter 2026, and prices were 14.2% higher than at the peak. The same applies to the costs insurers pay. ABS prices for new dwellings, a measure of building costs, rose 41.3% over the five years to the September quarter 2026<span class="citation" data-cites="abscpi"><sup><a href="#ref-abscpi" role="doc-biblioref">6</a></sup></span>.</p>
 </section>
 <section id="quarterly-results" class="level2">
@@ -493,24 +521,24 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </section>
 <section id="profits-are-volatile" class="level2">
 <h2 class="anchored" data-anchor-id="profits-are-volatile">Profits are volatile</h2>
-<p>The ACCC stresses that insurer profitability is inherently volatile, especially in regions prone to natural disasters. Profits are also affected by inflation, construction and labour costs and the performance of the financial sector. Results over short periods may not show the overall health of the industry, so the ACCC considers longer timeframes more meaningful<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1, pp. 101-102</a></sup></span>.</p>
-<p>Results also differ between insurers. In 2024–25, most insurers increased their profit margins, but 3 of the 15 insurers the ACCC analysed made losses<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1, p. 104</a></sup></span>.</p>
+<p>The ACCC stresses that insurer profitability is inherently volatile, especially in regions prone to natural disasters. Profits are also affected by inflation, construction and labour costs and the performance of the financial sector. Results over short periods may not show the overall health of the industry, so the ACCC considers longer timeframes more meaningful<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1<span class="smallcaps">, pp. 101-102</span></a></sup></span>.</p>
+<p>Results also differ between insurers. In 2024–25, most insurers increased their profit margins, but 3 of the 15 insurers the ACCC analysed made losses<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1<span class="smallcaps">, p. 104</span></a></sup></span>.</p>
 <p>The Reserve Bank’s latest assessment, in October 2026, is that the general insurance sector remains well capitalised and profitable. It found that profits had been supported by growth in premiums and favourable reinsurance conditions, but that margins remain under pressure from frequent extreme weather<span class="citation" data-cites="rbafsr2026oct"><sup><a href="#ref-rbafsr2026oct" role="doc-biblioref">7</a></sup></span>.</p>
 </section>
 <section id="how-to-assess-insurer-profits" class="level2">
 <h2 class="anchored" data-anchor-id="how-to-assess-insurer-profits">How to assess insurer profits</h2>
-<p>Insurers need to make profits to stay financially sound and pay claims. The ACCC’s inquiry into northern Australia described the balance. Insurers should be profitable enough to stay financially sound, without being excessively profitable in relation to the underlying risk<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">5, p. 103</a></sup></span>. The ACCC’s reports point to several things to look at.</p>
+<p>Insurers need to make profits to stay financially sound and pay claims. The ACCC’s inquiry into northern Australia described the balance. Insurers should be profitable enough to stay financially sound, without being excessively profitable in relation to the underlying risk<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">5<span class="smallcaps">, p. 103</span></a></sup></span>. The ACCC’s reports point to several things to look at.</p>
 <ul>
-<li><strong>Results over several years.</strong> Years of losses and years of profits need to be considered together<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1, p. 102</a></sup></span>.</li>
-<li><strong>Return on capital.</strong> Insurers build a margin for profit and return on capital into the premium. They generally set it as a target return on equity across the whole portfolio. For home insurance, the ACCC found targets of around 10% to 25% between 2008 and 2017<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">5, pp. 61, 71</a></sup></span>.</li>
-<li><strong>Loss ratios.</strong> The Australian Government Actuary’s range of 60% to 65% for home insurance gives a reference point for whether premium rates are adequate<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1, p. 105</a></sup></span>.</li>
-<li><strong>Passing on savings.</strong> By 2026, all eligible insurers had joined the cyclone reinsurance pool and were passing on its reinsurance rates. The ACCC saw no approaches it considered inconsistent with the pool’s intent overall. It found one insurer charged a margin on cyclone costs covered by the pool and was likely profiting from the pool on that product<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1, pp. 3, 23</a></sup></span>.</li>
-<li><strong>Competition.</strong> In medium to high cyclone risk areas, nearly 3 in 10 households surveyed considered the range of insurers available to be inadequate. They were also more likely to find policies hard to compare. The ACCC said this challenges how well competition can work<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1, p. 6</a></sup></span>.</li>
+<li><strong>Results over several years.</strong> Years of losses and years of profits need to be considered together<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1<span class="smallcaps">, p. 102</span></a></sup></span>.</li>
+<li><strong>Return on capital.</strong> Insurers build a margin for profit and return on capital into the premium. They generally set it as a target return on equity across the whole portfolio. For home insurance, the ACCC found targets of around 10% to 25% between 2008 and 2017<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">5<span class="smallcaps">, pp. 61, 71</span></a></sup></span>.</li>
+<li><strong>Loss ratios.</strong> The Australian Government Actuary’s range of 60% to 65% for home insurance gives a reference point for whether premium rates are adequate<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1<span class="smallcaps">, p. 105</span></a></sup></span>.</li>
+<li><strong>Passing on savings.</strong> By 2026, all eligible insurers had joined the cyclone reinsurance pool and were passing on its reinsurance rates. The ACCC saw no approaches it considered inconsistent with the pool’s intent overall. It found one insurer charged a margin on cyclone costs covered by the pool and was likely profiting from the pool on that product<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1<span class="smallcaps">, pp. 3, 23</span></a></sup></span>.</li>
+<li><strong>Competition.</strong> In medium to high cyclone risk areas, nearly 3 in 10 households surveyed considered the range of insurers available to be inadequate. They were also more likely to find policies hard to compare. The ACCC said this challenges how well competition can work<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1<span class="smallcaps">, p. 6</span></a></sup></span>.</li>
 </ul>
 </section>
 <section id="reading-company-results" class="level2">
 <h2 class="anchored" data-anchor-id="reading-company-results">Reading company results</h2>
-<p>The ACCC notes that recent high profit announcements by some insurers apply in part to other classes of general insurance, outside the home, contents, strata and small business products it monitored. These announcements are not directly comparable with its findings<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1, p. 102</a></sup></span>.</p>
+<p>The ACCC notes that recent high profit announcements by some insurers apply in part to other classes of general insurance, outside the home, contents, strata and small business products it monitored. These announcements are not directly comparable with its findings<span class="citation" data-cites="acccimr2026"><sup><a href="#ref-acccimr2026" role="doc-biblioref">1<span class="smallcaps">, p. 102</span></a></sup></span>.</p>
 </section>
 <section id="learn-more" class="level2">
 <h2 class="anchored" data-anchor-id="learn-more">Learn more</h2>

@@ -63,7 +63,7 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c835d8f604ad67556846764a2a6717b0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-6292cef56a3aba6a49bb5e209e88cf8d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -103,6 +103,30 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+<script>
+// Citation pop-ups: page pinpoints are hidden in the superscript (styles.scss) and
+// added under the matching source in the pop-up instead. Runs after Quarto sets up tippy.
+window.addEventListener('load', function () {
+  var zh = (document.documentElement.lang || '').indexOf('zh') === 0;
+  var label = zh ? '引用位置：' : 'Cited at ';
+  document.querySelectorAll('.citation[data-cites]').forEach(function (c) {
+    var locs = {};
+    c.querySelectorAll('a[role="doc-biblioref"]').forEach(function (a) {
+      var s = a.querySelector('.smallcaps');
+      if (s) locs[a.getAttribute('href').split('#ref-').pop()] = s.textContent.replace(/^,\s*/, '');
+    });
+    if (!Object.keys(locs).length) return;
+    var html = c.dataset.cites.split(' ').map(function (k) {
+      var b = document.getElementById('ref-' + k);
+      var loc = locs[k] ? '<div class="cite-loc">' + label + locs[k] + '</div>' : '';
+      return '<div class="hanging-indent csl-entry">' + (b ? b.innerHTML : '') + loc + '</div>';
+    }).join('');
+    c.querySelectorAll('sup, a[role="doc-biblioref"]').forEach(function (el) {
+      if (el._tippy) el._tippy.setContent(html);
+    });
+  });
+});
+</script>
 
 
 <meta property="og:title" content="Why do people pay different premiums? – Insurance Explained">
@@ -158,6 +182,10 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
         <li>
     <a class="dropdown-item" href="../quiz.html">
  <span class="dropdown-text">Quiz</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../game/index.html">
+ <span class="dropdown-text">Game: Life Happens</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../glossary.html">
@@ -308,20 +336,20 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </div>
 <div class="short-answer">
 <p><span class="label">Short answer</span></p>
-<p>Insurers assess how likely a loss is and how much it could cost. They set premiums to match. This is called underwriting<span class="citation" data-cites="icafact"><sup><a href="#ref-icafact" role="doc-biblioref">1</a></sup></span>. Insurers may charge more if they think you are more likely to make a claim<span class="citation" data-cites="fcachow"><sup><a href="#ref-fcachow" role="doc-biblioref">2</a></sup></span>. Home and car insurance are usually risk rated, so premiums differ between people. Some insurance limits how much prices can differ. Australian private health insurance is community rated, so everyone pays the same price for a particular policy<span class="citation" data-cites="healthphi"><sup><a href="#ref-healthphi" role="doc-biblioref">3</a></sup></span>. US Marketplace health plans cannot charge more because of your health, medical history or sex<span class="citation" data-cites="hcpremiums"><sup><a href="#ref-hcpremiums" role="doc-biblioref">4</a></sup></span>.</p>
+<p>Insurers assess how likely a loss is and how much it could cost. They set premiums to match. This is called underwriting<span class="citation" data-cites="icafact"><sup><a href="#ref-icafact" role="doc-biblioref">1</a></sup></span>. Insurers may charge more if they think you are more likely to make a claim. Home and car insurance are usually risk rated, so premiums differ between people. Some insurance limits how much prices can differ. Australian private health insurance is community rated, so everyone pays the same price for a particular policy. US Marketplace health plans cannot charge more because of your health, medical history or sex.</p>
 </div>
 <section id="what-affects-your-premium" class="level2">
 <h2 class="anchored" data-anchor-id="what-affects-your-premium">What affects your premium</h2>
-<p>Before giving you insurance, the insurer assesses your risk. It may charge higher premiums if it thinks you are more likely to make a claim<span class="citation" data-cites="fcachow"><sup><a href="#ref-fcachow" role="doc-biblioref">2</a></sup></span>. Australia’s Moneysmart gives examples of higher risk. They are a home in a flood zone, travel to a high-crime country and a high-risk job<span class="citation" data-cites="msinsurancebasics"><sup><a href="#ref-msinsurancebasics" role="doc-biblioref">5</a></sup></span>.</p>
-<p><strong>Car insurance.</strong> Premiums depend on the type and value of the car, who drives it, how often and how far it is driven, where you live, where the car is kept, and the type of cover and excess you choose<span class="citation" data-cites="mscar"><sup><a href="#ref-mscar" role="doc-biblioref">6</a></sup></span>. Government guides in Canada and the United States list similar factors, including your driving record, where you live, the car and how much you use it<span class="citation" data-cites="fcaccar naicauto"><sup><a href="#ref-fcaccar" role="doc-biblioref">7</a>; <a href="#ref-naicauto" role="doc-biblioref">8</a></sup></span>.</p>
-<p><strong>Home insurance.</strong> The ACCC’s inquiry into insurance in northern Australia found that insurers model each natural peril separately, such as flood, cyclone and bushfire<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">9, p. 62</a></sup></span>. Better data lets insurers price risk for each address, not just each postcode or region<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">9, p. ix</a></sup></span>. Insurers build the expected cost of natural hazard claims into each property’s premium<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">9, pp. 60, 62</a></sup></span>.</p>
+<p>Before giving you insurance, the insurer assesses your risk. It may charge higher premiums if it thinks you are more likely to make a claim<span class="citation" data-cites="fcachow"><sup><a href="#ref-fcachow" role="doc-biblioref">2</a></sup></span>. Australia’s Moneysmart gives examples of higher risk. They are a home in a flood zone, travel to a high-crime country and a high-risk job<span class="citation" data-cites="msinsurancebasics"><sup><a href="#ref-msinsurancebasics" role="doc-biblioref">3</a></sup></span>.</p>
+<p><strong>Car insurance.</strong> Premiums depend on the type and value of the car, who drives it, how often and how far it is driven, where you live, where the car is kept, and the type of cover and excess you choose<span class="citation" data-cites="mscar"><sup><a href="#ref-mscar" role="doc-biblioref">4</a></sup></span>. Government guides in Canada and the United States list similar factors, including your driving record, where you live, the car and how much you use it<span class="citation" data-cites="fcaccar naicauto"><sup><a href="#ref-fcaccar" role="doc-biblioref">5</a>; <a href="#ref-naicauto" role="doc-biblioref">6</a></sup></span>.</p>
+<p><strong>Home insurance.</strong> The ACCC’s inquiry into insurance in northern Australia found that insurers model each natural peril separately, such as flood, cyclone and bushfire. Better data lets insurers price risk for each address, not just each postcode or region. Insurers build the expected cost of natural hazard claims into each property’s premium<span class="citation" data-cites="accc2020"><sup><a href="#ref-accc2020" role="doc-biblioref">7<span class="smallcaps">, pp. ix, 60, 62</span></a></sup></span>.</p>
 </section>
 <section id="risk-rating-and-community-rating" class="level2">
 <h2 class="anchored" data-anchor-id="risk-rating-and-community-rating">Risk rating and community rating</h2>
 <p>There are two broad ways to share costs in a pool.</p>
 <ul>
-<li><strong>Risk rating.</strong> Each person pays a price that reflects their own risk. Home and car insurance usually work this way<span class="citation" data-cites="healthphi fcachow"><sup><a href="#ref-fcachow" role="doc-biblioref">2</a>; <a href="#ref-healthphi" role="doc-biblioref">3</a></sup></span>.</li>
-<li><strong>Community rating.</strong> Everyone pays the same price for a particular policy, whatever their risk. In Australia, private health insurance works this way, and an insurer cannot refuse to insure you<span class="citation" data-cites="healthphi phiabout"><sup><a href="#ref-healthphi" role="doc-biblioref">3</a>; <a href="#ref-phiabout" role="doc-biblioref">10</a></sup></span>. US Marketplace health plans are partly community rated. They can set prices by age, location and tobacco use, but not by health, medical history or sex<span class="citation" data-cites="hcpremiums"><sup><a href="#ref-hcpremiums" role="doc-biblioref">4</a></sup></span>.</li>
+<li><strong>Risk rating.</strong> Each person pays a price that reflects their own risk. Home and car insurance usually work this way<span class="citation" data-cites="healthphi fcachow"><sup><a href="#ref-fcachow" role="doc-biblioref">2</a>; <a href="#ref-healthphi" role="doc-biblioref">8</a></sup></span>.</li>
+<li><strong>Community rating.</strong> Everyone pays the same price for a particular policy, whatever their risk. In Australia, private health insurance works this way, and an insurer cannot refuse to insure you<span class="citation" data-cites="healthphi phiabout"><sup><a href="#ref-healthphi" role="doc-biblioref">8</a>; <a href="#ref-phiabout" role="doc-biblioref">9</a></sup></span>. US Marketplace health plans are partly community rated. They can set prices by age, location and tobacco use, but not by health, medical history or sex<span class="citation" data-cites="hcpremiums"><sup><a href="#ref-hcpremiums" role="doc-biblioref">10</a></sup></span>.</li>
 </ul>
 <p>Each way has trade-offs. The model below shows them.</p>
 </section>
@@ -387,7 +415,7 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <li><strong>Northern Australia.</strong> In 2024–25 the average home and contents premium was almost $5,000 a year in north Western Australia. Outside northern Australia it was $2,310<span class="citation" data-cites="accc2026"><sup><a href="#ref-accc2026" role="doc-biblioref">13</a></sup></span>.</li>
 <li><strong>Uninsured households.</strong> APRA estimates that around one in seven households in freestanding houses are likely to be uninsured because their premiums are unaffordable<span class="citation" data-cites="apra2026"><sup><a href="#ref-apra2026" role="doc-biblioref">14</a></sup></span>.</li>
 <li><strong>Discrimination law.</strong> Under federal law, treating people differently because of their age, disability or sex is allowed in some cases. Broadly, it must be based on actuarial or statistical data that is reasonable to rely on, and be reasonable having regard to that data<span class="citation" data-cites="adact ddact sdact"><sup><a href="#ref-adact" role="doc-biblioref">15</a>–<a href="#ref-sdact" role="doc-biblioref">17</a></sup></span>. The Racial Discrimination Act has no such exemption<span class="citation" data-cites="ahrc2022"><sup><a href="#ref-ahrc2022" role="doc-biblioref">18</a></sup></span>.</li>
-<li><strong>Private health insurance</strong> is community rated. Insurers cannot refuse to insure you<span class="citation" data-cites="healthphi phiabout"><sup><a href="#ref-healthphi" role="doc-biblioref">3</a>; <a href="#ref-phiabout" role="doc-biblioref">10</a></sup></span>.</li>
+<li><strong>Private health insurance</strong> is community rated. Insurers cannot refuse to insure you<span class="citation" data-cites="healthphi phiabout"><sup><a href="#ref-healthphi" role="doc-biblioref">8</a>; <a href="#ref-phiabout" role="doc-biblioref">9</a></sup></span>.</li>
 <li><strong>Compulsory third party insurance</strong> differs by state. In the ACT, the scheme is community rated, so motorists in each vehicle class pay the same premium<span class="citation" data-cites="actpremiums"><sup><a href="#ref-actpremiums" role="doc-biblioref">19</a></sup></span>. In Queensland, the premium does not depend on the driver’s age or driving record, or on the vehicle’s age or location<span class="citation" data-cites="maicpricing"><sup><a href="#ref-maicpricing" role="doc-biblioref">20</a></sup></span>.</li>
 <li><strong>The cyclone reinsurance pool</strong> started on 1 July 2022 and is backed by a $10 billion government guarantee<span class="citation" data-cites="arpc"><sup><a href="#ref-arpc" role="doc-biblioref">21</a></sup></span>. The ACCC found that after insurers joined the pool, average home premiums per $100,000 sum insured in higher cyclone risk areas fell 11% in the first year. In areas with no cyclone risk they rose 6%<span class="citation" data-cites="accc2026"><sup><a href="#ref-accc2026" role="doc-biblioref">13</a></sup></span>.</li>
 <li><strong>Explaining premiums.</strong> ASIC found that no insurer in its review of car insurance explained the key factors behind a premium in quote and renewal documents<span class="citation" data-cites="asic2026"><sup><a href="#ref-asic2026" role="doc-biblioref">22</a></sup></span>.</li>
@@ -485,29 +513,29 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <div id="ref-fcachow" class="csl-entry" role="listitem">
 <div class="csl-left-margin">2. </div><div class="csl-right-inline">Financial Consumer Agency of Canada. How insurance works. Published online 2025. <a href="https://www.canada.ca/en/financial-consumer-agency/services/insurance/determining-insurance-needs.html">https://www.canada.ca/en/financial-consumer-agency/services/insurance/determining-insurance-needs.html</a></div>
 </div>
-<div id="ref-healthphi" class="csl-entry" role="listitem">
-<div class="csl-left-margin">3. </div><div class="csl-right-inline">Department of Health, Disability and Ageing. <span class="nocase">About private health insurance</span>. Published online 2026. <a href="https://www.health.gov.au/topics/private-health-insurance/about-private-health-insurance">https://www.health.gov.au/topics/private-health-insurance/about-private-health-insurance</a></div>
-</div>
-<div id="ref-hcpremiums" class="csl-entry" role="listitem">
-<div class="csl-left-margin">4. </div><div class="csl-right-inline">HealthCare.gov. How health insurance marketplace plans set your premiums. <a href="https://www.healthcare.gov/how-plans-set-your-premiums/">https://www.healthcare.gov/how-plans-set-your-premiums/</a></div>
-</div>
 <div id="ref-msinsurancebasics" class="csl-entry" role="listitem">
-<div class="csl-left-margin">5. </div><div class="csl-right-inline">Moneysmart. <span class="nocase">Insurance (money tips)</span>. Published online 2026. <a href="https://moneysmart.gov.au/publications-and-resources/money-tips-in-other-languages/insurance">https://moneysmart.gov.au/publications-and-resources/money-tips-in-other-languages/insurance</a></div>
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">Moneysmart. <span class="nocase">Insurance (money tips)</span>. Published online 2026. <a href="https://moneysmart.gov.au/publications-and-resources/money-tips-in-other-languages/insurance">https://moneysmart.gov.au/publications-and-resources/money-tips-in-other-languages/insurance</a></div>
 </div>
 <div id="ref-mscar" class="csl-entry" role="listitem">
-<div class="csl-left-margin">6. </div><div class="csl-right-inline">Moneysmart. <span class="nocase">Choosing car insurance</span>. Published online 2026. <a href="https://moneysmart.gov.au/car-insurance/choosing-car-insurance">https://moneysmart.gov.au/car-insurance/choosing-car-insurance</a></div>
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Moneysmart. <span class="nocase">Choosing car insurance</span>. Published online 2026. <a href="https://moneysmart.gov.au/car-insurance/choosing-car-insurance">https://moneysmart.gov.au/car-insurance/choosing-car-insurance</a></div>
 </div>
 <div id="ref-fcaccar" class="csl-entry" role="listitem">
-<div class="csl-left-margin">7. </div><div class="csl-right-inline">Financial Consumer Agency of Canada. Car insurance. Published online 2025. <a href="https://www.canada.ca/en/financial-consumer-agency/services/insurance/car.html">https://www.canada.ca/en/financial-consumer-agency/services/insurance/car.html</a></div>
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">Financial Consumer Agency of Canada. Car insurance. Published online 2025. <a href="https://www.canada.ca/en/financial-consumer-agency/services/insurance/car.html">https://www.canada.ca/en/financial-consumer-agency/services/insurance/car.html</a></div>
 </div>
 <div id="ref-naicauto" class="csl-entry" role="listitem">
-<div class="csl-left-margin">8. </div><div class="csl-right-inline">National Association of Insurance Commissioners. Auto insurance. <a href="https://content.naic.org/consumer/auto-insurance.htm">https://content.naic.org/consumer/auto-insurance.htm</a></div>
+<div class="csl-left-margin">6. </div><div class="csl-right-inline">National Association of Insurance Commissioners. Auto insurance. <a href="https://content.naic.org/consumer/auto-insurance.htm">https://content.naic.org/consumer/auto-insurance.htm</a></div>
 </div>
 <div id="ref-accc2020" class="csl-entry" role="listitem">
-<div class="csl-left-margin">9. </div><div class="csl-right-inline">ACCC. <em><span class="nocase">Northern Australia Insurance Inquiry: Final report</span></em>. <span>Australian Competition and Consumer Commission</span>; 2020. <a href="https://www.accc.gov.au/about-us/publications/northern-australia-insurance-inquiry-final-report">https://www.accc.gov.au/about-us/publications/northern-australia-insurance-inquiry-final-report</a></div>
+<div class="csl-left-margin">7. </div><div class="csl-right-inline">ACCC. <em><span class="nocase">Northern Australia Insurance Inquiry: Final report</span></em>. <span>Australian Competition and Consumer Commission</span>; 2020. <a href="https://www.accc.gov.au/about-us/publications/northern-australia-insurance-inquiry-final-report">https://www.accc.gov.au/about-us/publications/northern-australia-insurance-inquiry-final-report</a></div>
+</div>
+<div id="ref-healthphi" class="csl-entry" role="listitem">
+<div class="csl-left-margin">8. </div><div class="csl-right-inline">Department of Health, Disability and Ageing. <span class="nocase">About private health insurance</span>. Published online 2026. <a href="https://www.health.gov.au/topics/private-health-insurance/about-private-health-insurance">https://www.health.gov.au/topics/private-health-insurance/about-private-health-insurance</a></div>
 </div>
 <div id="ref-phiabout" class="csl-entry" role="listitem">
-<div class="csl-left-margin">10. </div><div class="csl-right-inline"><span class="nocase">privatehealth.gov.au</span>. <span class="nocase">Private health insurance</span>. Published online 2026. <a href="https://www.privatehealth.gov.au/health_insurance/index.htm">https://www.privatehealth.gov.au/health_insurance/index.htm</a></div>
+<div class="csl-left-margin">9. </div><div class="csl-right-inline"><span class="nocase">privatehealth.gov.au</span>. <span class="nocase">Private health insurance</span>. Published online 2026. <a href="https://www.privatehealth.gov.au/health_insurance/index.htm">https://www.privatehealth.gov.au/health_insurance/index.htm</a></div>
+</div>
+<div id="ref-hcpremiums" class="csl-entry" role="listitem">
+<div class="csl-left-margin">10. </div><div class="csl-right-inline">HealthCare.gov. How health insurance marketplace plans set your premiums. <a href="https://www.healthcare.gov/how-plans-set-your-premiums/">https://www.healthcare.gov/how-plans-set-your-premiums/</a></div>
 </div>
 <div id="ref-hcpreexisting" class="csl-entry" role="listitem">
 <div class="csl-left-margin">11. </div><div class="csl-right-inline">HealthCare.gov. Marketplace health plans cover pre-existing conditions. <a href="https://www.healthcare.gov/coverage/pre-existing-conditions/">https://www.healthcare.gov/coverage/pre-existing-conditions/</a></div>
