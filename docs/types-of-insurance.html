@@ -24,7 +24,26 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -304,26 +323,7 @@ window.addEventListener('load', function () {
 </div>
 <div class="band">
 <div class="wrap">
-<section id="start-with-an-overview" class="level2 section-head">
-<h2 data-anchor-id="start-with-an-overview">Start with an overview</h2>
-</section>
-<div class="cards two">
-<div class="card-q">
-<p><span class="kicker">Basics</span></p>
-<section id="what-types-of-insurance-do-households-buy" class="level3">
-<h3 data-anchor-id="what-types-of-insurance-do-households-buy"><a href="./explainers/insurance-types.html">What types of insurance do households buy?</a></h3>
-<p>The main types of insurance in Australia, what each covers and where to find official guidance.</p>
-</section>
-</div>
-<div class="card-q">
-<p><span class="kicker">Basics</span></p>
-<section id="what-is-insurance-and-how-does-it-work" class="level3">
-<h3 data-anchor-id="what-is-insurance-and-how-does-it-work"><a href="./explainers/what-is-insurance.html">What is insurance and how does it work?</a></h3>
-<p>Why people insure, how premiums are pooled to pay claims, what insurance does not cover and what a premium pays for.</p>
-</section>
-</div>
-</div>
-<section id="guides-by-type" class="level2 section-head mt">
+<section id="guides-by-type" class="level2 section-head">
 <h2 data-anchor-id="guides-by-type">Guides by type</h2>
 </section>
 <div class="situation-grid">
@@ -363,8 +363,26 @@ window.addEventListener('load', function () {
 <p><a href="./explainers/annuities.html">Read the explainer</a></p>
 </section>
 </div>
+<section id="other-types-of-insurance" class="level2 section-head mt">
+<h2 data-anchor-id="other-types-of-insurance">Other types of insurance</h2>
+</section>
+<div class="prose">
+<section id="pet-insurance" class="level3">
+<h3 data-anchor-id="pet-insurance">Pet insurance</h3>
+<p>Pet insurance can be accident-only, accident and illness, or comprehensive, which also covers some routine care such as vaccinations. Most insurers do not cover pre-existing conditions, most policies have waiting periods, and policies can have annual limits on benefits. Most insurers require you to pay the vet in full and then make a claim<span class="citation" data-cites="mspet"><sup><a href="#ref-mspet" role="doc-biblioref">1</a></sup></span>.</p>
+</section>
+<section id="landlord-insurance" class="level3">
+<h3 data-anchor-id="landlord-insurance">Landlord insurance</h3>
+<p>Insuring the building of a rental property is the landlord’s responsibility, while tenants insure their own belongings<span class="citation" data-cites="mshome"><sup><a href="#ref-mshome" role="doc-biblioref">2</a></sup></span>. What landlord policies cover varies, so the product disclosure statement is the main guide.</p>
+</section>
+<section id="business-insurance" class="level3">
+<h3 data-anchor-id="business-insurance">Business insurance</h3>
+<p>Employers must get workers compensation insurance from an authorised insurer, and the rules vary by state and territory<span class="citation" data-cites="bizinsurance"><sup><a href="#ref-bizinsurance" role="doc-biblioref">3</a></sup></span>. In New South Wales, Victoria, Queensland and South Australia, a single public insurer performs most or all of the insurer’s functions. In Western Australia, Tasmania, the Northern Territory and the ACT private sector, cover comes from approved private insurers<span class="citation" data-cites="swa2023"><sup><a href="#ref-swa2023" role="doc-biblioref">4</a></sup></span>. Other common types include public liability, building and contents, business interruption and cyber insurance<span class="citation" data-cites="bizinsurance"><sup><a href="#ref-bizinsurance" role="doc-biblioref">3</a></sup></span>.</p>
+<p>Moneysmart also covers mobile phone and funeral insurance. Its <a href="https://moneysmart.gov.au/insurance">insurance guides</a> explain how to choose and compare each type<span class="citation" data-cites="msinsurance"><sup><a href="#ref-msinsurance" role="doc-biblioref">5</a></sup></span>.</p>
+</section>
+</div>
 <div class="coming-next">
-<p><span class="coming-label">Coming next</span> Landlord insurance · Strata insurance · Workers compensation · Pet insurance</p>
+<p><span class="coming-label">Full guides coming next</span> Landlord insurance · Strata insurance · Workers compensation · Pet insurance</p>
 </div>
 <div class="advice-note mt">
 <p>These guides give general information about how insurance works. They are not financial product advice and do not recommend any insurer or product.</p>
@@ -373,6 +391,10 @@ window.addEventListener('load', function () {
 </div>
 
 
+<section id="bibliography" class="level1 unnumbered">
+
+
+</section>
 
 
 <script id="quarto-html-after-body" type="application/javascript">
@@ -775,7 +797,23 @@ window.addEventListener('load', function () {
     }
   });
   </script>
-</div> <!-- /content -->
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">Sources</h2><div id="refs" class="references csl-bib-body" role="list">
+<div id="ref-mspet" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">Moneysmart. <span class="nocase">Pet insurance</span>. Published online 2026. <a href="https://moneysmart.gov.au/add-on-insurance/pet-insurance">https://moneysmart.gov.au/add-on-insurance/pet-insurance</a></div>
+</div>
+<div id="ref-mshome" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">Moneysmart. <span class="nocase">Choosing home insurance</span>. Published online 2026. <a href="https://moneysmart.gov.au/home-insurance/choosing-home-insurance">https://moneysmart.gov.au/home-insurance/choosing-home-insurance</a></div>
+</div>
+<div id="ref-bizinsurance" class="csl-entry" role="listitem">
+<div class="csl-left-margin">3. </div><div class="csl-right-inline"><span class="nocase">business.gov.au</span>. <span class="nocase">Types of business insurance</span>. Published online 2026. <a href="https://business.gov.au/risk-management/insurance/types-of-business-insurance">https://business.gov.au/risk-management/insurance/types-of-business-insurance</a></div>
+</div>
+<div id="ref-swa2023" class="csl-entry" role="listitem">
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Safe Work Australia. <em><span class="nocase">Comparison of workers’ compensation arrangements in Australia and New Zealand, 29th edition</span></em>. Safe Work Australia; 2023. <a href="https://www.safeworkaustralia.gov.au/sites/default/files/2024-04/comparison_of_workers_compensation_arrangements_in_australia_and_new_zealand_29th_edition_2023.pdf">https://www.safeworkaustralia.gov.au/sites/default/files/2024-04/comparison_of_workers_compensation_arrangements_in_australia_and_new_zealand_29th_edition_2023.pdf</a></div>
+</div>
+<div id="ref-msinsurance" class="csl-entry" role="listitem">
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">Moneysmart. <span>Insurance</span>. Published online 2026. <a href="https://moneysmart.gov.au/insurance">https://moneysmart.gov.au/insurance</a></div>
+</div>
+</div></section></div></div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
