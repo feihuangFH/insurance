@@ -44,7 +44,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-47579dd651faab619368b8832f8f7166.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-f28f2016a111bf6d4c8f332ce7c7df1c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -458,6 +458,16 @@ window.addEventListener('load', function () {
 </div>
 </div>
 </div>
+<!-- On phones, the pooling chart moves here so the four cards come first. -->
+<div class="band band-mm-phone" id="mm-phone"><div class="wrap"></div></div>
+<script>
+(function () {
+  if (!window.matchMedia('(max-width: 900px)').matches) return;
+  var mm = document.querySelector('.hero .mini-model');
+  var slot = document.querySelector('#mm-phone .wrap');
+  if (mm && slot) { slot.appendChild(mm); document.getElementById('mm-phone').style.display = 'block'; }
+})();
+</script>
 <!-- Lessons --------------------------------------------------------------->
 <div class="band band-wash">
 <div class="wrap">
