@@ -1516,7 +1516,7 @@
     "href": "about.html#data",
     "title": "Insurance Explained",
     "section": "Data and methods",
-    "text": "Data and methods\n\nABS data are retrieved through the ABS Data API. Latest retrieval: 1 December 2026.\n\n\nSource\nWhat it provides\nUsed on\nUpdated\n\n\n\n\nABS Consumer Price Index\nInsurance and all-groups price indexes, monthly and quarterly\nHome, Trends, Key figures, Explainers\nMonthly\n\n\nABS CPI weights\nInsurance’s share of the CPI basket\nKey figures, Explainers\nAnnually\n\n\nASIC Report 838 (2026)\nCar insurance premium growth, renewals and payment costs\nExplainers\nOne-off\n\n\nACCC insurance monitoring reports: 2025 and 2026 final report\nHome insurance premiums by region, the cyclone pool, a consumer affordability survey\nExplainers\nConcluded June 2026\n\n\nActuaries Institute, Home Insurance Affordability and Home Loans at Risk (2024)\nHome insurance affordability stress estimates\nHome, Key figures, Explainers\nAs published\n\n\nACCC Northern Australia Insurance Inquiry, final report (2020)\nAddress-level risk pricing and premium increases\nWhy premiums change, Explainers\nOne-off\n\n\nAPRA Insurance Climate Vulnerability Assessment (2026)\nUninsured households and projected weather losses\nExplainers\nOne-off\n\n\nInsurance Council of Australia (2023)\nInsured losses from the 2022 floods\nWhy premiums change, Explainers\nOne-off\n\n\nARPC, the cyclone pool\nHow the cyclone reinsurance pool works\nExplainers\nAs published\n\n\nCSIRO and Bureau of Meteorology, State of the Climate 2024\nClimate observations\nExplainers\nEvery two years\n\n\nThe Australia Institute, Betting the house (2025)\nNon-insurance and underinsurance estimates\nExplainers\nOne-off\n\n\n\nABS data are used under a Creative Commons Attribution 4.0 licence. Figures from other organisations are cited and linked."
+    "text": "Data and methods\n\nABS data are retrieved through the ABS Data API. Latest retrieval: 1 December 2026.\n\n\nSource\nWhat it provides\nUsed on\nUpdated\n\n\n\n\nABS Consumer Price Index\nInsurance and all-groups price indexes, monthly and quarterly\nHome, Trends, Key figures, In-depth articles\nMonthly\n\n\nABS CPI weights\nInsurance’s share of the CPI basket\nKey figures, In-depth articles\nAnnually\n\n\nASIC Report 838 (2026)\nCar insurance premium growth, renewals and payment costs\nIn-depth articles\nOne-off\n\n\nACCC insurance monitoring reports: 2025 and 2026 final report\nHome insurance premiums by region, the cyclone pool, a consumer affordability survey\nIn-depth articles\nConcluded June 2026\n\n\nActuaries Institute, Home Insurance Affordability and Home Loans at Risk (2024)\nHome insurance affordability stress estimates\nHome, Key figures, In-depth articles\nAs published\n\n\nACCC Northern Australia Insurance Inquiry, final report (2020)\nAddress-level risk pricing and premium increases\nWhy premiums change, In-depth articles\nOne-off\n\n\nAPRA Insurance Climate Vulnerability Assessment (2026)\nUninsured households and projected weather losses\nIn-depth articles\nOne-off\n\n\nInsurance Council of Australia (2023)\nInsured losses from the 2022 floods\nWhy premiums change, In-depth articles\nOne-off\n\n\nARPC, the cyclone pool\nHow the cyclone reinsurance pool works\nIn-depth articles\nAs published\n\n\nCSIRO and Bureau of Meteorology, State of the Climate 2024\nClimate observations\nIn-depth articles\nEvery two years\n\n\nThe Australia Institute, Betting the house (2025)\nNon-insurance and underinsurance estimates\nIn-depth articles\nOne-off\n\n\n\nABS data are used under a Creative Commons Attribution 4.0 licence. Figures from other organisations are cited and linked."
   },
   {
     "objectID": "about.html#licence",
@@ -1971,7 +1971,7 @@
     "href": "how-to-use.html#four-menus",
     "title": "How to use this site",
     "section": "Four menus",
-    "text": "Four menus\nThe menus follow the questions people usually bring:\n\nLearn the basics. How does insurance work? Nine short lessons, a quiz and a glossary.\nChoose cover. What insurance do I need? Guides for common situations and types of insurance.\nClaims and complaints. Something went wrong? What to do and where to get free help.\nPrices. Why is my premium going up? What drives prices, and the latest figures."
+    "text": "Four menus\nThe menus follow the questions people usually bring:\n\nLearn the basics. How does insurance work? Nine short lessons, a quiz and a glossary.\nChoose cover. What insurance do I need? Guides for common situations and types of insurance.\nClaims and complaints. Something went wrong? What to do and where to get free help.\nPrices. Why is my premium going up? What drives prices, and the latest figures.\n\nThe last three menus also have an In depth section with longer articles. All in-depth articles are listed under About."
   },
   {
     "objectID": "how-to-use.html#two-layers",
@@ -1995,11 +1995,11 @@
     "text": "Words and reading level\nThe lessons and guides aim for a year 7 reading level, which the Australian Government Style Manual says makes content usable for most people1. The glossary explains the terms used on the site."
   },
   {
-    "objectID": "how-to-use.html#prices-and-the-system",
-    "href": "how-to-use.html#prices-and-the-system",
+    "objectID": "how-to-use.html#prices-and-data",
+    "href": "how-to-use.html#prices-and-data",
     "title": "How to use this site",
-    "section": "Prices and the system",
-    "text": "Prices and the system\nThe Prices and the system part of the Australia menu has data and analysis on insurance in Australia. It covers how prices are changing, why premiums change, key figures and explainers on wider issues. Media and commentary is under About."
+    "section": "Prices and data",
+    "text": "Prices and data\nThe Prices menu has data and analysis on insurance in Australia. It covers how prices are changing, why premiums change, key figures and in-depth articles on wider issues. Media and commentary is under About."
   },
   {
     "objectID": "insurance/car.html",
@@ -2555,11 +2555,11 @@
     "text": "What regulators have found recently"
   },
   {
-    "objectID": "why-premiums-change.html#explainers",
-    "href": "why-premiums-change.html#explainers",
+    "objectID": "why-premiums-change.html#in-depth-articles",
+    "href": "why-premiums-change.html#in-depth-articles",
     "title": "Insurance Explained",
-    "section": "Explainers",
-    "text": "Explainers"
+    "section": "In-depth articles",
+    "text": "In-depth articles"
   },
   {
     "objectID": "zh/basics/disasters.html",
