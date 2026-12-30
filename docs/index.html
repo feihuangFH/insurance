@@ -352,7 +352,7 @@ window.addEventListener('load', function () {
 <div class="path-card mini-model">
 <p><span class="label">Try it: share the cost of a loss</span></p>
 <div class="mm" id="mm">
-  <p class="mm-intro">A simple model: every household has the same 1 in 100 chance of a $100,000 loss each year, independent of the others. The losses are shared equally. Each bar shows one year's claims cost per household.</p>
+  <p class="mm-intro">A simple model: every household has the same 1 in 100 chance of a $100,000 loss each year, independent of the others. The losses are shared equally. Each bar is one year: how much each household chips in to cover that year's losses.</p>
   <label class="mm-slider">
     <span class="mm-slider-label">Households sharing the cost <strong id="mm-n-out">10</strong></span>
     <input type="range" id="mm-n" min="0" max="3" step="1" value="0" aria-describedby="mm-result">
@@ -422,7 +422,7 @@ window.addEventListener('load', function () {
     draw(years);
     var maxY = Math.max.apply(null, years), minY = Math.min.apply(null, years);
     document.getElementById('mm-result').innerHTML =
-      '<p>In these 30 years, each household\'s share of the losses was between <strong>' + money(minY) + '</strong> and <strong>' + money(maxY) + '</strong> a year.</p>' +
+      '<p>In these 30 years, each household would have chipped in between <strong>' + money(minY) + '</strong> and <strong>' + money(maxY) + '</strong> a year to cover the losses.</p>' +
       '<p>In 19 years out of 20, the odds say it would be between <strong>' + money(r[0]) + '</strong> and <strong>' + money(r[1]) + '</strong>. <span class="mm-k">This range is worked out from the odds, so it stays the same when you run new years.</span></p>' +
       '<p class="mm-tip">' + (n < 10000
         ? (n === 10 ? 'With 10 households, one loss costs each of them $10,000. Drag the slider to 10,000 and watch the bars settle near the $1,000 line.'
