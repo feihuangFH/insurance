@@ -357,8 +357,7 @@ window.addEventListener('load', function () {
     <span class="mm-slider-label">Households sharing the cost <strong id="mm-n-out">10</strong></span>
     <input type="range" id="mm-n" min="0" max="3" step="1" value="0" aria-describedby="mm-result">
   </label>
-  <svg id="mm-chart" viewbox="0 0 360 130" role="img" aria-label="Bar chart of what each household chips in, in 30 simulated years, with a line at the expected cost of $1,000 and a shaded band where 19 years in 20 are expected to fall."></svg>
-  <p class="mm-legend" id="mm-legend" style="font-size:0.75rem;color:#a7b3c4;margin:4px 0 0.4rem"><span class="mm-sw" style="display:inline-block;width:12px;height:9px;background:rgba(255,255,255,0.16);border-radius:2px;margin-right:5px;vertical-align:0"></span>Shaded: where 19 years in 20 are expected to fall, worked out from the odds</p>
+  <svg id="mm-chart" viewbox="0 0 360 130" role="img" aria-label="Bar chart of what each household chips in, in 30 simulated years, with a line at the expected cost of $1,000."></svg>
   <div class="mm-result" id="mm-result" aria-live="polite"></div>
   <div class="mm-actions">
     <button type="button" class="mm-btn" id="mm-run">Run 30 new years</button>
@@ -409,8 +408,6 @@ window.addEventListener('load', function () {
     var bw = W / YEARS, html = '';
     var worst = years.indexOf(Math.max.apply(null, years));
     timers.forEach(clearTimeout); timers = [];
-    if (band) html += '<rect x="0" y="' + y(r[1]) + '" width="' + W + '" height="' + Math.max(y(r[0]) - y(r[1]), 1) + '" fill="rgba(255,255,255,0.16)"/>';
-    document.getElementById('mm-legend').style.visibility = band ? 'visible' : 'hidden';
     html += '<line x1="0" x2="' + W + '" y1="' + (H - bottom) + '" y2="' + (H - bottom) + '" class="mm-axis"/>';
     years.forEach(function (v, i) {
       var h = (H - bottom) - y(v);
