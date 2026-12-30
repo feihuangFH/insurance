@@ -354,8 +354,9 @@ window.addEventListener('load', function () {
 <div class="mm" id="mm">
   <p class="mm-intro">Every household has a 1 in 100 chance of a $100,000 loss each year, and the losses are shared equally. Each bar is one year: what each household chips in.</p>
   <label class="mm-slider">
-    <span class="mm-slider-label">Households sharing the cost <strong id="mm-n-out">10</strong></span>
-    <input type="range" id="mm-n" min="0" max="3" step="1" value="0" aria-describedby="mm-result">
+    <span class="mm-slider-label">Drag to change the number of households <strong id="mm-n-out">10</strong></span>
+    <input type="range" id="mm-n" min="0" max="3" step="1" value="0" aria-describedby="mm-result" aria-valuetext="10 households">
+    <span class="mm-ticks" aria-hidden="true" style="display:flex;justify-content:space-between;font-size:0.72rem;color:#a7b3c4;margin-top:2px"><span>10</span><span>100</span><span>1,000</span><span>10,000</span></span>
   </label>
   <svg id="mm-chart" viewbox="0 0 360 130" role="img" aria-label="Bar chart of what each household chips in, in 30 simulated years, with a line at the expected cost of $1,000."></svg>
   <div class="mm-result" id="mm-result" aria-live="polite"></div>
@@ -433,6 +434,7 @@ window.addEventListener('load', function () {
   function update() {
     var n = SIZES[+slider.value];
     document.getElementById('mm-n-out').textContent = num(n);
+    slider.setAttribute('aria-valuetext', num(n) + ' households');
     var years = simulate(n), r = range(n);
     draw(years, r, n >= 100);
     var maxY = Math.max.apply(null, years), minY = Math.min.apply(null, years);
