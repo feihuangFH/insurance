@@ -44,7 +44,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-17485070d16a50244c76470f4a95e449.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-740d3f677102ab10ecd66d52ba205700.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -356,18 +356,18 @@ window.addEventListener('load', function () {
 <div class="path-card mini-model">
 <p><span class="label">Try it: share the cost of a loss</span></p>
 <div class="mm" id="mm">
-  <p class="mm-intro">Each household has a 1 in 100 chance of a $100,000 loss each year. Drag the slider to change how many households share the cost.</p>
+  <p class="mm-intro">A simple model: every household has the same 1 in 100 chance of a $100,000 loss each year, independent of the others. The losses are shared equally. Each bar shows one year's claims cost per household.</p>
   <label class="mm-slider">
     <span class="mm-slider-label">Households sharing the cost <strong id="mm-n-out">10</strong></span>
     <input type="range" id="mm-n" min="0" max="3" step="1" value="0" aria-describedby="mm-result">
   </label>
-  <svg id="mm-chart" viewbox="0 0 360 130" role="img" aria-label="Bar chart of the cost per household in 30 simulated years, with a line at the expected cost of $1,000."></svg>
-  <p class="mm-result" id="mm-result" aria-live="polite"></p>
+  <svg id="mm-chart" viewbox="0 0 360 130" role="img" aria-label="Bar chart of the claims cost per household in 30 simulated years, with a line at the expected cost of $1,000."></svg>
+  <div class="mm-result" id="mm-result" aria-live="polite"></div>
   <div class="mm-actions">
     <button type="button" class="mm-btn" id="mm-run">Run 30 new years</button>
     <a href="./learn/risk-pooling.html" class="mm-link">Lesson 2: How risk pooling works →</a>
   </div>
-  <p class="mm-note">A simplified model with made-up numbers. Each household has its own 1 in 100 chance of a loss, separate from everyone else's. The "19 years out of 20" range is worked out exactly from those odds, not from the 30 years shown. Real disasters can hit many homes at once: <a href="./basics/disasters.html">Lesson 8</a> explains why that is harder to insure.</p>
+  <p class="mm-note">Made-up numbers. This is the claims cost to be shared, not a premium: a real premium also covers the insurer's running costs, reinsurance and a buffer for bad years. Real disasters can hit many homes at once, which breaks the "independent" assumption: <a href="./basics/disasters.html">Lesson 8</a> explains why that is harder to insure.</p>
 </div>
 <script>
 (function () {
@@ -426,9 +426,12 @@ window.addEventListener('load', function () {
     draw(years);
     var maxY = Math.max.apply(null, years), minY = Math.min.apply(null, years);
     document.getElementById('mm-result').innerHTML =
-      'In these 30 years, the cost per household ranged from <strong>' + money(minY) + '</strong> to <strong>' + money(maxY) + '</strong>. ' +
-      'In 19 years out of 20, it falls between ' + money(r[0]) + ' and ' + money(r[1]) + '.' +
-      (n < 10000 ? ' Drag the slider right to share the cost more widely.' : ' A large pool keeps each year close to the expected cost.');
+      '<p><span class="mm-k">These 30 simulated years</span><br><strong>' + money(minY) + '</strong> to <strong>' + money(maxY) + '</strong></p>' +
+      '<p><span class="mm-k">19 years in 20, from the odds</span><br><strong>' + money(r[0]) + '</strong> to <strong>' + money(r[1]) + '</strong></p>' +
+      '<p class="mm-tip">' + (n < 10000
+        ? (n === 10 ? 'With 10 households, one loss costs each of them $10,000. Drag the slider to 10,000 and watch the bars settle near the $1,000 line.'
+                    : 'Keep dragging right: the bars get closer to the $1,000 line.')
+        : 'With 10,000 households, every year costs close to $1,000 each. Compare with 10 households, where most years cost nothing and a bad year costs $10,000.') + '</p>';
   }
   slider.addEventListener('input', update);
   document.getElementById('mm-run').addEventListener('click', update);
