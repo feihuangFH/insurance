@@ -2901,7 +2901,7 @@
     "objectID": "about.html#ai",
     "href": "about.html#ai",
     "title": "Insurance Explained",
-    "section": "How this site is made",
-    "text": "How this site is made\nAI tools helped draft, edit, translate and build this site. Fei Huang is responsible for its content."
+    "section": "Development note",
+    "text": "Development note\nThis project was developed with support from AI assistants for writing, translation and coding. All content decisions and conclusions are the author’s own and her responsibility."
   }
 ]
