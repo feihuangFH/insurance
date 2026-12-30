@@ -352,7 +352,7 @@ window.addEventListener('load', function () {
 <div class="path-card mini-model">
 <p><span class="label">Try it: share the cost of a loss</span></p>
 <div class="mm" id="mm">
-  <p class="mm-intro">Every household has a 1 in 100 chance of a $100,000 loss each year, and the losses are shared equally. Each bar is one year: what each household chips in.</p>
+  <p class="mm-intro">Each home has a 1 in 100 chance of a $100,000 loss a year. Everyone shares the cost. Each bar is one year.</p>
   <label class="mm-slider">
     <span class="mm-slider-label">Drag to change the number of households <strong id="mm-n-out">10</strong></span>
     <input type="range" id="mm-n" min="0" max="3" step="1" value="0" aria-describedby="mm-result" aria-valuetext="10 households">
@@ -364,7 +364,7 @@ window.addEventListener('load', function () {
     <button type="button" class="mm-btn" id="mm-run">Run 30 new years</button>
     <a href="./basics.html" class="mm-link">Learn more in nine short lessons →</a>
   </div>
-  <p class="mm-note">Made-up numbers, and each home's loss is independent of the others. This is the cost of the losses, not a premium: a real premium also covers running costs, reinsurance and a buffer for bad years.</p>
+  <p class="mm-note">Made-up numbers, with each home's loss independent of the others. This is the cost of the losses only, not a full premium.</p>
 </div>
 <script>
 (function () {
@@ -422,7 +422,7 @@ window.addEventListener('load', function () {
     html += '<line x1="0" x2="' + W + '" y1="' + y(exp) + '" y2="' + y(exp) + '" class="mm-exp"/>';
     html += '<line x1="' + (W - 118) + '" x2="' + (W - 102) + '" y1="6" y2="6" class="mm-exp"/>';
     html += '<text x="' + W + '" y="10" text-anchor="end" class="mm-label">Expected cost ' + money(exp) + '</text>';
-    if (max > exp * 2.5) html += '<text x="2" y="10" class="mm-label">' + money(max) + '</text>';
+    if (max > exp * 2.5 && !(years[worst] > 0)) html += '<text x="2" y="10" class="mm-label">' + money(max) + '</text>';
     chart.innerHTML = html;
     if (!still) {
       var bars = chart.querySelectorAll('.mm-yr');
@@ -440,12 +440,12 @@ window.addEventListener('load', function () {
     var maxY = Math.max.apply(null, years), minY = Math.min.apply(null, years);
     document.getElementById('mm-result').innerHTML =
       (maxY === 0
-        ? '<p>In these 30 years, no home had a loss, so no one chipped in anything. Press <strong>Run 30 new years</strong>: one loss would cost each household ' + money(LOSS / n) + '.</p>'
-        : '<p>In these 30 years, each household chipped in between <strong>' + money(minY) + '</strong> and <strong>' + money(maxY) + '</strong> a year.</p>') +
+        ? '<p>No losses in these 30 years. Run again: one loss would cost each household ' + money(LOSS / n) + '.</p>'
+        : '<p>Each household chipped in <strong>' + money(minY) + '</strong> to <strong>' + money(maxY) + '</strong> a year.</p>') +
       '<p class="mm-tip">' + (n < 10000
-        ? (n === 10 ? 'With 10 households, one loss costs each of them $10,000. Drag the slider to 10,000 and watch the bars settle near the $1,000 line.'
-                    : 'Keep dragging right: the bars get closer to the $1,000 line.')
-        : 'With 10,000 households, every year costs close to $1,000 each: a predictable cost instead of a rare but large loss. Many people call that peace of mind.') + '</p>';
+        ? (n === 10 ? 'One loss costs each household $10,000. Now drag to 10,000.'
+                    : 'Keep dragging: the bars settle near $1,000.')
+        : 'About $1,000 every year: a predictable cost instead of a rare, large loss. Many people call that peace of mind.') + '</p>';
   }
   slider.addEventListener('input', update);
   document.getElementById('mm-run').addEventListener('click', update);
