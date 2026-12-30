@@ -352,18 +352,19 @@ window.addEventListener('load', function () {
 <div class="path-card mini-model">
 <p><span class="label">Try it: share the cost of a loss</span></p>
 <div class="mm" id="mm">
-  <p class="mm-intro">A simple model: every household has the same 1 in 100 chance of a $100,000 loss each year, independent of the others. The losses are shared equally. Each bar is one year: how much each household chips in to cover that year's losses.</p>
+  <p class="mm-intro">Every household has a 1 in 100 chance of a $100,000 loss each year, and the losses are shared equally. Each bar is one year: what each household chips in.</p>
   <label class="mm-slider">
     <span class="mm-slider-label">Households sharing the cost <strong id="mm-n-out">10</strong></span>
     <input type="range" id="mm-n" min="0" max="3" step="1" value="0" aria-describedby="mm-result">
   </label>
-  <svg id="mm-chart" viewbox="0 0 360 130" role="img" aria-label="Bar chart of the claims cost per household in 30 simulated years, with a line at the expected cost of $1,000."></svg>
+  <svg id="mm-chart" viewbox="0 0 360 130" role="img" aria-label="Bar chart of what each household chips in, in 30 simulated years, with a line at the expected cost of $1,000 and a shaded band where 19 years in 20 are expected to fall."></svg>
+  <p class="mm-legend" id="mm-legend" style="font-size:0.75rem;color:#a7b3c4;margin:4px 0 0.4rem"><span class="mm-sw" style="display:inline-block;width:12px;height:9px;background:rgba(255,255,255,0.16);border-radius:2px;margin-right:5px;vertical-align:0"></span>Shaded: where 19 years in 20 are expected to fall, worked out from the odds</p>
   <div class="mm-result" id="mm-result" aria-live="polite"></div>
   <div class="mm-actions">
     <button type="button" class="mm-btn" id="mm-run">Run 30 new years</button>
     <a href="./basics.html" class="mm-link">Learn more in nine short lessons →</a>
   </div>
-  <p class="mm-note">Made-up numbers. This is the claims cost to be shared, not a premium: a real premium also covers the insurer's running costs, reinsurance and a buffer for bad years. Real disasters can hit many homes at once, which breaks the "independent" assumption: <a href="./basics/disasters.html">Lesson 8</a> explains why that is harder to insure.</p>
+  <p class="mm-note">Made-up numbers, and each home's loss is independent of the others. This is the cost of the losses, not a premium: a real premium also covers running costs, reinsurance and a buffer for bad years. Disasters hit many homes at once, which <a href="./basics/disasters.html">Lesson 8</a> explains is harder to insure.</p>
 </div>
 <script>
 (function () {
@@ -399,35 +400,53 @@ window.addEventListener('load', function () {
     }
     return out;
   }
-  function draw(years) {
+  var timers = [];
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function draw(years, r, band) {
     var W = 360, H = 130, top = 20, bottom = 6, exp = P * LOSS;
     var max = Math.max(exp * 2.5, Math.max.apply(null, years));
     var y = function (v) { return H - bottom - (v / max) * (H - top - bottom); };
     var bw = W / YEARS, html = '';
+    var worst = years.indexOf(Math.max.apply(null, years));
+    timers.forEach(clearTimeout); timers = [];
+    if (band) html += '<rect x="0" y="' + y(r[1]) + '" width="' + W + '" height="' + Math.max(y(r[0]) - y(r[1]), 1) + '" fill="rgba(255,255,255,0.16)"/>';
+    document.getElementById('mm-legend').style.visibility = band ? 'visible' : 'hidden';
     html += '<line x1="0" x2="' + W + '" y1="' + (H - bottom) + '" y2="' + (H - bottom) + '" class="mm-axis"/>';
     years.forEach(function (v, i) {
       var h = (H - bottom) - y(v);
-      html += '<rect x="' + (i * bw + 1) + '" y="' + y(v) + '" width="' + (bw - 2) + '" height="' + Math.max(h, 0.6) + '" class="mm-bar"/>';
+      var fill = (i === worst && v > 0) ? ' style="fill:#f2b84b"' : '';
+      html += '<rect x="' + (i * bw + 1) + '" y="' + y(v) + '" width="' + (bw - 2) + '" height="' + Math.max(h, 0.6) + '" class="mm-bar mm-yr"' + fill + ' opacity="' + (still ? 1 : 0) + '"/>';
     });
+    if (years[worst] > 0) {
+      var cx = worst * bw + bw / 2, anchor = cx < 60 ? 'start' : (cx > W - 60 ? 'end' : 'middle');
+      html += '<text id="mm-worst" x="' + cx + '" y="' + Math.max(y(years[worst]) - 3, 18) + '" text-anchor="' + anchor + '" class="mm-label" style="fill:#f2b84b" opacity="' + (still ? 1 : 0) + '">Worst year ' + money(years[worst]) + '</text>';
+    }
     html += '<line x1="0" x2="' + W + '" y1="' + y(exp) + '" y2="' + y(exp) + '" class="mm-exp"/>';
     html += '<line x1="' + (W - 118) + '" x2="' + (W - 102) + '" y1="6" y2="6" class="mm-exp"/>';
     html += '<text x="' + W + '" y="10" text-anchor="end" class="mm-label">Expected cost ' + money(exp) + '</text>';
     if (max > exp * 2.5) html += '<text x="2" y="10" class="mm-label">' + money(max) + '</text>';
     chart.innerHTML = html;
+    if (!still) {
+      var bars = chart.querySelectorAll('.mm-yr');
+      bars.forEach(function (b, i) { timers.push(setTimeout(function () { b.setAttribute('opacity', 1); }, 35 * i)); });
+      var wl = document.getElementById('mm-worst');
+      if (wl) timers.push(setTimeout(function () { wl.setAttribute('opacity', 1); }, 35 * bars.length + 100));
+    }
   }
   function update() {
     var n = SIZES[+slider.value];
     document.getElementById('mm-n-out').textContent = num(n);
     var years = simulate(n), r = range(n);
-    draw(years);
+    draw(years, r, n >= 100);
     var maxY = Math.max.apply(null, years), minY = Math.min.apply(null, years);
     document.getElementById('mm-result').innerHTML =
-      '<p>In these 30 years, each household would have chipped in between <strong>' + money(minY) + '</strong> and <strong>' + money(maxY) + '</strong> a year to cover the losses.</p>' +
-      '<p>In 19 years out of 20, the odds say it would be between <strong>' + money(r[0]) + '</strong> and <strong>' + money(r[1]) + '</strong>. <span class="mm-k">This range is worked out from the odds, so it stays the same when you run new years.</span></p>' +
+      (maxY === 0
+        ? '<p>In these 30 years, no home had a loss, so no one chipped in anything. Press <strong>Run 30 new years</strong>: one loss would cost each household ' + money(LOSS / n) + '.</p>'
+        : '<p>In these 30 years, each household chipped in between <strong>' + money(minY) + '</strong> and <strong>' + money(maxY) + '</strong> a year.</p>') +
       '<p class="mm-tip">' + (n < 10000
         ? (n === 10 ? 'With 10 households, one loss costs each of them $10,000. Drag the slider to 10,000 and watch the bars settle near the $1,000 line.'
                     : 'Keep dragging right: the bars get closer to the $1,000 line.')
-        : 'With 10,000 households, every year costs close to $1,000 each. That steadiness is what insurance offers: a predictable cost instead of a rare but large loss, which many people describe as peace of mind. Compare with 10 households, where most years cost nothing and a bad year costs $10,000.') + '</p>';
+        : 'With 10,000 households, every year costs close to $1,000 each: a predictable cost instead of a rare but large loss. Many people call that peace of mind.') + '</p>';
   }
   slider.addEventListener('input', update);
   document.getElementById('mm-run').addEventListener('click', update);
@@ -556,16 +575,7 @@ window.addEventListener('load', function () {
 <h2 data-anchor-id="about-the-site">About the site</h2>
 </section>
 </div>
-<div class="cards two">
-<div class="card-q">
-<p><span class="kicker">New here?</span></p>
-<section id="how-to-use-this-site" class="level3">
-<h3 data-anchor-id="how-to-use-this-site"><a href="./how-to-use.html">How to use this site</a></h3>
-<p>The lessons explain ideas that apply everywhere. The guides, marked <span class="au-tag">Australia</span>, explain how things work in Australia. The site is for education. It does not give financial, legal or insurance advice.</p>
-<p><a href="./how-to-use.html" class="foot">How to use this site</a></p>
-</section>
-</div>
-</div>
+<p>New here? <a href="./how-to-use.html">How to use this site</a> explains how the lessons and the Australian explainers fit together. The site is for education. It does not give financial, legal or insurance advice.</p>
 </div>
 </div>
 
