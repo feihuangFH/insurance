@@ -358,7 +358,7 @@ window.addEventListener('load', function () {
     <input type="range" id="mm-n" min="0" max="3" step="1" value="0" aria-describedby="mm-result" aria-valuetext="10 households">
     <span class="mm-ticks" aria-hidden="true" style="display:flex;justify-content:space-between;font-size:0.72rem;color:#a7b3c4;margin-top:2px"><span>10</span><span>100</span><span>1,000</span><span>10,000</span></span>
   </label>
-  <svg id="mm-chart" viewbox="0 0 360 130" role="img" aria-label="Bar chart of what each household chips in, in 30 simulated years, with a line at the expected cost of $1,000."></svg>
+  <svg id="mm-chart" viewbox="0 0 360 144" role="img" aria-label="Bar chart of what each household chips in, in 30 simulated years, with a line at the expected cost of $1,000."></svg>
   <div class="mm-result" id="mm-result" aria-live="polite"></div>
   <div class="mm-actions">
     <button type="button" class="mm-btn" id="mm-run">Run 30 new years</button>
@@ -403,7 +403,7 @@ window.addEventListener('load', function () {
   var timers = [];
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function draw(years, r, band) {
-    var W = 360, H = 130, top = 20, bottom = 6, exp = P * LOSS;
+    var W = 360, H = 144, top = 20, bottom = 18, exp = P * LOSS;
     var max = Math.max(exp * 2.5, Math.max.apply(null, years));
     var y = function (v) { return H - bottom - (v / max) * (H - top - bottom); };
     var bw = W / YEARS, html = '';
@@ -422,6 +422,7 @@ window.addEventListener('load', function () {
     html += '<line x1="0" x2="' + W + '" y1="' + y(exp) + '" y2="' + y(exp) + '" class="mm-exp"/>';
     html += '<line x1="' + (W - 118) + '" x2="' + (W - 102) + '" y1="6" y2="6" class="mm-exp"/>';
     html += '<text x="' + W + '" y="10" text-anchor="end" class="mm-label">Expected cost ' + money(exp) + '</text>';
+    html += '<text x="1" y="' + (H - 4) + '" class="mm-label">Year 1</text><text x="' + W + '" y="' + (H - 4) + '" text-anchor="end" class="mm-label">Year 30</text>';
     if (max > exp * 2.5 && !(years[worst] > 0)) html += '<text x="2" y="10" class="mm-label">' + money(max) + '</text>';
     chart.innerHTML = html;
     if (!still) {
