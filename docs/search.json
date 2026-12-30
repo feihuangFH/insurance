@@ -721,11 +721,11 @@
     "text": "How well do you understand insurance?\nNine questions, about two minutes. One from each lesson. Then share your score.\nTake the quiz"
   },
   {
-    "objectID": "index.html#about-the-site-and-the-author",
-    "href": "index.html#about-the-site-and-the-author",
+    "objectID": "index.html#about-the-site",
+    "href": "index.html#about-the-site",
     "title": "Insurance Explained",
-    "section": "About the site and the author",
-    "text": "About the site and the author"
+    "section": "About the site",
+    "text": "About the site"
   },
   {
     "objectID": "glossary.html",
@@ -1302,53 +1302,312 @@
     "text": "Further reading\n\nWhy do people pay different premiums?, an Insurance basics lesson with an interactive model of risk rating and community rating.\nFei Huang, Insurers have a lot of data about us. Where do they get it, and how do they use it?, The Conversation, 24 August 2026.\nAustralian Human Rights Commission and Actuaries Institute, Guidance resource: AI and discrimination in insurance, December 2022.\n\n\nLast reviewed 5 November 2026."
   },
   {
-    "objectID": "basics/what-insurance-is-for.html",
-    "href": "basics/what-insurance-is-for.html",
-    "title": "What is insurance for?",
+    "objectID": "basics/protections.html",
+    "href": "basics/protections.html",
+    "title": "Who protects policyholders?",
     "section": "",
-    "text": "Also in 简体中文\nInsurance basics · Lesson 1 of 9\nThe shop offers insurance for your new phone. Is it worth buying?"
+    "text": "Also in 简体中文\nInsurance basics · Lesson 9 of 9\nWhat if your insurer will not fix your complaint, or goes out of business?"
   },
   {
-    "objectID": "basics/what-insurance-is-for.html#risk-means-something-might-go-wrong",
-    "href": "basics/what-insurance-is-for.html#risk-means-something-might-go-wrong",
-    "title": "What is insurance for?",
-    "section": "Risk means something might go wrong",
-    "text": "Risk means something might go wrong\nWhen you buy insurance, you ask for protection from the risk of something going wrong1. Risk is the chance that a covered event happens while the policy is in force2. Some risks affect what you own, such as your home, car or belongings. Other risks affect your income, your health or the people who rely on you3.\nRisks in everyday life shows common risks and the kinds of insurance that may relate to them."
+    "objectID": "basics/protections.html#how-policyholders-are-protected",
+    "href": "basics/protections.html#how-policyholders-are-protected",
+    "title": "Who protects policyholders?",
+    "section": "How policyholders are protected",
+    "text": "How policyholders are protected\nThe International Association of Insurance Supervisors (IAIS) brings together supervisors from more than 200 jurisdictions, such as countries and states1, p. 2. It sets the Insurance Core Principles. They apply to supervision in all jurisdictions, however developed their insurance markets are1, p. 7. Under these principles, supervision should at least protect policyholders. It should also keep the insurance market fair, safe and stable, and help keep the financial system stable1, p. 18.\nThis lesson groups the protections into four kinds.\n\nFour kinds of protection\n\n\n1\nInsurers must be able to pay claims\nCapital requirements\n\n\n2\nCustomers must be treated fairly\nFair treatment rules\n\n\n3\nComplaints can go to an independent body\nOmbudsman\n\n\n4\nThere is a plan if an insurer fails\nFailure plans and protection schemes\n\n\n\nBased on the IAIS Insurance Core Principles and the INFO Network.\n\n\n1. Insurers must be able to pay claims. Supervisors set capital requirements. These make insurers hold enough money to cover large, unexpected losses1, p. 237. Lesson 8 shows why large losses matter.\n2. Customers must be treated fairly. Under the principles, insurers must treat customers fairly. This applies from before a contract starts until every promise in it has been kept. Insurers must give clear and timely information before and during the contract1, pp. 310, 319. They must handle claims in a timely, fair and open way. They must also handle complaints in a timely and fair way1, pp. 326-327.\n3. Complaints can go to an independent body. If a problem with an insurer cannot be fixed directly, many countries have a financial services ombudsman. An ombudsman settles disputes between consumers and banks, insurers or other financial firms. It is independent of the firms2. For example, the UK’s Financial Ombudsman Service is free and was set up by Parliament in 20013.\n4. There is a plan if an insurer fails. Under the principles, each country’s law should set out what happens when an insurer is no longer viable1, p. 133. Each country decides how much protection to give. It may set an order for paying claims, or run a policyholder protection scheme1, p. 17. For example, the UK scheme pays 90% or 100% of valid claims against a failed insurer4. Guarantee schemes from around the world formed an international forum in 20135.\nThe names and details differ between countries. The sections below show how each protection works in Australia."
   },
   {
-    "objectID": "basics/what-insurance-is-for.html#how-insurance-helps",
-    "href": "basics/what-insurance-is-for.html#how-insurance-helps",
-    "title": "What is insurance for?",
-    "section": "How insurance helps",
-    "text": "How insurance helps\nMoneysmart, the Australian Government’s money guide, describes insurance as a safety net for when things go wrong1. Many people pay premiums. The premiums are pooled into a fund. The fund pays the claims of people who suffer a loss4. In effect, each person pays a smaller, more certain amount for protection against a larger, uncertain loss5, p. 6. This certainty is often called peace of mind: a large loss that the policy covers would not have to be paid alone.\n\nHow pooling pays for losses\n\n\n1\n\nMany people pay a premium.\n\n\n2\n\nThe premiums are pooled into a fund.\n\n\n3\n\nThe fund pays the claims of people who suffer a loss.\n\n\n\nBased on the Insurance Council of Australia’s description.\n\n\n\nExample\nPhones, tablets and laptops can easily be lost, damaged or stolen. Insurance can help pay to repair or replace them6.\n\nLesson 2 shows with an interactive model why pooling makes costs easier to predict."
-  },
-  {
-    "objectID": "basics/what-insurance-is-for.html#when-insurance-may-not-be-worth-it",
-    "href": "basics/what-insurance-is-for.html#when-insurance-may-not-be-worth-it",
-    "title": "What is insurance for?",
-    "section": "When insurance may not be worth it",
-    "text": "When insurance may not be worth it\nMoneysmart says you may not need some kinds of insurance. It suggests checking whether you need it and can afford it1.\nFor phone, tablet and laptop insurance, Moneysmart says it may not be good value if6:\n\nthe device is old and worth little\nthe premium and the excess (the part of a claim you pay yourself, called a deductible in some countries) together are close to the cost of a new one\nyou have enough savings to replace it yourself.\n\nIn these cases, Moneysmart says it may make more sense to self-insure. This means putting money aside in a savings account6.\nThe US Federal Trade Commission gives similar guidance on extended warranties. It says a warranty might not be worth the cost if a product isn’t likely to need repairs. It also says putting money aside in a savings account may be a better option7."
-  },
-  {
-    "objectID": "basics/what-insurance-is-for.html#some-insurance-is-required",
-    "href": "basics/what-insurance-is-for.html#some-insurance-is-required",
-    "title": "What is insurance for?",
-    "section": "Some insurance is required",
-    "text": "Some insurance is required\nMany places require some kinds of insurance. In Canada, car owners must buy car insurance, which includes liability insurance for harm the car causes to other people8. Most US states require drivers to have some insurance to drive legally9. Most US mortgage lenders require home insurance for as long as the loan lasts10."
-  },
-  {
-    "objectID": "basics/what-insurance-is-for.html#your-risk-affects-your-price",
-    "href": "basics/what-insurance-is-for.html#your-risk-affects-your-price",
-    "title": "What is insurance for?",
-    "section": "Your risk affects your price",
-    "text": "Your risk affects your price\nBefore giving you insurance, the insurer assesses your risk1. Insurers may charge higher premiums if they think you are more likely to make a claim2. Moneysmart’s examples include a home in a flood zone and a high-risk job3. A higher risk can mean a higher premium1.\nLesson 7 explains why people pay different premiums."
-  },
-  {
-    "objectID": "basics/what-insurance-is-for.html#in-australia",
-    "href": "basics/what-insurance-is-for.html#in-australia",
-    "title": "What is insurance for?",
+    "objectID": "basics/protections.html#in-australia",
+    "href": "basics/protections.html#in-australia",
+    "title": "Who protects policyholders?",
     "section": "In Australia",
-    "text": "In Australia\n\nRequired insurance. Every registered car must have compulsory third party (CTP) insurance11. Employers must have workers compensation insurance12. A lender may require home insurance as a condition of a home loan13.\nCover you may already have. Moneysmart suggests checking whether something is already covered by another policy before buying a separate one6. Cover you may already have lists places to check.\nCooling-off period. A new insurance policy can be cancelled in the contract’s cooling-off period, usually 14 days6.\n\n\nCheck your understanding\n\n1. What does insurance do?\n\nIt stops bad things from happening.\nIt pays for damage or loss that the policy covers, in return for premiums.\nIt pays for any loss, whatever the policy says.\n\n\nInsurance does not stop losses from happening. The insurer pays for damage or loss that the policy covers. Policies also have limits and exclusions.\n\n\n\n2. Moneysmart lists times when phone insurance may not be good value. Which is one of them?\n\nThe phone is new.\nYou have enough savings to replace it yourself.\nYou use the phone every day.\n\n\nMoneysmart says insurance may not be good value if you have enough savings to replace the device.\n\n\n\n3. Why might one person pay a higher premium than another?\n\nThe insurer assessed their risk as higher.\nThey bought the policy later in the year.\nPremiums are chosen at random.\n\n\nInsurers assess risk before giving cover. If things are more likely to go wrong, the premium can be higher.\n\n\n\n\n← Insurance basics Next: How does pooling work? →\n\n\nLast reviewed 12 December 2026."
+    "text": "In Australia\n\nThe regulators\nAPRA, the Australian Prudential Regulation Authority, supervises insurers. Its main task is to make sure insurers have enough financial means to meet their obligations to customers. It deals with problems across a whole institution and does not generally pursue individual complaints6.\nASIC, the Australian Securities and Investments Commission, regulates how insurers deal with customers. Since 1 January 2022, insurers have needed a licence to handle and settle claims, unless an exemption applies7. The law bans false or misleading statements about insurance8. Firms must also design financial products to meet the needs of consumers9.\nWho regulates home and car insurance in Australia? describes every body and law in more detail.\n\n\nRights and duties in the contract\n\nGood faith. An insurance contract is based on the utmost good faith. This is a duty owed by both the insurer and the customer10.\nTaking care with answers. When buying consumer insurance, you have a duty to take reasonable care not to make a misrepresentation to the insurer11. Moneysmart warns that leaving out important details can lead the insurer to change or cancel the cover or refuse a claim12.\nStandard cover. The law sets a standard level of cover for some policies, including car, home building and home contents insurance. An insurer can offer less only if it clearly tells the customer in writing before the contract starts11; 13.\nUnfair terms. Unfair contract terms protections apply to consumer insurance contracts entered into or renewed from 5 April 202114. A term found to be unfair is void, which means it is not binding15.\n\n\n\nCodes of practice\n\nUnder the General Insurance Code of Practice, an insurer that subscribes to it responds to a home claim within 10 business days. It decides the claim within four months, with some exceptions. If a claim is refused, the insurer must give reasons and explain how to complain16. In October 2026 the Insurance Council asked ASIC to approve a revised Code. ASIC consulted on it until 23 December 2026. As of 30 December 2026 it had not decided, so the current Code and these timeframes still apply. They may change once a new Code is approved17; 18.\nUnder the Life Insurance Code of Practice, income protection claims are decided within two months of notification. Other claims are decided within six months19.\n\nHow insurance claims work explains what to expect.\n\n\nIf you have a complaint\nComplaints go to the insurer first. If that does not fix the problem, an independent body can review it for free. For most insurance, that is the Australian Financial Complaints Authority (AFCA). For private health insurance, it is the Commonwealth Ombudsman20; 21.\nHow complaints work explains the process.\n\n\nIf an insurer fails\nThe Australian Government can activate the Financial Claims Scheme if a general insurer fails. APRA then assesses each claim and decides the amount payable. Most policyholders are covered for valid claims under $5,000. Some, including Australian citizens and permanent residents, are also covered for larger valid claims. The scheme does not apply to life or private health insurers22.\n\nCheck your understanding\n\n1. An insurer has not fixed your complaint about your home insurance. Who can review it for free?\n\nAPRA\nAFCA\nThe Australian Bureau of Statistics\n\n\nThe Australian Financial Complaints Authority (AFCA) reviews complaints about most insurance for free. APRA supervises insurers but does not generally pursue individual complaints.\n\n\n\n2. Why do insurance supervisors set capital requirements?\n\nSo insurers can absorb large unexpected losses and still pay claims.\nSo every policy costs the same.\nSo insurers never refuse a claim.\n\n\nSupervisors set capital requirements so that insurers can absorb significant unexpected losses. This helps them pay what they owe policyholders.\n\n\n\n3. What can the Financial Claims Scheme do?\n\nSet home insurance premiums.\nPay valid claims if a general insurer fails.\nApprove every claim.\n\n\nThe Australian Government can activate the scheme if a general insurer fails. APRA then assesses each claim. The scheme does not apply to life or private health insurers.\n\n\n\n\n← Lesson 8: What happens when disaster strikes many people at once? What is insurance for? →\n\n\nLast reviewed 12 December 2026."
+  },
+  {
+    "objectID": "basics/premium.html",
+    "href": "basics/premium.html",
+    "title": "What does a premium pay for?",
+    "section": "",
+    "text": "Also in 简体中文\nInsurance basics · Lesson 3 of 9\nYour renewal notice arrives, and the price has gone up. What are you paying for?"
+  },
+  {
+    "objectID": "basics/premium.html#the-parts-of-a-premium",
+    "href": "basics/premium.html#the-parts-of-a-premium",
+    "title": "What does a premium pay for?",
+    "section": "The parts of a premium",
+    "text": "The parts of a premium\nThe ACCC’s 2020 inquiry into insurance in northern Australia gives a clear example. It described what insurers consider when setting a home insurance premium2, p. 61. There are five parts.\n\nExpected claims costs. What the insurer expects to pay in claims.\nReinsurance costs. Reinsurance is insurance for insurance companies3. It helps them pay claims when losses are higher than expected, such as after a major storm or flood4.\nOperating costs. These include administration, marketing and handling claims.\nCommissions. These are paid to intermediaries.\nA margin for profit or return on capital.\n\nThe ACCC calls the total of these the technical premium. The insurer then adjusts it, and adds discounts, surcharges, taxes, duties and levies. The result is the price the customer pays2, pp. 60-61.\n\nWhat’s inside a premium\n\nExpected claimsReinsuranceOperating costsCommissionsProfit marginTaxes and levies, added on top\n\n\nTechnical premiumAdded on top\n\n\nParts are not drawn to scale. Based on the ACCC’s list.\n\n\nInsurers also earn income from low-risk investments4.\nLesson 2 shows how expected claims are shared across a pool. Why premiums change explains how actuaries build a premium in more detail."
+  },
+  {
+    "objectID": "basics/premium.html#taxes-on-top",
+    "href": "basics/premium.html#taxes-on-top",
+    "title": "What does a premium pay for?",
+    "section": "Taxes on top",
+    "text": "Taxes on top\nTaxes on insurance depend on the country. In the United Kingdom, Insurance Premium Tax is charged on general insurance premiums. It has a standard rate, and a higher rate for travel insurance and some insurance sold with electrical appliances5. Australia’s taxes are set out below.\nSome taxes are a percentage of the premium. So when premiums grow, the amount of tax grows too. The ACCC notes this for Australian stamp duty2, p. 60."
+  },
+  {
+    "objectID": "basics/premium.html#in-australia",
+    "href": "basics/premium.html#in-australia",
+    "title": "What does a premium pay for?",
+    "section": "In Australia",
+    "text": "In Australia\n\nTaxes. GST of 10% applies to all general insurance. State stamp duty is charged on the premium including GST. Some states have also funded emergency services through levies on insurance2, p. 54.\nHow much taxes add. In Queensland, Western Australia and the Northern Territory, GST and stamp duty made up between 16.6% and 17.4% of the retail price of home, contents and strata insurance2, p. 55. How much do taxes add to home insurance premiums? works through an example for each state.\nWho sets premiums. Insurers set their own home and car insurance premiums. ASIC has said that it cannot set insurance premiums, but it can hold insurers accountable for their pricing practices6.\nCompulsory third party insurance. CTP premiums are set differently in each state and territory. Who regulates home and car insurance in Australia? explains how.\n\n\nCheck your understanding\n\n1. Besides expected claims, what else does a premium pay for?\n\nOnly taxes.\nReinsurance, running costs, commissions and a margin for profit.\nNothing else.\n\n\nThe ACCC lists expected claims costs, reinsurance costs, operating costs, commissions and a margin for profit or return on capital. Taxes and levies are added on top.\n\n\n\n2. What is reinsurance?\n\nA second policy that every customer must buy.\nInsurance that insurers buy for themselves.\nA refund for customers who do not claim.\n\n\nInsurers buy reinsurance on a global market. It helps them pay claims when losses are higher than expected, such as after a major storm or flood.\n\n\n\n3. A tax is a percentage of the premium. What happens to the amount of tax when the premium rises?\n\nIt rises too.\nIt stays the same.\nIt falls.\n\n\nBecause the tax is a percentage, a higher premium means more tax.\n\n\n\n\n← Lesson 2: How does pooling work? Next: What is an excess? →\n\n\nLast reviewed 12 December 2026."
+  },
+  {
+    "objectID": "basics/excess.html",
+    "href": "basics/excess.html",
+    "title": "What is an excess?",
+    "section": "",
+    "text": "Also in 简体中文\nInsurance basics · Lesson 4 of 9\nA higher excess makes your quote cheaper. What is the catch?"
+  },
+  {
+    "objectID": "basics/excess.html#how-the-excess-works",
+    "href": "basics/excess.html#how-the-excess-works",
+    "title": "What is an excess?",
+    "section": "How the excess works",
+    "text": "How the excess works\nThe excess (deductible) is the part of an insurance claim that you pay yourself. The amount is set out in the policy1; 2. An excess generally applies whether or not you were at fault3.\n\nExample\nYour policy has a $500 excess. You claim for $3,000 of damage. You pay the first $500. The insurer pays the other $2,500, subject to the policy’s terms and limits."
+  },
+  {
+    "objectID": "basics/excess.html#the-trade-off",
+    "href": "basics/excess.html#the-trade-off",
+    "title": "What is an excess?",
+    "section": "The trade-off",
+    "text": "The trade-off\nGovernment guides in several countries describe the same trade-off. Canada’s Financial Consumer Agency says the higher your deductible, the less you may pay in premiums2. The US insurance regulators’ association suggests making sure you are comfortable paying the deductible if you claim4. Australia’s Moneysmart says increasing your excess will reduce your premium, as long as you can pay the excess if you make a claim5. For home insurance, Moneysmart suggests checking each year whether your excess is still affordable6.\nSo the choice is between two things. A low excess means a higher premium every year, but less to pay when something goes wrong. A high excess means a lower premium, but more to pay in a year when you claim."
+  },
+  {
+    "objectID": "basics/excess.html#try-it-choose-your-excess",
+    "href": "basics/excess.html#try-it-choose-your-excess",
+    "title": "What is an excess?",
+    "section": "Try it: choose your excess",
+    "text": "Try it: choose your excess\nThe model below shows one policy with five excess options. Move the sliders to change the chance of a claim and the size of the claim.\n\n  \n    \n      Chance of a claim each year 10%\n      \n    \n    \n      Size of the damage when you claim $5,000\n      \n    \n  \n  \n    \n\n\n\nExcess\nPremium each year\nYou pay in a year with a claim\nAverage you pay each year\n\n\n\n\n\n\n  \n  \n    Compare a  excess with a  excess\n    \n  \n  How the model works. The premium is $200 for running costs, plus the amount the insurer expects to pay in claims multiplied by 1.3 for other costs and profit. \"You pay in a year with a claim\" is the premium plus the excess. If the damage is less than the excess, the insurer pays nothing, so you pay the damage yourself. \"Average you pay each year\" adds the premium to the excess you expect to pay, given the chance of a claim. All figures are made up for illustration."
+  },
+  {
+    "objectID": "basics/excess.html#what-the-model-shows",
+    "href": "basics/excess.html#what-the-model-shows",
+    "title": "What is an excess?",
+    "section": "What the model shows",
+    "text": "What the model shows\n\nIn a year with no claim, the highest excess costs least, because its premium is lowest.\nIn a year with a claim, the lowest excess costs least, because you pay less of the damage.\nOn average over many years, a higher excess costs less in this model. This is because the premium includes a margin on top of expected claims, as lesson 3 explains. A higher excess means less of that margin.\nThe catch is the year you claim. You need to be able to pay the excess then4; 5. If the damage is smaller than the excess, the policy pays nothing for it.\n\nThe model leaves out things that real policies include, such as different excesses for different drivers or events, no claim bonuses and limits on what the policy pays."
+  },
+  {
+    "objectID": "basics/excess.html#in-australia",
+    "href": "basics/excess.html#in-australia",
+    "title": "What is an excess?",
+    "section": "In Australia",
+    "text": "In Australia\n\nPremium guides. Car insurers often send a guide to premiums, excesses and discounts with the renewal. Moneysmart reports that only 23% of consumers said they read these guides in full5.\nNo claim bonus. With a no claim bonus, you pay a lower premium if you do not make a claim for a certain time5. A claim can reduce or remove the bonus7.\nHardship. People in financial hardship can ask a home insurer for an advance payment or to defer the excess8.\nRising premiums. The ACCC reported hearing that households and small businesses were increasing their excesses and reducing their cover in response to high premiums9.\n\n\nCheck your understanding\n\n1. Your policy has a $500 excess. You claim for $3,000 of damage. Leaving aside other limits, how much does the insurer pay?\n\n$500\n$2,500\n$3,000\n\n\nYou pay the first $500, which is the excess. The insurer pays the remaining $2,500.\n\n\n\n2. What happens to the premium if you choose a higher excess?\n\nIt rises.\nIt falls.\nIt stays the same.\n\n\nMoneysmart says increasing your excess will reduce your premium. In return, you pay more when you claim.\n\n\n\n3. What does Moneysmart say to remember before raising your excess?\n\nYou will need to be able to pay the excess if you make a claim.\nThe excess is refunded at the end of each year.\nA higher excess gives you more cover.\n\n\nA higher excess lowers the premium, but you pay that amount when you claim. Moneysmart suggests checking that the excess is affordable.\n\n\n\n\n← Lesson 3: What does a premium pay for? Next: How much cover is enough? →\n\n\nLast reviewed 12 December 2026."
+  },
+  {
+    "objectID": "basics/cover-and-exclusions.html",
+    "href": "basics/cover-and-exclusions.html",
+    "title": "What does a policy cover and exclude?",
+    "section": "",
+    "text": "Also in 简体中文\nInsurance basics · Lesson 6 of 9\nYou make a claim, and the insurer says it is not covered. How can that happen?"
+  },
+  {
+    "objectID": "basics/cover-and-exclusions.html#listed-events",
+    "href": "basics/cover-and-exclusions.html#listed-events",
+    "title": "What does a policy cover and exclude?",
+    "section": "Listed events",
+    "text": "Listed events\nPolicies list the events they cover, sometimes called perils. A home policy pays for damage caused by the perils listed, up to the policy limit1. For home and contents insurance in Australia, typical listed events are flood, storm, theft, fire, lightning, earthquake and malicious damage. Many others may be covered3; 5.\nSome events are defined closely.\n\nAccidental damage. Most contents policies do not cover it, such as staining a couch or breaking a vase. Some insurers let you add it as an optional extra3; 5.\nFlood. Flood is often treated differently from other water damage. In Canada, home policies usually do not cover flooding from outside the home, though extra cover may be available6; 7. In the United States, flood needs additional cover8."
+  },
+  {
+    "objectID": "basics/cover-and-exclusions.html#exclusions",
+    "href": "basics/cover-and-exclusions.html#exclusions",
+    "title": "What does a policy cover and exclude?",
+    "section": "Exclusions",
+    "text": "Exclusions\nEvery policy lists things it does not cover. Some large risks are often left out of standard home policies. No standard US home policy covers catastrophic earthquake damage8. In Canada, home policies may not cover most earthquake damage7.\nAustralia’s Moneysmart gives these examples of exclusions3; 5; 9:\n\ndamage caused by the sea, landslides or power failures, in home building policies\ntheft when windows or doors were left unlocked, in contents policies\na bushfire within 72 hours of buying a policy.\n\nTravel insurance often excludes acts of war, some natural disasters and pandemics. Pet insurance often excludes pre-existing conditions, and travel policies may exclude them10; 11."
+  },
+  {
+    "objectID": "basics/cover-and-exclusions.html#limits",
+    "href": "basics/cover-and-exclusions.html#limits",
+    "title": "What does a policy cover and exclude?",
+    "section": "Limits",
+    "text": "Limits\nLimits cap what a policy pays, overall or for certain items3.\n\nFrom Moneysmart\nA policy might pay up to $1,000 for an electrical appliance. If a $2,000 television is destroyed by fire, the owner pays the difference3.\n\nValuables such as jewellery and art may need separate cover3. US regulators note that most home policies limit cover for theft of jewellery or furs to $5008."
+  },
+  {
+    "objectID": "basics/cover-and-exclusions.html#where-to-find-the-details",
+    "href": "basics/cover-and-exclusions.html#where-to-find-the-details",
+    "title": "What does a policy cover and exclude?",
+    "section": "Where to find the details",
+    "text": "Where to find the details\nThe policy documents set out what a policy covers and excludes. Government guides suggest reading the policy and making sure you understand what it covers and does not cover2; 8. In Australia, the main document is the product disclosure statement (PDS). Moneysmart suggests reading it, and notes that the cheapest policy may not give the cover needed5.\nAt renewal, Moneysmart suggests checking whether the sum insured is still enough, whether the excess is still affordable and whether exclusions or limits have changed5.\nInside an insurance policy explains the documents and common terms."
+  },
+  {
+    "objectID": "basics/cover-and-exclusions.html#in-australia",
+    "href": "basics/cover-and-exclusions.html#in-australia",
+    "title": "What does a policy cover and exclude?",
+    "section": "In Australia",
+    "text": "In Australia\n\nKey facts sheets. Insurers must provide a key facts sheet for home building and contents policies. The government sets the information and layout, so policies can be compared like for like3; 5.\nStandard cover. The law sets a standard level of cover for some policies, including car, home building and home contents insurance. An insurer can offer less only if it clearly tells the customer in writing before the contract starts12; 13.\nStorm and flood. These are treated separately. Most policies cover storms, including cyclones, strong winds, rainwater and hail. A standard definition of flood applies to home and contents policies. Flood means water escaping from a river, creek, lake, reservoir, canal or dam9.\nFire. Fire cover generally requires a flame to cause the damage. Heat, smoke, ash and soot damage is not generally covered9.\nPrivate health insurance. Every policy for sale is summarised in a standard Private Health Information Statement14.\n\n\nCheck your understanding\n\n1. What is an exclusion?\n\nAn event that the policy lists and covers.\nThe amount you pay when you claim.\nSomething the policy does not cover.\n\n\nExclusions are things a policy does not cover. The amount you pay when you claim is the excess.\n\n\n\n2. A policy pays up to $1,000 for an electrical appliance. A $2,000 television is destroyed by fire. What happens?\n\nThe policy pays $2,000.\nThe policy pays up to $1,000, and the owner pays the rest.\nThe policy pays nothing.\n\n\nThe item limit caps the payment at $1,000. The owner pays the difference.\n\n\n\n3. Which document sets out what a policy covers and excludes?\n\nThe policy documents, called the product disclosure statement (PDS) in Australia.\nThe renewal notice only.\nThe insurer’s annual report.\n\n\nThe policy documents set out the cover and exclusions. In Australia, a key facts sheet also summarises home building and contents policies.\n\n\n\n\n← Lesson 5: How much cover is enough? Next: Why do people pay different premiums? →\n\n\nLast reviewed 12 December 2026."
+  },
+  {
+    "objectID": "australia.html#find-what-applies-to-you",
+    "href": "australia.html#find-what-applies-to-you",
+    "title": "Insurance Explained",
+    "section": "Find what applies to you",
+    "text": "Find what applies to you"
+  },
+  {
+    "objectID": "australia.html#data-and-analysis",
+    "href": "australia.html#data-and-analysis",
+    "title": "Insurance Explained",
+    "section": "Data and analysis",
+    "text": "Data and analysis"
+  },
+  {
+    "objectID": "about.html#why-this-site-exists",
+    "href": "about.html#why-this-site-exists",
+    "title": "Insurance Explained",
+    "section": "Why this site exists",
+    "text": "Why this site exists\nInsurance protects people from losses they could not afford alone, but it is hard to understand. Policies are long, prices change for reasons that are rarely explained, and many people only learn the rules when they need to claim.\nThe site has two parts:\n\nAnywhere. Nine short lessons, a quiz, a glossary and interactive models explain how insurance works in general.\nAustralia. Explainers cover the types of insurance, how claims and complaints work, and why prices are rising.\n\nThe lessons, the quiz and the claims and complaints guides are also in 简体中文 (Simplified Chinese). How to use this site explains the layout.\nIn Australia, insurance costs are now part of the cost-of-living debate. The ABS, APRA, ASIC, the ACCC and others each publish useful figures, but they measure different things and are easy to misread together. The price pages bring them into one place and explain what each one shows. They focus on home, contents and car insurance."
+  },
+  {
+    "objectID": "about.html#how-this-site-relates-to-moneysmart",
+    "href": "about.html#how-this-site-relates-to-moneysmart",
+    "title": "Insurance Explained",
+    "section": "How this site relates to Moneysmart",
+    "text": "How this site relates to Moneysmart\nMoneysmart, run by ASIC, gives practical tools for money decisions, including insurance. Insurance Explained focuses on understanding: how insurance works, why prices change, and what protections you have. It links to Moneysmart and other official sources for next steps."
+  },
+  {
+    "objectID": "about.html#education-not-advice",
+    "href": "about.html#education-not-advice",
+    "title": "Insurance Explained",
+    "section": "Education, not advice",
+    "text": "Education, not advice\nThis site explains how insurance works. It does not give financial, legal or insurance advice, and it does not recommend any insurer or product. For help with a particular policy, claim or complaint, Moneysmart, the insurer and the Australian Financial Complaints Authority are the places to go."
+  },
+  {
+    "objectID": "about.html#who-runs-this-site",
+    "href": "about.html#who-runs-this-site",
+    "title": "Insurance Explained",
+    "section": "Who runs this site",
+    "text": "Who runs this site\nThe site is written by Fei Huang, Associate Professor of Risk and Actuarial Studies at UNSW Sydney, who researches insurance pricing and fairness.\nThe site is independent and free. It has no advertising and sells nothing. The views expressed on this site are the author’s own and do not necessarily represent those of UNSW Sydney."
+  },
+  {
+    "objectID": "about.html#ai",
+    "href": "about.html#ai",
+    "title": "Insurance Explained",
+    "section": "Development note",
+    "text": "Development note\nThis project was developed with support from AI assistants for writing, translation and coding. All content decisions and conclusions are the author’s own and her responsibility."
+  },
+  {
+    "objectID": "about.html#data",
+    "href": "about.html#data",
+    "title": "Insurance Explained",
+    "section": "Data and methods",
+    "text": "Data and methods\n\nABS data are retrieved through the ABS Data API. Latest retrieval: 1 December 2026.\n\n\nSource\nWhat it provides\nUsed on\nUpdated\n\n\n\n\nABS Consumer Price Index\nInsurance and all-groups price indexes, monthly and quarterly\nHome, Trends, Key figures, In-depth articles\nMonthly\n\n\nABS CPI weights\nInsurance’s share of the CPI basket\nKey figures, In-depth articles\nAnnually\n\n\nASIC Report 838 (2026)\nCar insurance premium growth, renewals and payment costs\nIn-depth articles\nOne-off\n\n\nACCC insurance monitoring reports: 2025 and 2026 final report\nHome insurance premiums by region, the cyclone pool, a consumer affordability survey\nIn-depth articles\nConcluded June 2026\n\n\nActuaries Institute, Home Insurance Affordability and Home Loans at Risk (2024)\nHome insurance affordability stress estimates\nHome, Key figures, In-depth articles\nAs published\n\n\nACCC Northern Australia Insurance Inquiry, final report (2020)\nAddress-level risk pricing and premium increases\nWhy premiums change, In-depth articles\nOne-off\n\n\nAPRA Insurance Climate Vulnerability Assessment (2026)\nUninsured households and projected weather losses\nIn-depth articles\nOne-off\n\n\nInsurance Council of Australia (2023)\nInsured losses from the 2022 floods\nWhy premiums change, In-depth articles\nOne-off\n\n\nARPC, the cyclone pool\nHow the cyclone reinsurance pool works\nIn-depth articles\nAs published\n\n\nCSIRO and Bureau of Meteorology, State of the Climate 2024\nClimate observations\nIn-depth articles\nEvery two years\n\n\nThe Australia Institute, Betting the house (2025)\nNon-insurance and underinsurance estimates\nIn-depth articles\nOne-off\n\n\n\nABS data are used under a Creative Commons Attribution 4.0 licence. Figures from other organisations are cited and linked."
+  },
+  {
+    "objectID": "about.html#licence",
+    "href": "about.html#licence",
+    "title": "Insurance Explained",
+    "section": "Licence",
+    "text": "Licence\nContent on this site, including charts and downloadable data, is licensed under Creative Commons Attribution 4.0. You may reuse it with attribution to Insurance Explained and the original data source."
+  },
+  {
+    "objectID": "about.html#how-to-cite",
+    "href": "about.html#how-to-cite",
+    "title": "Insurance Explained",
+    "section": "How to cite",
+    "text": "How to cite\nHuang, F. (2026). Insurance Explained. UNSW Sydney. https://insurance.feihuang.org\nWhen citing a figure, please also name the original source shown beside it, such as the ABS."
+  },
+  {
+    "objectID": "about.html#privacy",
+    "href": "about.html#privacy",
+    "title": "Insurance Explained",
+    "section": "Privacy",
+    "text": "Privacy\nThe site uses Google Analytics, which sets cookies, to count page visits, searches, clicks on the homepage cards, “Was this page helpful?” answers and quiz scores. It does not collect names, email addresses or answers to individual questions, and Google Analytics does not store IP addresses. Blocking cookies or analytics does not stop the site working."
+  },
+  {
+    "objectID": "about.html#corrections",
+    "href": "about.html#corrections",
+    "title": "Insurance Explained",
+    "section": "Corrections",
+    "text": "Corrections\nIf you find an error, please get in touch. Corrections are made promptly and noted on the page concerned."
+  },
+  {
+    "objectID": "about.html#contact",
+    "href": "about.html#contact",
+    "title": "Insurance Explained",
+    "section": "Contact",
+    "text": "Contact\nAssociate Professor Fei Huang, UNSW Business School\nEmail: feihuang@unsw.edu.au"
+  },
+  {
+    "objectID": "basics/disasters.html",
+    "href": "basics/disasters.html",
+    "title": "What happens when disaster strikes many people at once?",
+    "section": "",
+    "text": "Also in 简体中文\nInsurance basics · Lesson 8 of 9\nA flood hits a whole town at once. How can insurance pay for everyone?"
+  },
+  {
+    "objectID": "basics/disasters.html#losses-that-happen-together",
+    "href": "basics/disasters.html#losses-that-happen-together",
+    "title": "What happens when disaster strikes many people at once?",
+    "section": "Losses that happen together",
+    "text": "Losses that happen together\nIn lesson 2, each household’s loss was independent. A bigger pool made the cost per household steadier. Natural disasters break that pattern, because one event can damage many homes in the same area. A regulators’ guide published by the NAIC names hurricanes and epidemics as examples. It notes that reinsurance and catastrophe bonds help, but there are practical limits to how much of this risk they can spread1, p. 9."
+  },
+  {
+    "objectID": "basics/disasters.html#try-it-add-disaster-years",
+    "href": "basics/disasters.html#try-it-add-disaster-years",
+    "title": "What happens when disaster strikes many people at once?",
+    "section": "Try it: add disaster years",
+    "text": "Try it: add disaster years\nThe model uses the same 1,000 households and $100,000 loss as lesson 2. In a normal year, each household has a 1% chance of a loss. In a disaster year, many more households have a loss at once. Move the sliders to change how often disaster years happen and how bad they are.\n\n  \n    \n      Chance of a disaster year 5%\n      \n    \n    \n      Chance of a loss in a disaster year 20%\n      \n    \n  \n  \n    Cost per household, normal year$1,000\n    Cost per household, disaster year$20,000\n    Expected cost per household, averaged over all years$1,950\n    Disaster years in 30 years, on average1.5\n  \n  \n    Simulate 30 years\n  \n  \n    Cost per household in each simulated year\n    \n     Normal year  Disaster year  Expected cost\n  \n  Press Simulate 30 years to see a run of years.\n  How the model works. Each year is a disaster year with the chance set above. Households have a loss independently within each year, with a 1% chance in a normal year. Tile figures are expected values, so a simulated year can differ. A bigger pool makes normal years steadier, but a disaster year costs about the same per household whatever the pool's size, because the disaster affects the whole pool. All figures are made up for illustration."
+  },
+  {
+    "objectID": "basics/disasters.html#what-the-model-shows",
+    "href": "basics/disasters.html#what-the-model-shows",
+    "title": "What happens when disaster strikes many people at once?",
+    "section": "What the model shows",
+    "text": "What the model shows\n\nMost years look calm. The cost per household stays near $1,000.\nThen a disaster year arrives. The cost per household jumps many times higher, because many households have a loss at once.\nA bigger pool does not fix this. Adding more households from the same area smooths normal years. It does not spread a disaster year, because the disaster hits much of the pool together.\nThe average rises. Even rare disaster years push up the expected cost per household, and so the premium."
+  },
+  {
+    "objectID": "basics/disasters.html#how-insurers-and-governments-respond",
+    "href": "basics/disasters.html#how-insurers-and-governments-respond",
+    "title": "What happens when disaster strikes many people at once?",
+    "section": "How insurers and governments respond",
+    "text": "How insurers and governments respond\nReinsurance. Insurers buy reinsurance on a global market. It helps them pay claims when losses are higher than expected, such as after a major storm or flood2. US insurance regulators list catastrophe protection and spreading risk among the common reasons for buying it3. Insurers generally buy it for their whole portfolio, typically to protect against large natural peril events4, p. 100.\nCapital. Supervisors set capital requirements so that insurers can absorb large unexpected losses5, p. 237.\nCosts flow to premiums. In Australia, for example, insurers build the expected cost of natural hazard claims into each property’s premium4, pp. 60, 62. Higher disaster losses also raise reinsurance costs, which insurers pass on through higher premiums6. The Actuaries Institute found that home premium increases in the year to March 2024 were mainly a result of higher reinsurance costs during 20237.\nGovernment schemes. Some governments run their own schemes for disaster risks.\n\nUnited States. The National Flood Insurance Program, managed by FEMA, provides flood insurance. Most homeowners insurance does not cover flood damage8.\nUnited Kingdom. Flood Re is a reinsurance scheme that makes flood cover more widely available and affordable as part of home insurance. It is due to run until 20399.\nAustralia. A 2018 Treasury review found that, without the government’s terrorism reinsurance pool, there would likely be a market failure in terrorism insurance4, p. 538. The Australian Government set up a cyclone reinsurance pool from 1 July 2022, backed by a $10 billion government guarantee10."
+  },
+  {
+    "objectID": "basics/disasters.html#in-australia",
+    "href": "basics/disasters.html#in-australia",
+    "title": "What happens when disaster strikes many people at once?",
+    "section": "In Australia",
+    "text": "In Australia\n\nRecent losses. The Insurance Council of Australia reports that the 2022 floods caused $7.17 billion in insured losses from more than 300,000 claims11. In 2025, extreme weather caused $4.8 billion in insured losses, up from $585 million in 202412.\nCapital. APRA requires insurers to hold capital to protect against large losses, or several smaller catastrophe losses in one year. Buying reinsurance generally reduces the capital an insurer needs to hold4, p. 100.\nThe cyclone reinsurance pool covers cyclone and related flood risk for home, contents, strata and small business policies10. The ACCC found that after insurers joined, average home premiums per $100,000 sum insured in higher cyclone risk areas fell 11% in the first year13.\nLooking ahead. APRA’s 2026 climate stress test found that, under a scenario with higher physical risks, expected annual losses from weather-related events could rise from less than $7 billion a year in 2024 to more than $16 billion by 2050, in 2024 dollars. APRA states that this is a stress scenario, not a forecast14.\nIf an insurer fails. The Financial Claims Scheme can pay valid claims if a general insurer fails15. Lesson 9 explains more.\n\nHow do natural disasters affect insurance premiums? explains disaster pricing in more depth.\n\nCheck your understanding\n\n1. Why are natural disasters harder to pool than house fires?\n\nDisasters are always smaller.\nOne disaster can cause losses for many policyholders at once.\nDisasters are never covered by insurance.\n\n\nPooling works best when losses are independent. A storm, flood or cyclone can damage many homes in the same area at the same time.\n\n\n\n2. What is one way insurers protect themselves against a very large disaster year?\n\nThey buy reinsurance.\nThey stop paying claims.\nThey refund premiums.\n\n\nReinsurance helps insurers pay claims when losses are higher than expected, such as after a major storm or flood.\n\n\n\n3. In the model, what happens to the cost per household in a disaster year if the pool gets bigger?\n\nIt falls close to the normal-year cost.\nIt stays about the same.\nIt rises without limit.\n\n\nThe disaster affects the whole pool, so adding more households from the same area does not spread it. A bigger pool only makes normal years steadier.\n\n\n\n\n← Lesson 7: Why do people pay different premiums? Next: Who protects policyholders? →\n\n\nLast reviewed 12 December 2026."
+  },
+  {
+    "objectID": "basics/how-much-cover.html",
+    "href": "basics/how-much-cover.html",
+    "title": "How much cover is enough?",
+    "section": "",
+    "text": "Also in 简体中文\nInsurance basics · Lesson 5 of 9\nA fire destroys your home. Would your policy pay enough to rebuild it?"
+  },
+  {
+    "objectID": "basics/how-much-cover.html#sum-insured-or-total-replacement",
+    "href": "basics/how-much-cover.html#sum-insured-or-total-replacement",
+    "title": "How much cover is enough?",
+    "section": "Sum insured or total replacement",
+    "text": "Sum insured or total replacement\nHome policies insure either a sum insured or the total replacement cost of rebuilding. A sum insured is a set amount. In the United States it is often called the policy limit1. Some sum insured policies give extended cover above that amount. This can help if rebuilding costs more than expected2; 3.\nFor contents, most policies pay the cost of replacing an item with a new one. Others pay its current value, which falls as items age4. In North America these are called replacement value and actual cash value. Actual cash value is the cost of the item new, minus depreciation5; 6."
+  },
+  {
+    "objectID": "basics/how-much-cover.html#what-underinsurance-means",
+    "href": "basics/how-much-cover.html#what-underinsurance-means",
+    "title": "How much cover is enough?",
+    "section": "What underinsurance means",
+    "text": "What underinsurance means\nUnderinsurance means the insurance will not cover the full cost to rebuild, repair or replace what was lost3.\n\nExample\nA house would cost $500,000 to rebuild. Its sum insured is $350,000. A fire destroys it. The policy pays at most $350,000, so the owner must find the other $150,000.\n\n\nUnderinsurance in the example\n\nCost to rebuild$500,000\nSum insured$350,000$150,000\n\n\nThe striped part is the $150,000 the owner must find. Made-up figures from the example above.\n\n\nUnderinsurance can also affect smaller claims. Many policies include a clause that reduces every claim, not only a total loss, when the sum insured falls below a set share of the true value. This share is often 80% to 90%3. US regulators also say it is important to insure a home for at least 80% of its replacement value6."
+  },
+  {
+    "objectID": "basics/how-much-cover.html#rebuilding-cost-is-not-market-value",
+    "href": "basics/how-much-cover.html#rebuilding-cost-is-not-market-value",
+    "title": "How much cover is enough?",
+    "section": "Rebuilding cost is not market value",
+    "text": "Rebuilding cost is not market value\nThe cost to rebuild is different from a home’s market value. Market value includes the land3. Government guides in Canada and the United States also stress knowing what it would cost to rebuild1; 7. Rebuilding can also involve costs beyond the building itself3:\n\ndemolition and site clean-up\nremoving hazardous materials such as asbestos\nlocal council and architect fees\ntemporary accommodation.\n\nTemporary accommodation is usually paid on top of repair costs. It is typically limited to a percentage of the sum insured or a set period2."
+  },
+  {
+    "objectID": "basics/how-much-cover.html#why-cover-can-fall-behind",
+    "href": "basics/how-much-cover.html#why-cover-can-fall-behind",
+    "title": "How much cover is enough?",
+    "section": "Why cover can fall behind",
+    "text": "Why cover can fall behind\nAustralia’s Moneysmart lists rising building costs and inflation among the common causes of underinsurance. It suggests checking cover every year3. US regulators also suggest checking at least once a year, and note that additions and renovations add value to a home6."
+  },
+  {
+    "objectID": "basics/how-much-cover.html#in-australia",
+    "href": "basics/how-much-cover.html#in-australia",
+    "title": "How much cover is enough?",
+    "section": "In Australia",
+    "text": "In Australia\n\nBuilding costs. ABS prices for building new homes, which exclude land, rose 41.3% over the five years to the September quarter 20268.\nReducing cover. The ACCC reported hearing that households and small businesses were reducing their cover in response to high premiums9.\nCalculators. The Insurance Council of Australia links to a contents calculator. It notes that many insurers offer calculators on their websites10.\nEstimates. Moneysmart suggests asking builders, quantity surveyors or valuers about current rebuilding costs3.\nHow common it is. The Australia Institute estimates that 533,229 Australian households were underinsured in 2023, about 1 in 20 households11.\n\nWhy are some households underinsured or uninsured? looks at the evidence in more depth.\n\nCheck your understanding\n\n1. What does it mean to be underinsured?\n\nYou have more than one policy for the same thing.\nYour cover would not pay the full cost to rebuild or replace what was lost.\nYou have not made a claim for several years.\n\n\nUnderinsurance means the insurance will not cover the full cost to rebuild, repair or replace what was lost.\n\n\n\n2. Why is a home’s market value not a good guide to its sum insured?\n\nMarket value is always lower than rebuilding cost.\nMarket value is a different measure. It includes the land, and it leaves out costs of rebuilding.\nInsurers do not allow it.\n\n\nThe cost to rebuild is different from market value. Market value includes the land, which does not need rebuilding. Rebuilding also has its own costs, such as demolition, site clean-up, removing hazardous materials and council fees. Rising building costs can also push the cost to rebuild up over time.\n\n\n\n3. How often does Moneysmart suggest checking your cover?\n\nEvery year.\nEvery ten years.\nOnly after a claim.\n\n\nMoneysmart suggests checking cover every year, because building costs and inflation can push the cost of rebuilding above the sum insured.\n\n\n\n\n← Lesson 4: What is an excess? Next: What does a policy cover and exclude? →\n\n\nLast reviewed 12 December 2026."
   },
   {
     "objectID": "basics/premiums-differ.html",
@@ -1400,319 +1659,53 @@
     "text": "In Australia\n\nNorthern Australia. In 2024–25 the average home and contents premium was almost $5,000 a year in north Western Australia. Outside northern Australia it was $2,31013.\nUninsured households. APRA estimates that around one in seven households in freestanding houses are likely to be uninsured because their premiums are unaffordable14.\nDiscrimination law. Under federal law, treating people differently because of their age, disability or sex is allowed in some cases. Broadly, it must be based on actuarial or statistical data that is reasonable to rely on, and be reasonable having regard to that data15–17. The Racial Discrimination Act has no such exemption18.\nPrivate health insurance is community rated. Insurers cannot refuse to insure you8; 9.\nCompulsory third party insurance differs by state. In the ACT, the scheme is community rated, so motorists in each vehicle class pay the same premium19. In Queensland, the premium does not depend on the driver’s age or driving record, or on the vehicle’s age or location20.\nThe cyclone reinsurance pool started on 1 July 2022 and is backed by a $10 billion government guarantee21. The ACCC found that after insurers joined the pool, average home premiums per $100,000 sum insured in higher cyclone risk areas fell 11% in the first year. In areas with no cyclone risk they rose 6%13.\nExplaining premiums. ASIC found that no insurer in its review of car insurance explained the key factors behind a premium in quote and renewal documents22.\n\n\nCheck your understanding\n\n1. Home insurance is risk rated. What does that mean?\n\nEveryone pays the same price for the same policy.\nPremiums reflect each property’s own risk, so they differ between people.\nThe government sets every premium.\n\n\nUnder risk rating, insurers assess how likely and how costly a loss is for each property or person, and set the premium to match.\n\n\n\n2. Under community rating, what happens to a lower-risk household’s premium compared with its own expected cost?\n\nIt pays more than its own expected cost.\nIt pays less than its own expected cost.\nIt pays exactly its own expected cost.\n\n\nEveryone pays the pool’s average cost. Lower-risk households pay more than their own expected cost, and higher-risk households pay less.\n\n\n\n3. In a community-rated pool, some lower-risk households leave. What happens to the shared price in the model?\n\nIt falls.\nIt rises.\nIt stays the same.\n\n\nThe households left in the pool are, on average, riskier. So the average expected cost, and the shared price, rises.\n\n\n\n\n← Lesson 6: What does a policy cover and exclude? Next: What happens when disaster strikes many people at once? →\n\n\nLast reviewed 12 December 2026."
   },
   {
-    "objectID": "basics/how-much-cover.html",
-    "href": "basics/how-much-cover.html",
-    "title": "How much cover is enough?",
+    "objectID": "basics/what-insurance-is-for.html",
+    "href": "basics/what-insurance-is-for.html",
+    "title": "What is insurance for?",
     "section": "",
-    "text": "Also in 简体中文\nInsurance basics · Lesson 5 of 9\nA fire destroys your home. Would your policy pay enough to rebuild it?"
+    "text": "Also in 简体中文\nInsurance basics · Lesson 1 of 9\nThe shop offers insurance for your new phone. Is it worth buying?"
   },
   {
-    "objectID": "basics/how-much-cover.html#sum-insured-or-total-replacement",
-    "href": "basics/how-much-cover.html#sum-insured-or-total-replacement",
-    "title": "How much cover is enough?",
-    "section": "Sum insured or total replacement",
-    "text": "Sum insured or total replacement\nHome policies insure either a sum insured or the total replacement cost of rebuilding. A sum insured is a set amount. In the United States it is often called the policy limit1. Some sum insured policies give extended cover above that amount. This can help if rebuilding costs more than expected2; 3.\nFor contents, most policies pay the cost of replacing an item with a new one. Others pay its current value, which falls as items age4. In North America these are called replacement value and actual cash value. Actual cash value is the cost of the item new, minus depreciation5; 6."
+    "objectID": "basics/what-insurance-is-for.html#risk-means-something-might-go-wrong",
+    "href": "basics/what-insurance-is-for.html#risk-means-something-might-go-wrong",
+    "title": "What is insurance for?",
+    "section": "Risk means something might go wrong",
+    "text": "Risk means something might go wrong\nWhen you buy insurance, you ask for protection from the risk of something going wrong1. Risk is the chance that a covered event happens while the policy is in force2. Some risks affect what you own, such as your home, car or belongings. Other risks affect your income, your health or the people who rely on you3.\nRisks in everyday life shows common risks and the kinds of insurance that may relate to them."
   },
   {
-    "objectID": "basics/how-much-cover.html#what-underinsurance-means",
-    "href": "basics/how-much-cover.html#what-underinsurance-means",
-    "title": "How much cover is enough?",
-    "section": "What underinsurance means",
-    "text": "What underinsurance means\nUnderinsurance means the insurance will not cover the full cost to rebuild, repair or replace what was lost3.\n\nExample\nA house would cost $500,000 to rebuild. Its sum insured is $350,000. A fire destroys it. The policy pays at most $350,000, so the owner must find the other $150,000.\n\n\nUnderinsurance in the example\n\nCost to rebuild$500,000\nSum insured$350,000$150,000\n\n\nThe striped part is the $150,000 the owner must find. Made-up figures from the example above.\n\n\nUnderinsurance can also affect smaller claims. Many policies include a clause that reduces every claim, not only a total loss, when the sum insured falls below a set share of the true value. This share is often 80% to 90%3. US regulators also say it is important to insure a home for at least 80% of its replacement value6."
+    "objectID": "basics/what-insurance-is-for.html#how-insurance-helps",
+    "href": "basics/what-insurance-is-for.html#how-insurance-helps",
+    "title": "What is insurance for?",
+    "section": "How insurance helps",
+    "text": "How insurance helps\nMoneysmart, the Australian Government’s money guide, describes insurance as a safety net for when things go wrong1. Many people pay premiums. The premiums are pooled into a fund. The fund pays the claims of people who suffer a loss4. In effect, each person pays a smaller, more certain amount for protection against a larger, uncertain loss5, p. 6. This certainty is often called peace of mind: a large loss that the policy covers would not have to be paid alone.\n\nHow pooling pays for losses\n\n\n1\n\nMany people pay a premium.\n\n\n2\n\nThe premiums are pooled into a fund.\n\n\n3\n\nThe fund pays the claims of people who suffer a loss.\n\n\n\nBased on the Insurance Council of Australia’s description.\n\n\n\nExample\nPhones, tablets and laptops can easily be lost, damaged or stolen. Insurance can help pay to repair or replace them6.\n\nLesson 2 shows with an interactive model why pooling makes costs easier to predict."
   },
   {
-    "objectID": "basics/how-much-cover.html#rebuilding-cost-is-not-market-value",
-    "href": "basics/how-much-cover.html#rebuilding-cost-is-not-market-value",
-    "title": "How much cover is enough?",
-    "section": "Rebuilding cost is not market value",
-    "text": "Rebuilding cost is not market value\nThe cost to rebuild is different from a home’s market value. Market value includes the land3. Government guides in Canada and the United States also stress knowing what it would cost to rebuild1; 7. Rebuilding can also involve costs beyond the building itself3:\n\ndemolition and site clean-up\nremoving hazardous materials such as asbestos\nlocal council and architect fees\ntemporary accommodation.\n\nTemporary accommodation is usually paid on top of repair costs. It is typically limited to a percentage of the sum insured or a set period2."
+    "objectID": "basics/what-insurance-is-for.html#when-insurance-may-not-be-worth-it",
+    "href": "basics/what-insurance-is-for.html#when-insurance-may-not-be-worth-it",
+    "title": "What is insurance for?",
+    "section": "When insurance may not be worth it",
+    "text": "When insurance may not be worth it\nMoneysmart says you may not need some kinds of insurance. It suggests checking whether you need it and can afford it1.\nFor phone, tablet and laptop insurance, Moneysmart says it may not be good value if6:\n\nthe device is old and worth little\nthe premium and the excess (the part of a claim you pay yourself, called a deductible in some countries) together are close to the cost of a new one\nyou have enough savings to replace it yourself.\n\nIn these cases, Moneysmart says it may make more sense to self-insure. This means putting money aside in a savings account6.\nThe US Federal Trade Commission gives similar guidance on extended warranties. It says a warranty might not be worth the cost if a product isn’t likely to need repairs. It also says putting money aside in a savings account may be a better option7."
   },
   {
-    "objectID": "basics/how-much-cover.html#why-cover-can-fall-behind",
-    "href": "basics/how-much-cover.html#why-cover-can-fall-behind",
-    "title": "How much cover is enough?",
-    "section": "Why cover can fall behind",
-    "text": "Why cover can fall behind\nAustralia’s Moneysmart lists rising building costs and inflation among the common causes of underinsurance. It suggests checking cover every year3. US regulators also suggest checking at least once a year, and note that additions and renovations add value to a home6."
+    "objectID": "basics/what-insurance-is-for.html#some-insurance-is-required",
+    "href": "basics/what-insurance-is-for.html#some-insurance-is-required",
+    "title": "What is insurance for?",
+    "section": "Some insurance is required",
+    "text": "Some insurance is required\nMany places require some kinds of insurance. In Canada, car owners must buy car insurance, which includes liability insurance for harm the car causes to other people8. Most US states require drivers to have some insurance to drive legally9. Most US mortgage lenders require home insurance for as long as the loan lasts10."
   },
   {
-    "objectID": "basics/how-much-cover.html#in-australia",
-    "href": "basics/how-much-cover.html#in-australia",
-    "title": "How much cover is enough?",
+    "objectID": "basics/what-insurance-is-for.html#your-risk-affects-your-price",
+    "href": "basics/what-insurance-is-for.html#your-risk-affects-your-price",
+    "title": "What is insurance for?",
+    "section": "Your risk affects your price",
+    "text": "Your risk affects your price\nBefore giving you insurance, the insurer assesses your risk1. Insurers may charge higher premiums if they think you are more likely to make a claim2. Moneysmart’s examples include a home in a flood zone and a high-risk job3. A higher risk can mean a higher premium1.\nLesson 7 explains why people pay different premiums."
+  },
+  {
+    "objectID": "basics/what-insurance-is-for.html#in-australia",
+    "href": "basics/what-insurance-is-for.html#in-australia",
+    "title": "What is insurance for?",
     "section": "In Australia",
-    "text": "In Australia\n\nBuilding costs. ABS prices for building new homes, which exclude land, rose 41.3% over the five years to the September quarter 20268.\nReducing cover. The ACCC reported hearing that households and small businesses were reducing their cover in response to high premiums9.\nCalculators. The Insurance Council of Australia links to a contents calculator. It notes that many insurers offer calculators on their websites10.\nEstimates. Moneysmart suggests asking builders, quantity surveyors or valuers about current rebuilding costs3.\nHow common it is. The Australia Institute estimates that 533,229 Australian households were underinsured in 2023, about 1 in 20 households11.\n\nWhy are some households underinsured or uninsured? looks at the evidence in more depth.\n\nCheck your understanding\n\n1. What does it mean to be underinsured?\n\nYou have more than one policy for the same thing.\nYour cover would not pay the full cost to rebuild or replace what was lost.\nYou have not made a claim for several years.\n\n\nUnderinsurance means the insurance will not cover the full cost to rebuild, repair or replace what was lost.\n\n\n\n2. Why is a home’s market value not a good guide to its sum insured?\n\nMarket value is always lower than rebuilding cost.\nMarket value is a different measure. It includes the land, and it leaves out costs of rebuilding.\nInsurers do not allow it.\n\n\nThe cost to rebuild is different from market value. Market value includes the land, which does not need rebuilding. Rebuilding also has its own costs, such as demolition, site clean-up, removing hazardous materials and council fees. Rising building costs can also push the cost to rebuild up over time.\n\n\n\n3. How often does Moneysmart suggest checking your cover?\n\nEvery year.\nEvery ten years.\nOnly after a claim.\n\n\nMoneysmart suggests checking cover every year, because building costs and inflation can push the cost of rebuilding above the sum insured.\n\n\n\n\n← Lesson 4: What is an excess? Next: What does a policy cover and exclude? →\n\n\nLast reviewed 12 December 2026."
-  },
-  {
-    "objectID": "basics/disasters.html",
-    "href": "basics/disasters.html",
-    "title": "What happens when disaster strikes many people at once?",
-    "section": "",
-    "text": "Also in 简体中文\nInsurance basics · Lesson 8 of 9\nA flood hits a whole town at once. How can insurance pay for everyone?"
-  },
-  {
-    "objectID": "basics/disasters.html#losses-that-happen-together",
-    "href": "basics/disasters.html#losses-that-happen-together",
-    "title": "What happens when disaster strikes many people at once?",
-    "section": "Losses that happen together",
-    "text": "Losses that happen together\nIn lesson 2, each household’s loss was independent. A bigger pool made the cost per household steadier. Natural disasters break that pattern, because one event can damage many homes in the same area. A regulators’ guide published by the NAIC names hurricanes and epidemics as examples. It notes that reinsurance and catastrophe bonds help, but there are practical limits to how much of this risk they can spread1, p. 9."
-  },
-  {
-    "objectID": "basics/disasters.html#try-it-add-disaster-years",
-    "href": "basics/disasters.html#try-it-add-disaster-years",
-    "title": "What happens when disaster strikes many people at once?",
-    "section": "Try it: add disaster years",
-    "text": "Try it: add disaster years\nThe model uses the same 1,000 households and $100,000 loss as lesson 2. In a normal year, each household has a 1% chance of a loss. In a disaster year, many more households have a loss at once. Move the sliders to change how often disaster years happen and how bad they are.\n\n  \n    \n      Chance of a disaster year 5%\n      \n    \n    \n      Chance of a loss in a disaster year 20%\n      \n    \n  \n  \n    Cost per household, normal year$1,000\n    Cost per household, disaster year$20,000\n    Expected cost per household, averaged over all years$1,950\n    Disaster years in 30 years, on average1.5\n  \n  \n    Simulate 30 years\n  \n  \n    Cost per household in each simulated year\n    \n     Normal year  Disaster year  Expected cost\n  \n  Press Simulate 30 years to see a run of years.\n  How the model works. Each year is a disaster year with the chance set above. Households have a loss independently within each year, with a 1% chance in a normal year. Tile figures are expected values, so a simulated year can differ. A bigger pool makes normal years steadier, but a disaster year costs about the same per household whatever the pool's size, because the disaster affects the whole pool. All figures are made up for illustration."
-  },
-  {
-    "objectID": "basics/disasters.html#what-the-model-shows",
-    "href": "basics/disasters.html#what-the-model-shows",
-    "title": "What happens when disaster strikes many people at once?",
-    "section": "What the model shows",
-    "text": "What the model shows\n\nMost years look calm. The cost per household stays near $1,000.\nThen a disaster year arrives. The cost per household jumps many times higher, because many households have a loss at once.\nA bigger pool does not fix this. Adding more households from the same area smooths normal years. It does not spread a disaster year, because the disaster hits much of the pool together.\nThe average rises. Even rare disaster years push up the expected cost per household, and so the premium."
-  },
-  {
-    "objectID": "basics/disasters.html#how-insurers-and-governments-respond",
-    "href": "basics/disasters.html#how-insurers-and-governments-respond",
-    "title": "What happens when disaster strikes many people at once?",
-    "section": "How insurers and governments respond",
-    "text": "How insurers and governments respond\nReinsurance. Insurers buy reinsurance on a global market. It helps them pay claims when losses are higher than expected, such as after a major storm or flood2. US insurance regulators list catastrophe protection and spreading risk among the common reasons for buying it3. Insurers generally buy it for their whole portfolio, typically to protect against large natural peril events4, p. 100.\nCapital. Supervisors set capital requirements so that insurers can absorb large unexpected losses5, p. 237.\nCosts flow to premiums. In Australia, for example, insurers build the expected cost of natural hazard claims into each property’s premium4, pp. 60, 62. Higher disaster losses also raise reinsurance costs, which insurers pass on through higher premiums6. The Actuaries Institute found that home premium increases in the year to March 2024 were mainly a result of higher reinsurance costs during 20237.\nGovernment schemes. Some governments run their own schemes for disaster risks.\n\nUnited States. The National Flood Insurance Program, managed by FEMA, provides flood insurance. Most homeowners insurance does not cover flood damage8.\nUnited Kingdom. Flood Re is a reinsurance scheme that makes flood cover more widely available and affordable as part of home insurance. It is due to run until 20399.\nAustralia. A 2018 Treasury review found that, without the government’s terrorism reinsurance pool, there would likely be a market failure in terrorism insurance4, p. 538. The Australian Government set up a cyclone reinsurance pool from 1 July 2022, backed by a $10 billion government guarantee10."
-  },
-  {
-    "objectID": "basics/disasters.html#in-australia",
-    "href": "basics/disasters.html#in-australia",
-    "title": "What happens when disaster strikes many people at once?",
-    "section": "In Australia",
-    "text": "In Australia\n\nRecent losses. The Insurance Council of Australia reports that the 2022 floods caused $7.17 billion in insured losses from more than 300,000 claims11. In 2025, extreme weather caused $4.8 billion in insured losses, up from $585 million in 202412.\nCapital. APRA requires insurers to hold capital to protect against large losses, or several smaller catastrophe losses in one year. Buying reinsurance generally reduces the capital an insurer needs to hold4, p. 100.\nThe cyclone reinsurance pool covers cyclone and related flood risk for home, contents, strata and small business policies10. The ACCC found that after insurers joined, average home premiums per $100,000 sum insured in higher cyclone risk areas fell 11% in the first year13.\nLooking ahead. APRA’s 2026 climate stress test found that, under a scenario with higher physical risks, expected annual losses from weather-related events could rise from less than $7 billion a year in 2024 to more than $16 billion by 2050, in 2024 dollars. APRA states that this is a stress scenario, not a forecast14.\nIf an insurer fails. The Financial Claims Scheme can pay valid claims if a general insurer fails15. Lesson 9 explains more.\n\nHow do natural disasters affect insurance premiums? explains disaster pricing in more depth.\n\nCheck your understanding\n\n1. Why are natural disasters harder to pool than house fires?\n\nDisasters are always smaller.\nOne disaster can cause losses for many policyholders at once.\nDisasters are never covered by insurance.\n\n\nPooling works best when losses are independent. A storm, flood or cyclone can damage many homes in the same area at the same time.\n\n\n\n2. What is one way insurers protect themselves against a very large disaster year?\n\nThey buy reinsurance.\nThey stop paying claims.\nThey refund premiums.\n\n\nReinsurance helps insurers pay claims when losses are higher than expected, such as after a major storm or flood.\n\n\n\n3. In the model, what happens to the cost per household in a disaster year if the pool gets bigger?\n\nIt falls close to the normal-year cost.\nIt stays about the same.\nIt rises without limit.\n\n\nThe disaster affects the whole pool, so adding more households from the same area does not spread it. A bigger pool only makes normal years steadier.\n\n\n\n\n← Lesson 7: Why do people pay different premiums? Next: Who protects policyholders? →\n\n\nLast reviewed 12 December 2026."
-  },
-  {
-    "objectID": "about.html#why-this-site-exists",
-    "href": "about.html#why-this-site-exists",
-    "title": "Insurance Explained",
-    "section": "Why this site exists",
-    "text": "Why this site exists\nInsurance protects people from losses they could not afford alone, but it is hard to understand. Policies are long, prices change for reasons that are rarely explained, and many people only learn the rules when they need to claim.\nThe site has two parts:\n\nAnywhere. Nine short lessons, a quiz, a glossary and interactive models explain how insurance works in general.\nAustralia. Explainers cover the types of insurance, how claims and complaints work, and why prices are rising.\n\nThe lessons, the quiz and the claims and complaints guides are also in 简体中文 (Simplified Chinese). How to use this site explains the layout.\nIn Australia, insurance costs are now part of the cost-of-living debate. The ABS, APRA, ASIC, the ACCC and others each publish useful figures, but they measure different things and are easy to misread together. The price pages bring them into one place and explain what each one shows. They focus on home, contents and car insurance."
-  },
-  {
-    "objectID": "about.html#how-this-site-relates-to-moneysmart",
-    "href": "about.html#how-this-site-relates-to-moneysmart",
-    "title": "Insurance Explained",
-    "section": "How this site relates to Moneysmart",
-    "text": "How this site relates to Moneysmart\nMoneysmart, run by ASIC, gives practical tools for money decisions, including insurance. Insurance Explained focuses on understanding: how insurance works, why prices change, and what protections you have. It links to Moneysmart and other official sources for next steps."
-  },
-  {
-    "objectID": "about.html#education-not-advice",
-    "href": "about.html#education-not-advice",
-    "title": "Insurance Explained",
-    "section": "Education, not advice",
-    "text": "Education, not advice\nThis site explains how insurance works. It does not give financial, legal or insurance advice, and it does not recommend any insurer or product. For help with a particular policy, claim or complaint, Moneysmart, the insurer and the Australian Financial Complaints Authority are the places to go."
-  },
-  {
-    "objectID": "about.html#who-runs-this-site",
-    "href": "about.html#who-runs-this-site",
-    "title": "Insurance Explained",
-    "section": "Who runs this site",
-    "text": "Who runs this site\nThe site is written by Fei Huang, Associate Professor of Risk and Actuarial Studies at UNSW Sydney, who researches insurance pricing and fairness.\nThe site is independent and free. It has no advertising and sells nothing. The views expressed on this site are the author’s own and do not necessarily represent those of UNSW Sydney.\nOther work: Australian Longevity Calculator."
-  },
-  {
-    "objectID": "about.html#data",
-    "href": "about.html#data",
-    "title": "Insurance Explained",
-    "section": "Data and methods",
-    "text": "Data and methods\n\nABS data are retrieved through the ABS Data API. Latest retrieval: 1 December 2026.\n\n\nSource\nWhat it provides\nUsed on\nUpdated\n\n\n\n\nABS Consumer Price Index\nInsurance and all-groups price indexes, monthly and quarterly\nHome, Trends, Key figures, In-depth articles\nMonthly\n\n\nABS CPI weights\nInsurance’s share of the CPI basket\nKey figures, In-depth articles\nAnnually\n\n\nASIC Report 838 (2026)\nCar insurance premium growth, renewals and payment costs\nIn-depth articles\nOne-off\n\n\nACCC insurance monitoring reports: 2025 and 2026 final report\nHome insurance premiums by region, the cyclone pool, a consumer affordability survey\nIn-depth articles\nConcluded June 2026\n\n\nActuaries Institute, Home Insurance Affordability and Home Loans at Risk (2024)\nHome insurance affordability stress estimates\nHome, Key figures, In-depth articles\nAs published\n\n\nACCC Northern Australia Insurance Inquiry, final report (2020)\nAddress-level risk pricing and premium increases\nWhy premiums change, In-depth articles\nOne-off\n\n\nAPRA Insurance Climate Vulnerability Assessment (2026)\nUninsured households and projected weather losses\nIn-depth articles\nOne-off\n\n\nInsurance Council of Australia (2023)\nInsured losses from the 2022 floods\nWhy premiums change, In-depth articles\nOne-off\n\n\nARPC, the cyclone pool\nHow the cyclone reinsurance pool works\nIn-depth articles\nAs published\n\n\nCSIRO and Bureau of Meteorology, State of the Climate 2024\nClimate observations\nIn-depth articles\nEvery two years\n\n\nThe Australia Institute, Betting the house (2025)\nNon-insurance and underinsurance estimates\nIn-depth articles\nOne-off\n\n\n\nABS data are used under a Creative Commons Attribution 4.0 licence. Figures from other organisations are cited and linked."
-  },
-  {
-    "objectID": "about.html#licence",
-    "href": "about.html#licence",
-    "title": "Insurance Explained",
-    "section": "Licence",
-    "text": "Licence\nContent on this site, including charts and downloadable data, is licensed under Creative Commons Attribution 4.0. You may reuse it with attribution to Insurance Explained and the original data source."
-  },
-  {
-    "objectID": "about.html#how-to-cite",
-    "href": "about.html#how-to-cite",
-    "title": "Insurance Explained",
-    "section": "How to cite",
-    "text": "How to cite\nHuang, F. (2026). Insurance Explained. UNSW Sydney. https://insurance.feihuang.org\nWhen citing a figure, please also name the original source shown beside it, such as the ABS."
-  },
-  {
-    "objectID": "about.html#privacy",
-    "href": "about.html#privacy",
-    "title": "Insurance Explained",
-    "section": "Privacy",
-    "text": "Privacy\nThe site uses Google Analytics, which sets cookies, to count page visits, searches, clicks on the homepage cards, “Was this page helpful?” answers and quiz scores. It does not collect names, email addresses or answers to individual questions, and Google Analytics does not store IP addresses. Blocking cookies or analytics does not stop the site working."
-  },
-  {
-    "objectID": "about.html#corrections",
-    "href": "about.html#corrections",
-    "title": "Insurance Explained",
-    "section": "Corrections",
-    "text": "Corrections\nIf you find an error, please get in touch. Corrections are made promptly and noted on the page concerned."
-  },
-  {
-    "objectID": "about.html#contact",
-    "href": "about.html#contact",
-    "title": "Insurance Explained",
-    "section": "Contact",
-    "text": "Contact\nAssociate Professor Fei Huang, UNSW Business School\nEmail: feihuang@unsw.edu.au\nWebsite: www.feihuang.org"
-  },
-  {
-    "objectID": "australia.html#find-what-applies-to-you",
-    "href": "australia.html#find-what-applies-to-you",
-    "title": "Insurance Explained",
-    "section": "Find what applies to you",
-    "text": "Find what applies to you"
-  },
-  {
-    "objectID": "australia.html#data-and-analysis",
-    "href": "australia.html#data-and-analysis",
-    "title": "Insurance Explained",
-    "section": "Data and analysis",
-    "text": "Data and analysis"
-  },
-  {
-    "objectID": "basics/cover-and-exclusions.html",
-    "href": "basics/cover-and-exclusions.html",
-    "title": "What does a policy cover and exclude?",
-    "section": "",
-    "text": "Also in 简体中文\nInsurance basics · Lesson 6 of 9\nYou make a claim, and the insurer says it is not covered. How can that happen?"
-  },
-  {
-    "objectID": "basics/cover-and-exclusions.html#listed-events",
-    "href": "basics/cover-and-exclusions.html#listed-events",
-    "title": "What does a policy cover and exclude?",
-    "section": "Listed events",
-    "text": "Listed events\nPolicies list the events they cover, sometimes called perils. A home policy pays for damage caused by the perils listed, up to the policy limit1. For home and contents insurance in Australia, typical listed events are flood, storm, theft, fire, lightning, earthquake and malicious damage. Many others may be covered3; 5.\nSome events are defined closely.\n\nAccidental damage. Most contents policies do not cover it, such as staining a couch or breaking a vase. Some insurers let you add it as an optional extra3; 5.\nFlood. Flood is often treated differently from other water damage. In Canada, home policies usually do not cover flooding from outside the home, though extra cover may be available6; 7. In the United States, flood needs additional cover8."
-  },
-  {
-    "objectID": "basics/cover-and-exclusions.html#exclusions",
-    "href": "basics/cover-and-exclusions.html#exclusions",
-    "title": "What does a policy cover and exclude?",
-    "section": "Exclusions",
-    "text": "Exclusions\nEvery policy lists things it does not cover. Some large risks are often left out of standard home policies. No standard US home policy covers catastrophic earthquake damage8. In Canada, home policies may not cover most earthquake damage7.\nAustralia’s Moneysmart gives these examples of exclusions3; 5; 9:\n\ndamage caused by the sea, landslides or power failures, in home building policies\ntheft when windows or doors were left unlocked, in contents policies\na bushfire within 72 hours of buying a policy.\n\nTravel insurance often excludes acts of war, some natural disasters and pandemics. Pet insurance often excludes pre-existing conditions, and travel policies may exclude them10; 11."
-  },
-  {
-    "objectID": "basics/cover-and-exclusions.html#limits",
-    "href": "basics/cover-and-exclusions.html#limits",
-    "title": "What does a policy cover and exclude?",
-    "section": "Limits",
-    "text": "Limits\nLimits cap what a policy pays, overall or for certain items3.\n\nFrom Moneysmart\nA policy might pay up to $1,000 for an electrical appliance. If a $2,000 television is destroyed by fire, the owner pays the difference3.\n\nValuables such as jewellery and art may need separate cover3. US regulators note that most home policies limit cover for theft of jewellery or furs to $5008."
-  },
-  {
-    "objectID": "basics/cover-and-exclusions.html#where-to-find-the-details",
-    "href": "basics/cover-and-exclusions.html#where-to-find-the-details",
-    "title": "What does a policy cover and exclude?",
-    "section": "Where to find the details",
-    "text": "Where to find the details\nThe policy documents set out what a policy covers and excludes. Government guides suggest reading the policy and making sure you understand what it covers and does not cover2; 8. In Australia, the main document is the product disclosure statement (PDS). Moneysmart suggests reading it, and notes that the cheapest policy may not give the cover needed5.\nAt renewal, Moneysmart suggests checking whether the sum insured is still enough, whether the excess is still affordable and whether exclusions or limits have changed5.\nInside an insurance policy explains the documents and common terms."
-  },
-  {
-    "objectID": "basics/cover-and-exclusions.html#in-australia",
-    "href": "basics/cover-and-exclusions.html#in-australia",
-    "title": "What does a policy cover and exclude?",
-    "section": "In Australia",
-    "text": "In Australia\n\nKey facts sheets. Insurers must provide a key facts sheet for home building and contents policies. The government sets the information and layout, so policies can be compared like for like3; 5.\nStandard cover. The law sets a standard level of cover for some policies, including car, home building and home contents insurance. An insurer can offer less only if it clearly tells the customer in writing before the contract starts12; 13.\nStorm and flood. These are treated separately. Most policies cover storms, including cyclones, strong winds, rainwater and hail. A standard definition of flood applies to home and contents policies. Flood means water escaping from a river, creek, lake, reservoir, canal or dam9.\nFire. Fire cover generally requires a flame to cause the damage. Heat, smoke, ash and soot damage is not generally covered9.\nPrivate health insurance. Every policy for sale is summarised in a standard Private Health Information Statement14.\n\n\nCheck your understanding\n\n1. What is an exclusion?\n\nAn event that the policy lists and covers.\nThe amount you pay when you claim.\nSomething the policy does not cover.\n\n\nExclusions are things a policy does not cover. The amount you pay when you claim is the excess.\n\n\n\n2. A policy pays up to $1,000 for an electrical appliance. A $2,000 television is destroyed by fire. What happens?\n\nThe policy pays $2,000.\nThe policy pays up to $1,000, and the owner pays the rest.\nThe policy pays nothing.\n\n\nThe item limit caps the payment at $1,000. The owner pays the difference.\n\n\n\n3. Which document sets out what a policy covers and excludes?\n\nThe policy documents, called the product disclosure statement (PDS) in Australia.\nThe renewal notice only.\nThe insurer’s annual report.\n\n\nThe policy documents set out the cover and exclusions. In Australia, a key facts sheet also summarises home building and contents policies.\n\n\n\n\n← Lesson 5: How much cover is enough? Next: Why do people pay different premiums? →\n\n\nLast reviewed 12 December 2026."
-  },
-  {
-    "objectID": "basics/excess.html",
-    "href": "basics/excess.html",
-    "title": "What is an excess?",
-    "section": "",
-    "text": "Also in 简体中文\nInsurance basics · Lesson 4 of 9\nA higher excess makes your quote cheaper. What is the catch?"
-  },
-  {
-    "objectID": "basics/excess.html#how-the-excess-works",
-    "href": "basics/excess.html#how-the-excess-works",
-    "title": "What is an excess?",
-    "section": "How the excess works",
-    "text": "How the excess works\nThe excess (deductible) is the part of an insurance claim that you pay yourself. The amount is set out in the policy1; 2. An excess generally applies whether or not you were at fault3.\n\nExample\nYour policy has a $500 excess. You claim for $3,000 of damage. You pay the first $500. The insurer pays the other $2,500, subject to the policy’s terms and limits."
-  },
-  {
-    "objectID": "basics/excess.html#the-trade-off",
-    "href": "basics/excess.html#the-trade-off",
-    "title": "What is an excess?",
-    "section": "The trade-off",
-    "text": "The trade-off\nGovernment guides in several countries describe the same trade-off. Canada’s Financial Consumer Agency says the higher your deductible, the less you may pay in premiums2. The US insurance regulators’ association suggests making sure you are comfortable paying the deductible if you claim4. Australia’s Moneysmart says increasing your excess will reduce your premium, as long as you can pay the excess if you make a claim5. For home insurance, Moneysmart suggests checking each year whether your excess is still affordable6.\nSo the choice is between two things. A low excess means a higher premium every year, but less to pay when something goes wrong. A high excess means a lower premium, but more to pay in a year when you claim."
-  },
-  {
-    "objectID": "basics/excess.html#try-it-choose-your-excess",
-    "href": "basics/excess.html#try-it-choose-your-excess",
-    "title": "What is an excess?",
-    "section": "Try it: choose your excess",
-    "text": "Try it: choose your excess\nThe model below shows one policy with five excess options. Move the sliders to change the chance of a claim and the size of the claim.\n\n  \n    \n      Chance of a claim each year 10%\n      \n    \n    \n      Size of the damage when you claim $5,000\n      \n    \n  \n  \n    \n\n\n\nExcess\nPremium each year\nYou pay in a year with a claim\nAverage you pay each year\n\n\n\n\n\n\n  \n  \n    Compare a  excess with a  excess\n    \n  \n  How the model works. The premium is $200 for running costs, plus the amount the insurer expects to pay in claims multiplied by 1.3 for other costs and profit. \"You pay in a year with a claim\" is the premium plus the excess. If the damage is less than the excess, the insurer pays nothing, so you pay the damage yourself. \"Average you pay each year\" adds the premium to the excess you expect to pay, given the chance of a claim. All figures are made up for illustration."
-  },
-  {
-    "objectID": "basics/excess.html#what-the-model-shows",
-    "href": "basics/excess.html#what-the-model-shows",
-    "title": "What is an excess?",
-    "section": "What the model shows",
-    "text": "What the model shows\n\nIn a year with no claim, the highest excess costs least, because its premium is lowest.\nIn a year with a claim, the lowest excess costs least, because you pay less of the damage.\nOn average over many years, a higher excess costs less in this model. This is because the premium includes a margin on top of expected claims, as lesson 3 explains. A higher excess means less of that margin.\nThe catch is the year you claim. You need to be able to pay the excess then4; 5. If the damage is smaller than the excess, the policy pays nothing for it.\n\nThe model leaves out things that real policies include, such as different excesses for different drivers or events, no claim bonuses and limits on what the policy pays."
-  },
-  {
-    "objectID": "basics/excess.html#in-australia",
-    "href": "basics/excess.html#in-australia",
-    "title": "What is an excess?",
-    "section": "In Australia",
-    "text": "In Australia\n\nPremium guides. Car insurers often send a guide to premiums, excesses and discounts with the renewal. Moneysmart reports that only 23% of consumers said they read these guides in full5.\nNo claim bonus. With a no claim bonus, you pay a lower premium if you do not make a claim for a certain time5. A claim can reduce or remove the bonus7.\nHardship. People in financial hardship can ask a home insurer for an advance payment or to defer the excess8.\nRising premiums. The ACCC reported hearing that households and small businesses were increasing their excesses and reducing their cover in response to high premiums9.\n\n\nCheck your understanding\n\n1. Your policy has a $500 excess. You claim for $3,000 of damage. Leaving aside other limits, how much does the insurer pay?\n\n$500\n$2,500\n$3,000\n\n\nYou pay the first $500, which is the excess. The insurer pays the remaining $2,500.\n\n\n\n2. What happens to the premium if you choose a higher excess?\n\nIt rises.\nIt falls.\nIt stays the same.\n\n\nMoneysmart says increasing your excess will reduce your premium. In return, you pay more when you claim.\n\n\n\n3. What does Moneysmart say to remember before raising your excess?\n\nYou will need to be able to pay the excess if you make a claim.\nThe excess is refunded at the end of each year.\nA higher excess gives you more cover.\n\n\nA higher excess lowers the premium, but you pay that amount when you claim. Moneysmart suggests checking that the excess is affordable.\n\n\n\n\n← Lesson 3: What does a premium pay for? Next: How much cover is enough? →\n\n\nLast reviewed 12 December 2026."
-  },
-  {
-    "objectID": "basics/premium.html",
-    "href": "basics/premium.html",
-    "title": "What does a premium pay for?",
-    "section": "",
-    "text": "Also in 简体中文\nInsurance basics · Lesson 3 of 9\nYour renewal notice arrives, and the price has gone up. What are you paying for?"
-  },
-  {
-    "objectID": "basics/premium.html#the-parts-of-a-premium",
-    "href": "basics/premium.html#the-parts-of-a-premium",
-    "title": "What does a premium pay for?",
-    "section": "The parts of a premium",
-    "text": "The parts of a premium\nThe ACCC’s 2020 inquiry into insurance in northern Australia gives a clear example. It described what insurers consider when setting a home insurance premium2, p. 61. There are five parts.\n\nExpected claims costs. What the insurer expects to pay in claims.\nReinsurance costs. Reinsurance is insurance for insurance companies3. It helps them pay claims when losses are higher than expected, such as after a major storm or flood4.\nOperating costs. These include administration, marketing and handling claims.\nCommissions. These are paid to intermediaries.\nA margin for profit or return on capital.\n\nThe ACCC calls the total of these the technical premium. The insurer then adjusts it, and adds discounts, surcharges, taxes, duties and levies. The result is the price the customer pays2, pp. 60-61.\n\nWhat’s inside a premium\n\nExpected claimsReinsuranceOperating costsCommissionsProfit marginTaxes and levies, added on top\n\n\nTechnical premiumAdded on top\n\n\nParts are not drawn to scale. Based on the ACCC’s list.\n\n\nInsurers also earn income from low-risk investments4.\nLesson 2 shows how expected claims are shared across a pool. Why premiums change explains how actuaries build a premium in more detail."
-  },
-  {
-    "objectID": "basics/premium.html#taxes-on-top",
-    "href": "basics/premium.html#taxes-on-top",
-    "title": "What does a premium pay for?",
-    "section": "Taxes on top",
-    "text": "Taxes on top\nTaxes on insurance depend on the country. In the United Kingdom, Insurance Premium Tax is charged on general insurance premiums. It has a standard rate, and a higher rate for travel insurance and some insurance sold with electrical appliances5. Australia’s taxes are set out below.\nSome taxes are a percentage of the premium. So when premiums grow, the amount of tax grows too. The ACCC notes this for Australian stamp duty2, p. 60."
-  },
-  {
-    "objectID": "basics/premium.html#in-australia",
-    "href": "basics/premium.html#in-australia",
-    "title": "What does a premium pay for?",
-    "section": "In Australia",
-    "text": "In Australia\n\nTaxes. GST of 10% applies to all general insurance. State stamp duty is charged on the premium including GST. Some states have also funded emergency services through levies on insurance2, p. 54.\nHow much taxes add. In Queensland, Western Australia and the Northern Territory, GST and stamp duty made up between 16.6% and 17.4% of the retail price of home, contents and strata insurance2, p. 55. How much do taxes add to home insurance premiums? works through an example for each state.\nWho sets premiums. Insurers set their own home and car insurance premiums. ASIC has said that it cannot set insurance premiums, but it can hold insurers accountable for their pricing practices6.\nCompulsory third party insurance. CTP premiums are set differently in each state and territory. Who regulates home and car insurance in Australia? explains how.\n\n\nCheck your understanding\n\n1. Besides expected claims, what else does a premium pay for?\n\nOnly taxes.\nReinsurance, running costs, commissions and a margin for profit.\nNothing else.\n\n\nThe ACCC lists expected claims costs, reinsurance costs, operating costs, commissions and a margin for profit or return on capital. Taxes and levies are added on top.\n\n\n\n2. What is reinsurance?\n\nA second policy that every customer must buy.\nInsurance that insurers buy for themselves.\nA refund for customers who do not claim.\n\n\nInsurers buy reinsurance on a global market. It helps them pay claims when losses are higher than expected, such as after a major storm or flood.\n\n\n\n3. A tax is a percentage of the premium. What happens to the amount of tax when the premium rises?\n\nIt rises too.\nIt stays the same.\nIt falls.\n\n\nBecause the tax is a percentage, a higher premium means more tax.\n\n\n\n\n← Lesson 2: How does pooling work? Next: What is an excess? →\n\n\nLast reviewed 12 December 2026."
-  },
-  {
-    "objectID": "basics/protections.html",
-    "href": "basics/protections.html",
-    "title": "Who protects policyholders?",
-    "section": "",
-    "text": "Also in 简体中文\nInsurance basics · Lesson 9 of 9\nWhat if your insurer will not fix your complaint, or goes out of business?"
-  },
-  {
-    "objectID": "basics/protections.html#how-policyholders-are-protected",
-    "href": "basics/protections.html#how-policyholders-are-protected",
-    "title": "Who protects policyholders?",
-    "section": "How policyholders are protected",
-    "text": "How policyholders are protected\nThe International Association of Insurance Supervisors (IAIS) brings together supervisors from more than 200 jurisdictions, such as countries and states1, p. 2. It sets the Insurance Core Principles. They apply to supervision in all jurisdictions, however developed their insurance markets are1, p. 7. Under these principles, supervision should at least protect policyholders. It should also keep the insurance market fair, safe and stable, and help keep the financial system stable1, p. 18.\nThis lesson groups the protections into four kinds.\n\nFour kinds of protection\n\n\n1\nInsurers must be able to pay claims\nCapital requirements\n\n\n2\nCustomers must be treated fairly\nFair treatment rules\n\n\n3\nComplaints can go to an independent body\nOmbudsman\n\n\n4\nThere is a plan if an insurer fails\nFailure plans and protection schemes\n\n\n\nBased on the IAIS Insurance Core Principles and the INFO Network.\n\n\n1. Insurers must be able to pay claims. Supervisors set capital requirements. These make insurers hold enough money to cover large, unexpected losses1, p. 237. Lesson 8 shows why large losses matter.\n2. Customers must be treated fairly. Under the principles, insurers must treat customers fairly. This applies from before a contract starts until every promise in it has been kept. Insurers must give clear and timely information before and during the contract1, pp. 310, 319. They must handle claims in a timely, fair and open way. They must also handle complaints in a timely and fair way1, pp. 326-327.\n3. Complaints can go to an independent body. If a problem with an insurer cannot be fixed directly, many countries have a financial services ombudsman. An ombudsman settles disputes between consumers and banks, insurers or other financial firms. It is independent of the firms2. For example, the UK’s Financial Ombudsman Service is free and was set up by Parliament in 20013.\n4. There is a plan if an insurer fails. Under the principles, each country’s law should set out what happens when an insurer is no longer viable1, p. 133. Each country decides how much protection to give. It may set an order for paying claims, or run a policyholder protection scheme1, p. 17. For example, the UK scheme pays 90% or 100% of valid claims against a failed insurer4. Guarantee schemes from around the world formed an international forum in 20135.\nThe names and details differ between countries. The sections below show how each protection works in Australia."
-  },
-  {
-    "objectID": "basics/protections.html#in-australia",
-    "href": "basics/protections.html#in-australia",
-    "title": "Who protects policyholders?",
-    "section": "In Australia",
-    "text": "In Australia\n\nThe regulators\nAPRA, the Australian Prudential Regulation Authority, supervises insurers. Its main task is to make sure insurers have enough financial means to meet their obligations to customers. It deals with problems across a whole institution and does not generally pursue individual complaints6.\nASIC, the Australian Securities and Investments Commission, regulates how insurers deal with customers. Since 1 January 2022, insurers have needed a licence to handle and settle claims, unless an exemption applies7. The law bans false or misleading statements about insurance8. Firms must also design financial products to meet the needs of consumers9.\nWho regulates home and car insurance in Australia? describes every body and law in more detail.\n\n\nRights and duties in the contract\n\nGood faith. An insurance contract is based on the utmost good faith. This is a duty owed by both the insurer and the customer10.\nTaking care with answers. When buying consumer insurance, you have a duty to take reasonable care not to make a misrepresentation to the insurer11. Moneysmart warns that leaving out important details can lead the insurer to change or cancel the cover or refuse a claim12.\nStandard cover. The law sets a standard level of cover for some policies, including car, home building and home contents insurance. An insurer can offer less only if it clearly tells the customer in writing before the contract starts11; 13.\nUnfair terms. Unfair contract terms protections apply to consumer insurance contracts entered into or renewed from 5 April 202114. A term found to be unfair is void, which means it is not binding15.\n\n\n\nCodes of practice\n\nUnder the General Insurance Code of Practice, an insurer that subscribes to it responds to a home claim within 10 business days. It decides the claim within four months, with some exceptions. If a claim is refused, the insurer must give reasons and explain how to complain16. In October 2026 the Insurance Council asked ASIC to approve a revised Code. ASIC consulted on it until 23 December 2026. As of 30 December 2026 it had not decided, so the current Code and these timeframes still apply. They may change once a new Code is approved17; 18.\nUnder the Life Insurance Code of Practice, income protection claims are decided within two months of notification. Other claims are decided within six months19.\n\nHow insurance claims work explains what to expect.\n\n\nIf you have a complaint\nComplaints go to the insurer first. If that does not fix the problem, an independent body can review it for free. For most insurance, that is the Australian Financial Complaints Authority (AFCA). For private health insurance, it is the Commonwealth Ombudsman20; 21.\nHow complaints work explains the process.\n\n\nIf an insurer fails\nThe Australian Government can activate the Financial Claims Scheme if a general insurer fails. APRA then assesses each claim and decides the amount payable. Most policyholders are covered for valid claims under $5,000. Some, including Australian citizens and permanent residents, are also covered for larger valid claims. The scheme does not apply to life or private health insurers22.\n\nCheck your understanding\n\n1. An insurer has not fixed your complaint about your home insurance. Who can review it for free?\n\nAPRA\nAFCA\nThe Australian Bureau of Statistics\n\n\nThe Australian Financial Complaints Authority (AFCA) reviews complaints about most insurance for free. APRA supervises insurers but does not generally pursue individual complaints.\n\n\n\n2. Why do insurance supervisors set capital requirements?\n\nSo insurers can absorb large unexpected losses and still pay claims.\nSo every policy costs the same.\nSo insurers never refuse a claim.\n\n\nSupervisors set capital requirements so that insurers can absorb significant unexpected losses. This helps them pay what they owe policyholders.\n\n\n\n3. What can the Financial Claims Scheme do?\n\nSet home insurance premiums.\nPay valid claims if a general insurer fails.\nApprove every claim.\n\n\nThe Australian Government can activate the scheme if a general insurer fails. APRA then assesses each claim. The scheme does not apply to life or private health insurers.\n\n\n\n\n← Lesson 8: What happens when disaster strikes many people at once? What is insurance for? →\n\n\nLast reviewed 12 December 2026."
-  },
-  {
-    "objectID": "commentary.html#articles",
-    "href": "commentary.html#articles",
-    "title": "Insurance Explained",
-    "section": "Articles",
-    "text": "Articles"
-  },
-  {
-    "objectID": "commentary.html#featured-in",
-    "href": "commentary.html#featured-in",
-    "title": "Insurance Explained",
-    "section": "Featured in",
-    "text": "Featured in"
+    "text": "In Australia\n\nRequired insurance. Every registered car must have compulsory third party (CTP) insurance11. Employers must have workers compensation insurance12. A lender may require home insurance as a condition of a home loan13.\nCover you may already have. Moneysmart suggests checking whether something is already covered by another policy before buying a separate one6. Cover you may already have lists places to check.\nCooling-off period. A new insurance policy can be cancelled in the contract’s cooling-off period, usually 14 days6.\n\n\nCheck your understanding\n\n1. What does insurance do?\n\nIt stops bad things from happening.\nIt pays for damage or loss that the policy covers, in return for premiums.\nIt pays for any loss, whatever the policy says.\n\n\nInsurance does not stop losses from happening. The insurer pays for damage or loss that the policy covers. Policies also have limits and exclusions.\n\n\n\n2. Moneysmart lists times when phone insurance may not be good value. Which is one of them?\n\nThe phone is new.\nYou have enough savings to replace it yourself.\nYou use the phone every day.\n\n\nMoneysmart says insurance may not be good value if you have enough savings to replace the device.\n\n\n\n3. Why might one person pay a higher premium than another?\n\nThe insurer assessed their risk as higher.\nThey bought the policy later in the year.\nPremiums are chosen at random.\n\n\nInsurers assess risk before giving cover. If things are more likely to go wrong, the premium can be higher.\n\n\n\n\n← Insurance basics Next: How does pooling work? →\n\n\nLast reviewed 12 December 2026."
   },
   {
     "objectID": "explainers/annuities.html",
@@ -2006,7 +1999,7 @@
     "href": "how-to-use.html#prices-and-data",
     "title": "How to use this site",
     "section": "Prices and data",
-    "text": "Prices and data\nThe Prices menu has data and analysis on insurance in Australia. It covers how prices are changing, why premiums change, key figures and in-depth articles on wider issues. Media and commentary is under About."
+    "text": "Prices and data\nThe Prices menu has data and analysis on insurance in Australia. It covers how prices are changing, why premiums change, key figures and in-depth articles on wider issues."
   },
   {
     "objectID": "insurance/car.html",
@@ -2896,12 +2889,5 @@
     "title": "保险索赔是怎样运作的",
     "section": "继续学习",
     "text": "继续学习\n\n投诉是怎样运作的\n什么是免赔额？\n谁来保护投保人？\n保险单里有什么（英文）\nMoneysmart：怎样提出房屋保险索赔（英文）\n\n\n最后审阅：2026年12月30日。"
-  },
-  {
-    "objectID": "about.html#ai",
-    "href": "about.html#ai",
-    "title": "Insurance Explained",
-    "section": "Development note",
-    "text": "Development note\nThis project was developed with support from AI assistants for writing, translation and coding. All content decisions and conclusions are the author’s own and her responsibility."
   }
 ]
